@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ShieldCheck,
   User,
@@ -9,13 +9,39 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+// Sakelar fitur bantuan kredensial demo sementara (ubah ke false atau hapus setelah presentasi)
+const IS_DEMO_MODE = true;
+
 export default function AdminLogin({ onLoginSuccess }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  const [rememberMe, setRememberMe] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+
+  // Pastikan kolom input & checkbox selalu dalam kondisi default bersih saat dimuat / dipulihkan dari bfcache
+  useEffect(() => {
+    const resetFormFields = () => {
+      setUsername('');
+      setPassword('');
+      setShowPassword(false);
+      setRememberMe(false);
+      setErrorMessage('');
+      setIsLoading(false);
+    };
+
+    resetFormFields();
+
+    const handlePageShow = (event) => {
+      if (event.persisted) {
+        resetFormFields();
+      }
+    };
+
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, []);
 
   // Daftar kredensial yang valid
   const validCredentials = [
@@ -24,10 +50,18 @@ export default function AdminLogin({ onLoginSuccess }) {
     { user: 'koordinator', pass: 'sppg2026' }
   ];
 
+  const handleUseDemoCredentials = () => {
+    setUsername('admin');
+    setPassword('admin123');
+    setErrorMessage('');
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setErrorMessage('');
     setIsLoading(true);
+
+    const shouldRemember = rememberMe;
 
     setTimeout(() => {
       const trimmedUser = username.trim().toLowerCase();
@@ -38,20 +72,10 @@ export default function AdminLogin({ onLoginSuccess }) {
       );
 
       if (isValid) {
-        try {
-          if (rememberMe) {
-            localStorage.setItem('sppg_admin_auth', 'true');
-            sessionStorage.removeItem('sppg_admin_auth');
-          } else {
-            sessionStorage.setItem('sppg_admin_auth', 'true');
-            localStorage.removeItem('sppg_admin_auth');
-          }
-          localStorage.removeItem('sppg_admin_authenticated');
-          localStorage.removeItem('sppg_admin_remember');
-        } catch {
-          // Abaikan jika browser membatasi akses storage
-        }
-        onLoginSuccess(rememberMe);
+        setUsername('');
+        setPassword('');
+        setIsLoading(false);
+        onLoginSuccess(shouldRemember);
       } else {
         setErrorMessage('Username atau kata sandi tidak sesuai. Silakan periksa kembali.');
         setIsLoading(false);
@@ -182,7 +206,7 @@ export default function AdminLogin({ onLoginSuccess }) {
           )}
 
           {/* Form Area */}
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
 
             {/* Field: Username */}
             <div>
@@ -195,9 +219,11 @@ export default function AdminLogin({ onLoginSuccess }) {
                 </div>
                 <input
                   type="text"
+                  name="admin_username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Enter your username"
+                  autoComplete="off"
                   className="w-full bg-[#F1F3F5] hover:bg-[#E9ECEF] rounded-[10px] pl-10 pr-3.5 py-3 text-xs sm:text-sm font-normal text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#252747]/10 transition-all shadow-2xs"
                   required
                   autoFocus
@@ -216,9 +242,11 @@ export default function AdminLogin({ onLoginSuccess }) {
                 </div>
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  name="admin_password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
+                  autoComplete="new-password"
                   className="w-full bg-[#F1F3F5] hover:bg-[#E9ECEF] rounded-[10px] pl-10 pr-10 py-3 text-xs sm:text-sm font-normal text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#252747]/10 transition-all shadow-2xs"
                   required
                 />
@@ -234,7 +262,7 @@ export default function AdminLogin({ onLoginSuccess }) {
               </div>
             </div>
 
-            {/* Checkbox: Remember me */}
+            {/* Checkbox: Ingat sesi di perangkat ini (Default: false) */}
             <div className="flex items-center justify-between pt-0.5">
               <label className="flex items-center gap-2 cursor-pointer select-none">
                 <input
@@ -243,7 +271,9 @@ export default function AdminLogin({ onLoginSuccess }) {
                   onChange={(e) => setRememberMe(e.target.checked)}
                   className="w-4 h-4 rounded text-[#252747] border-slate-300 focus:ring-[#252747]/20 cursor-pointer"
                 />
-                <span className="text-xs text-slate-600 font-normal">Remember me</span>
+                <span className="text-xs text-slate-600 font-normal">
+                  Remember Me
+                </span>
               </label>
             </div>
 
@@ -251,15 +281,36 @@ export default function AdminLogin({ onLoginSuccess }) {
             <button
               type="submit"
               disabled={isLoading}
-              className={`w-full py-3.5 px-4 rounded-[10px] text-sm font-bold text-white flex items-center justify-center transition-all min-h-[48px] ${
-                isLoading
+              className={`w-full py-3.5 px-4 rounded-[10px] text-sm font-bold text-white flex items-center justify-center transition-all min-h-[48px] ${isLoading
                   ? 'bg-slate-400 cursor-wait'
                   : 'bg-[#252747] hover:bg-[#1e203a] active:bg-[#17182c] shadow-md shadow-[#252747]/15 active:scale-[0.99] cursor-pointer'
-              }`}
+                }`}
             >
               <span>{isLoading ? 'Verifying...' : 'Login'}</span>
             </button>
           </form>
+
+          {/* Kartu Kredensial Akses Demo Sementara (Dikendalikan oleh IS_DEMO_MODE) */}
+          {IS_DEMO_MODE && (
+            <div className="mt-4 p-3 rounded-[10px] bg-[#F7F8F5] border border-slate-200/80 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold text-[#252747] leading-tight">
+                  Kredensial Akses Demo
+                </p>
+                <p className="text-[11px] text-slate-500 font-medium mt-0.5 truncate">
+                  User: <span className="font-semibold text-[#252747]">admin</span> • Sandi:{' '}
+                  <span className="font-semibold text-[#252747]">admin123</span>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleUseDemoCredentials}
+                className="shrink-0 px-3 py-1.5 rounded-[8px] text-[11px] font-semibold bg-white hover:bg-[#252747] text-[#252747] hover:text-white border border-slate-200 hover:border-[#252747] shadow-2xs transition-all cursor-pointer active:scale-[0.98]"
+              >
+                Gunakan
+              </button>
+            </div>
+          )}
 
         </div>
 

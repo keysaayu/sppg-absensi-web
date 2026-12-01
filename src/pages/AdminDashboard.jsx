@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   BarChart3,
   UserCheck,
@@ -141,27 +141,37 @@ export const initialUnitList = [
   }
 ];
 
-const ADMIN_AUTH_KEY = 'sppg_admin_auth';
+const ADMIN_REMEMBER_KEY = 'sppg_admin_remember';
 
-const hasValidAdminSession = () => {
+const hasRememberedAdminSession = () => {
   try {
-    return (
-      sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true' ||
-      localStorage.getItem(ADMIN_AUTH_KEY) === 'true'
-    );
+    return localStorage.getItem(ADMIN_REMEMBER_KEY) === 'true';
   } catch {
     return false;
   }
 };
 
-const clearAdminSession = () => {
+const clearAllAdminAuthStorage = () => {
   try {
-    sessionStorage.removeItem(ADMIN_AUTH_KEY);
-    localStorage.removeItem(ADMIN_AUTH_KEY);
-    // Bersihkan juga flag sesi legacy jika masih tersisa
+    localStorage.removeItem(ADMIN_REMEMBER_KEY);
+    sessionStorage.removeItem(ADMIN_REMEMBER_KEY);
+    // Bersihkan juga key sesi lama jika masih tersisa
+    sessionStorage.removeItem('sppg_admin_auth');
+    localStorage.removeItem('sppg_admin_auth');
     sessionStorage.removeItem('sppg_admin_authenticated');
     localStorage.removeItem('sppg_admin_authenticated');
-    localStorage.removeItem('sppg_admin_remember');
+  } catch {
+    // Abaikan jika browser membatasi akses storage
+  }
+};
+
+const cleanupLegacyAuthKeys = () => {
+  try {
+    sessionStorage.removeItem('sppg_admin_auth');
+    localStorage.removeItem('sppg_admin_auth');
+    sessionStorage.removeItem('sppg_admin_authenticated');
+    localStorage.removeItem('sppg_admin_authenticated');
+    sessionStorage.removeItem(ADMIN_REMEMBER_KEY);
   } catch {
     // Abaikan jika browser membatasi akses storage
   }
@@ -176,77 +186,57 @@ export default function AdminDashboard({
   onEditStaff,
   onDeleteStaff
 }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(() => hasValidAdminSession());
-  const hasLoggedOutRef = useRef(false);
+  // Hybrid Session:
+  // - Mode Perangkat Pribadi: otomatis masuk jika sppg_admin_remember === 'true' di localStorage
+  // - Mode Ketat (Default): murni state memori React (useState(false)) tanpa storage
+  const [isAuthenticated, setIsAuthenticated] = useState(() => hasRememberedAdminSession());
+  const [loginSessionKey, setLoginSessionKey] = useState(0);
 
-  // Proteksi sesi & blokir celah tombol Back/Forward browser (popstate, pageshow/bfcache, storage)
+  // Proteksi navigasi Back/Forward (popstate), bfcache (pageshow), & sinkronisasi lintas tab (storage)
   useEffect(() => {
-    const enforceSessionGuard = () => {
-      const valid = hasValidAdminSession();
-      if (!valid) {
+    cleanupLegacyAuthKeys();
+
+    const syncHybridSession = () => {
+      if (hasRememberedAdminSession()) {
+        setIsAuthenticated(true);
+      } else {
         setIsAuthenticated(false);
+        setActiveMenu('monitoring');
+        setIsSidebarOpen(false);
+        setLoginSessionKey((prev) => prev + 1);
         if (window.location.pathname === '/admin') {
           window.history.replaceState(null, '', '/admin');
         }
-      } else {
-        setIsAuthenticated(true);
       }
     };
 
-    // Validasi awal saat komponen dimuat
-    enforceSessionGuard();
-
     const handlePopState = () => {
-      const valid = hasValidAdminSession();
-      if (!valid) {
-        setIsAuthenticated(false);
-        if (hasLoggedOutRef.current || window.location.pathname === '/admin') {
-          window.history.replaceState(null, '', '/admin');
-          if (hasLoggedOutRef.current) {
-            window.history.pushState(null, '', '/admin');
-          }
-        }
-      } else {
-        setIsAuthenticated(true);
-      }
+      syncHybridSession();
     };
 
     const handlePageShow = (event) => {
-      const valid = hasValidAdminSession();
-      if (event.persisted || !valid) {
-        setIsAuthenticated(valid);
-        if (!valid && window.location.pathname === '/admin') {
-          window.history.replaceState(null, '', '/admin');
-        }
+      const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+      if (event.persisted || navEntry?.type === 'back_forward') {
+        syncHybridSession();
       }
     };
 
     const handleStorageChange = (event) => {
-      if (
-        !event.key ||
-        event.key === ADMIN_AUTH_KEY ||
-        event.key === 'sppg_admin_authenticated'
-      ) {
-        enforceSessionGuard();
-      }
-    };
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible') {
-        enforceSessionGuard();
+      if (!event.key || event.key === ADMIN_REMEMBER_KEY) {
+        if (!hasRememberedAdminSession()) {
+          syncHybridSession();
+        }
       }
     };
 
     window.addEventListener('popstate', handlePopState);
     window.addEventListener('pageshow', handlePageShow);
     window.addEventListener('storage', handleStorageChange);
-    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       window.removeEventListener('popstate', handlePopState);
       window.removeEventListener('pageshow', handlePageShow);
       window.removeEventListener('storage', handleStorageChange);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, []);
 
@@ -564,17 +554,7 @@ export default function AdminDashboard({
     }
   };
 
-  const renderUnitIconSmall = (iconName, color) => {
-    const colorClasses = {
-      blue: 'bg-blue-50 text-blue-600 border-blue-100',
-      amber: 'bg-amber-50 text-amber-600 border-amber-100',
-      emerald: 'bg-emerald-50 text-emerald-600 border-emerald-100',
-      teal: 'bg-teal-50 text-teal-600 border-teal-100',
-      purple: 'bg-purple-50 text-purple-600 border-purple-100',
-      indigo: 'bg-indigo-50 text-indigo-600 border-indigo-100',
-    };
-    const chosenClass = colorClasses[color] || 'bg-blue-50 text-blue-600 border-blue-100';
-
+  const renderUnitIconSmall = (iconName) => {
     let IconComp = Building2;
     if (iconName === 'UtensilsCrossed') IconComp = UtensilsCrossed;
     else if (iconName === 'Flame') IconComp = Flame;
@@ -587,7 +567,7 @@ export default function AdminDashboard({
     else if (iconName === 'Users') IconComp = Users;
 
     return (
-      <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border ${chosenClass}`}>
+      <div className="w-8 h-8 rounded-md flex items-center justify-center shrink-0 bg-slate-100 text-slate-600">
         <IconComp className="w-4 h-4" />
       </div>
     );
@@ -603,41 +583,32 @@ export default function AdminDashboard({
   ];
 
   const handleLoginSuccess = (rememberMe = false) => {
-    try {
-      if (rememberMe) {
-        localStorage.setItem(ADMIN_AUTH_KEY, 'true');
-        sessionStorage.removeItem(ADMIN_AUTH_KEY);
-      } else {
-        sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
-        localStorage.removeItem(ADMIN_AUTH_KEY);
+    if (rememberMe) {
+      try {
+        localStorage.setItem(ADMIN_REMEMBER_KEY, 'true');
+        cleanupLegacyAuthKeys();
+      } catch {
+        // Abaikan jika browser membatasi akses storage
       }
-      localStorage.removeItem('sppg_admin_authenticated');
-      localStorage.removeItem('sppg_admin_remember');
-    } catch {
-      // Abaikan jika browser membatasi akses storage
+    } else {
+      clearAllAdminAuthStorage();
     }
-    hasLoggedOutRef.current = false;
-    window.history.replaceState(null, '', '/admin');
     setIsAuthenticated(true);
   };
 
   const handleLogout = () => {
     if (confirm("Apakah Anda yakin ingin keluar dari sesi admin?")) {
-      clearAdminSession();
-      hasLoggedOutRef.current = true;
+      clearAllAdminAuthStorage();
       setIsAuthenticated(false);
       setActiveMenu('monitoring');
       setIsSidebarOpen(false);
+      setLoginSessionKey((prev) => prev + 1);
       window.history.replaceState(null, '', '/admin');
-      window.history.pushState(null, '', '/admin');
     }
   };
 
-  // Validasi ulang keberadaan sesi valid setiap render sebelum menampilkan Dashboard
-  const hasActiveSession = isAuthenticated && hasValidAdminSession();
-
-  if (!hasActiveSession) {
-    return <AdminLogin onLoginSuccess={handleLoginSuccess} />;
+  if (!isAuthenticated) {
+    return <AdminLogin key={loginSessionKey} onLoginSuccess={handleLoginSuccess} />;
   }
 
   return (
@@ -943,7 +914,7 @@ export default function AdminDashboard({
                         <th className="py-3.5 px-5">JAM MASUK</th>
                         <th className="py-3.5 px-5">JAM PULANG</th>
                         <th className="py-3.5 px-5">DEVIASI GPS</th>
-                        <th className="py-3.5 px-5">STATUS</th>
+                        <th className="py-3.5 px-5 text-center">STATUS</th>
                         <th className="py-3.5 px-5 text-center">AKSI</th>
                       </tr>
                     </thead>
@@ -988,29 +959,50 @@ export default function AdminDashboard({
                               {item.deviasiGps}
                             </td>
 
-                            {/* Kolom STATUS (Clean Pill Badges tanpa Rp / Nominal) */}
-                            <td className="py-3.5 px-5">
-                              {item.statusKategori === 'BACKUP' || item.kategori === 'Backup' || item.kategori === 'Pocokan' ? (
-                                <span className="inline-block px-3 py-1 rounded-full text-[10px] font-semibold tracking-wide bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs">
-                                  BACKUP
-                                </span>
-                              ) : item.statusKategori === 'SAKIT' || item.kategori === 'Pengecualian' ? (
-                                <span className="inline-block px-3 py-1 rounded-full text-[10px] font-semibold tracking-wide bg-rose-50 text-rose-700 border border-rose-200/70 shadow-2xs">
-                                  SAKIT
-                                </span>
-                              ) : item.statusKategori === 'Tepat Waktu' ? (
-                                <span className="inline-block px-3 py-1 rounded-full text-[10px] font-semibold tracking-wide bg-emerald-50 text-emerald-700 border border-emerald-200/70 shadow-2xs">
-                                  Tepat Waktu
-                                </span>
-                              ) : item.statusKategori === 'Terlambat' ? (
-                                <span className="inline-block px-3 py-1 rounded-full text-[10px] font-semibold tracking-wide bg-amber-50 text-amber-700 border border-amber-200/70 shadow-2xs">
-                                  Terlambat
-                                </span>
-                              ) : (
-                                <span className="inline-block px-3 py-1 rounded-full text-[10px] font-semibold tracking-wide bg-slate-100 text-slate-700 shadow-2xs">
-                                  {item.statusKategori}
-                                </span>
-                              )}
+                            {/* Kolom STATUS (Kotak Putih Tipis + Titik Indikator Minimalis, Rata Tengah) */}
+                            <td className="py-3.5 px-5 text-center">
+                              <div className="flex items-center justify-center">
+                                {(() => {
+                                  const rawStatus = (item.statusKategori || '').toUpperCase();
+                                  let label = item.statusKategori || '-';
+                                  let dotClass = 'bg-slate-400';
+
+                                  if (
+                                    rawStatus === 'BACKUP' ||
+                                    item.kategori === 'Backup' ||
+                                    item.kategori === 'Pocokan'
+                                  ) {
+                                    label = 'Backup';
+                                    dotClass = 'bg-indigo-600';
+                                  } else if (rawStatus === 'IZIN') {
+                                    label = 'Izin';
+                                    dotClass = 'bg-rose-600';
+                                  } else if (
+                                    rawStatus === 'SAKIT' ||
+                                    item.kategori === 'Pengecualian'
+                                  ) {
+                                    label = 'Sakit';
+                                    dotClass = 'bg-rose-600';
+                                  } else if (rawStatus === 'TEPAT WAKTU') {
+                                    label = 'Tepat Waktu';
+                                    dotClass = 'bg-emerald-600';
+                                  } else if (rawStatus === 'TERLAMBAT') {
+                                    label = 'Terlambat';
+                                    dotClass = 'bg-amber-500';
+                                  } else if (label && label === label.toUpperCase()) {
+                                    label = label
+                                      .toLowerCase()
+                                      .replace(/\b\w/g, (c) => c.toUpperCase());
+                                  }
+
+                                  return (
+                                    <span className="inline-flex items-center gap-1.5 rounded-md bg-white border border-slate-200 text-slate-800 text-xs font-medium px-2.5 py-1 whitespace-nowrap">
+                                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`} />
+                                      <span>{label}</span>
+                                    </span>
+                                  );
+                                })()}
+                              </div>
                             </td>
 
                             {/* Kolom Aksi (Hapus Data) */}
@@ -1400,11 +1392,11 @@ export default function AdminDashboard({
                             </div>
                           </td>
 
-                          {/* 4. STATUS (Soft green pill badge • Aktif Terdaftar) */}
+                          {/* 4. STATUS (Minimalis tanpa kotak: titik hijau + teks Aktif) */}
                           <td className="py-3.5 px-5">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#91B85A]/15 text-[#2e4210] border border-[#91B85A]/35">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#91B85A]"></span>
-                              Aktif Terdaftar
+                            <span className="inline-flex items-center gap-2 text-slate-700 text-sm font-medium">
+                              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                              <span>Aktif</span>
                             </span>
                           </td>
 
@@ -1677,25 +1669,23 @@ export default function AdminDashboard({
                                 {rowNumber}
                               </td>
 
-                              {/* 2. NAMA UNIT (Ikon + Nama) */}
+                              {/* 2. NAMA UNIT (Ikon Netral Seragam + Nama) */}
                               <td className="py-3.5 px-4 font-sans">
                                 <div className="flex items-center gap-3">
-                                  {renderUnitIconSmall(unit.icon, unit.color)}
+                                  {renderUnitIconSmall(unit.icon)}
                                   <span className="font-semibold text-[#1E2238] text-xs">
                                     {unit.nama}
                                   </span>
                                 </div>
                               </td>
 
-                              {/* 3. KATEGORI */}
+                              {/* 3. KATEGORI (Kotak Putih Tipis + Titik Indikator) */}
                               <td className="py-3.5 px-4 font-sans">
-                                <span
-                                  className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${isTim
-                                    ? 'bg-[#1E2238]/10 text-[#1E2238] border-[#1E2238]/20'
-                                    : 'bg-[#D9A943]/15 text-[#735109] border-[#D9A943]/35'
-                                    }`}
-                                >
-                                  {unit.kategori}
+                                <span className="inline-flex items-center gap-1.5 rounded-md bg-white border border-slate-200 text-slate-800 text-xs font-medium px-2.5 py-1 whitespace-nowrap">
+                                  <span
+                                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${isTim ? 'bg-slate-500' : 'bg-indigo-600'}`}
+                                  />
+                                  <span>{unit.kategori}</span>
                                 </span>
                               </td>
 
@@ -1707,17 +1697,17 @@ export default function AdminDashboard({
                                 </div>
                               </td>
 
-                              {/* 5. JAM PULANG */}
+                              {/* 5. JAM PULANG (Minimalis Tanpa Kotak) */}
                               <td className="py-3.5 px-4 font-sans">
-                                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#91B85A]/15 text-[#2e4210] border border-[#91B85A]/35 whitespace-nowrap tracking-normal">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#91B85A] shrink-0" />
-                                  <span className="font-semibold text-[#2e4210]">+Selesai Tugas</span>
+                                <span className="inline-flex items-center gap-2 text-slate-700 text-sm font-medium whitespace-nowrap">
+                                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                                  <span>Selesai Tugas</span>
                                 </span>
                               </td>
 
-                              {/* 6. TOTAL STAF */}
+                              {/* 6. TOTAL STAF (Teks Polos Bersih) */}
                               <td className="py-3.5 px-4 text-center font-sans">
-                                <span className="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-[#1E2238] border border-slate-200/80">
+                                <span className="text-slate-700 font-medium">
                                   {(() => {
                                     const count = staffList ? staffList.filter(s => {
                                       if (!s.unit) return false;
