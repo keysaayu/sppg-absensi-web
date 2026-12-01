@@ -38,12 +38,20 @@ export default function AdminLogin({ onLoginSuccess }) {
       );
 
       if (isValid) {
-        if (rememberMe) {
-          localStorage.setItem('sppg_admin_remember', 'true');
-        } else {
+        try {
+          if (rememberMe) {
+            localStorage.setItem('sppg_admin_auth', 'true');
+            sessionStorage.removeItem('sppg_admin_auth');
+          } else {
+            sessionStorage.setItem('sppg_admin_auth', 'true');
+            localStorage.removeItem('sppg_admin_auth');
+          }
+          localStorage.removeItem('sppg_admin_authenticated');
           localStorage.removeItem('sppg_admin_remember');
+        } catch {
+          // Abaikan jika browser membatasi akses storage
         }
-        onLoginSuccess();
+        onLoginSuccess(rememberMe);
       } else {
         setErrorMessage('Username atau kata sandi tidak sesuai. Silakan periksa kembali.');
         setIsLoading(false);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   BarChart3,
   UserCheck,
@@ -141,6 +141,32 @@ export const initialUnitList = [
   }
 ];
 
+const ADMIN_AUTH_KEY = 'sppg_admin_auth';
+
+const hasValidAdminSession = () => {
+  try {
+    return (
+      sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true' ||
+      localStorage.getItem(ADMIN_AUTH_KEY) === 'true'
+    );
+  } catch {
+    return false;
+  }
+};
+
+const clearAdminSession = () => {
+  try {
+    sessionStorage.removeItem(ADMIN_AUTH_KEY);
+    localStorage.removeItem(ADMIN_AUTH_KEY);
+    // Bersihkan juga flag sesi legacy jika masih tersisa
+    sessionStorage.removeItem('sppg_admin_authenticated');
+    localStorage.removeItem('sppg_admin_authenticated');
+    localStorage.removeItem('sppg_admin_remember');
+  } catch {
+    // Abaikan jika browser membatasi akses storage
+  }
+};
+
 export default function AdminDashboard({
   staffList,
   logs,
@@ -150,9 +176,79 @@ export default function AdminDashboard({
   onEditStaff,
   onDeleteStaff
 }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    return localStorage.getItem('sppg_admin_authenticated') === 'true';
-  });
+  const [isAuthenticated, setIsAuthenticated] = useState(() => hasValidAdminSession());
+  const hasLoggedOutRef = useRef(false);
+
+  // Proteksi sesi & blokir celah tombol Back/Forward browser (popstate, pageshow/bfcache, storage)
+  useEffect(() => {
+    const enforceSessionGuard = () => {
+      const valid = hasValidAdminSession();
+      if (!valid) {
+        setIsAuthenticated(false);
+        if (window.location.pathname === '/admin') {
+          window.history.replaceState(null, '', '/admin');
+        }
+      } else {
+        setIsAuthenticated(true);
+      }
+    };
+
+    // Validasi awal saat komponen dimuat
+    enforceSessionGuard();
+
+    const handlePopState = () => {
+      const valid = hasValidAdminSession();
+      if (!valid) {
+        setIsAuthenticated(false);
+        if (hasLoggedOutRef.current || window.location.pathname === '/admin') {
+          window.history.replaceState(null, '', '/admin');
+          if (hasLoggedOutRef.current) {
+            window.history.pushState(null, '', '/admin');
+          }
+        }
+      } else {
+        setIsAuthenticated(true);
+      }
+    };
+
+    const handlePageShow = (event) => {
+      const valid = hasValidAdminSession();
+      if (event.persisted || !valid) {
+        setIsAuthenticated(valid);
+        if (!valid && window.location.pathname === '/admin') {
+          window.history.replaceState(null, '', '/admin');
+        }
+      }
+    };
+
+    const handleStorageChange = (event) => {
+      if (
+        !event.key ||
+        event.key === ADMIN_AUTH_KEY ||
+        event.key === 'sppg_admin_authenticated'
+      ) {
+        enforceSessionGuard();
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        enforceSessionGuard();
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('pageshow', handlePageShow);
+    window.addEventListener('storage', handleStorageChange);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('pageshow', handlePageShow);
+      window.removeEventListener('storage', handleStorageChange);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, []);
 
   const [activeMenu, setActiveMenu] = useState('monitoring');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -506,22 +602,42 @@ export default function AdminDashboard({
     { id: 'laporan', label: 'Pelaporan & Rekap', icon: Printer },
   ];
 
+  const handleLoginSuccess = (rememberMe = false) => {
+    try {
+      if (rememberMe) {
+        localStorage.setItem(ADMIN_AUTH_KEY, 'true');
+        sessionStorage.removeItem(ADMIN_AUTH_KEY);
+      } else {
+        sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
+        localStorage.removeItem(ADMIN_AUTH_KEY);
+      }
+      localStorage.removeItem('sppg_admin_authenticated');
+      localStorage.removeItem('sppg_admin_remember');
+    } catch {
+      // Abaikan jika browser membatasi akses storage
+    }
+    hasLoggedOutRef.current = false;
+    window.history.replaceState(null, '', '/admin');
+    setIsAuthenticated(true);
+  };
+
   const handleLogout = () => {
     if (confirm("Apakah Anda yakin ingin keluar dari sesi admin?")) {
+      clearAdminSession();
+      hasLoggedOutRef.current = true;
       setIsAuthenticated(false);
-      localStorage.removeItem('sppg_admin_authenticated');
+      setActiveMenu('monitoring');
+      setIsSidebarOpen(false);
+      window.history.replaceState(null, '', '/admin');
+      window.history.pushState(null, '', '/admin');
     }
   };
 
-  if (!isAuthenticated) {
-    return (
-      <AdminLogin
-        onLoginSuccess={() => {
-          setIsAuthenticated(true);
-          localStorage.setItem('sppg_admin_authenticated', 'true');
-        }}
-      />
-    );
+  // Validasi ulang keberadaan sesi valid setiap render sebelum menampilkan Dashboard
+  const hasActiveSession = isAuthenticated && hasValidAdminSession();
+
+  if (!hasActiveSession) {
+    return <AdminLogin onLoginSuccess={handleLoginSuccess} />;
   }
 
   return (
@@ -1595,7 +1711,7 @@ export default function AdminDashboard({
                               <td className="py-3.5 px-4 font-sans">
                                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#91B85A]/15 text-[#2e4210] border border-[#91B85A]/35 whitespace-nowrap tracking-normal">
                                   <span className="w-1.5 h-1.5 rounded-full bg-[#91B85A] shrink-0" />
-                                  <span className="font-semibold text-[#2e4210]">Selesai Tugas</span>
+                                  <span className="font-semibold text-[#2e4210]">+Selesai Tugas</span>
                                 </span>
                               </td>
 
