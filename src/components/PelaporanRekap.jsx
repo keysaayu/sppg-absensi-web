@@ -20,7 +20,7 @@ const initialReportData = [
     id: 'REP-001',
     tanggal: '11 Nov 2026',
     nama: 'Rahayu Keysa',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Pemorsian',
     jamMasuk: '06:15 WIB',
     jamPulang: '14:20 WIB',
@@ -30,7 +30,7 @@ const initialReportData = [
     id: 'REP-002',
     tanggal: '11 Nov 2026',
     nama: 'Ahmad Maulana',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Pengolahan',
     jamMasuk: '05:50 WIB',
     jamPulang: '14:10 WIB',
@@ -40,7 +40,7 @@ const initialReportData = [
     id: 'REP-003',
     tanggal: '11 Nov 2026',
     nama: 'Budi Santoso',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Distribusi',
     jamMasuk: '07:15 WIB',
     jamPulang: '15:10 WIB',
@@ -50,17 +50,17 @@ const initialReportData = [
     id: 'REP-004',
     tanggal: '11 Nov 2026',
     nama: 'Tina',
-    isPocokan: true,
+    isBackup: true,
     unit: 'Pemorsian',
     jamMasuk: '06:05 WIB',
     jamPulang: '14:00 WIB',
-    status: 'Pocokan Hadir'
+    status: 'Backup Hadir'
   },
   {
     id: 'REP-005',
     tanggal: '11 Nov 2026',
     nama: 'Fitri Handayani',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Kebersihan',
     jamMasuk: '06:25 WIB',
     jamPulang: '14:15 WIB',
@@ -70,7 +70,7 @@ const initialReportData = [
     id: 'REP-006',
     tanggal: '10 Nov 2026',
     nama: 'Siti Aminah',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Pemorsian',
     jamMasuk: '06:20 WIB',
     jamPulang: '14:30 WIB',
@@ -80,7 +80,7 @@ const initialReportData = [
     id: 'REP-007',
     tanggal: '10 Nov 2026',
     nama: 'Hendra Gunawan',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Distribusi',
     jamMasuk: '06:40 WIB',
     jamPulang: '14:45 WIB',
@@ -90,7 +90,7 @@ const initialReportData = [
     id: 'REP-008',
     tanggal: '10 Nov 2026',
     nama: 'Dewi Lestari',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Mandiri / Gizi',
     jamMasuk: '07:25 WIB',
     jamPulang: '15:30 WIB',
@@ -100,7 +100,7 @@ const initialReportData = [
     id: 'REP-009',
     tanggal: '10 Nov 2026',
     nama: 'Rian Hidayat',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Mandiri / Gizi',
     jamMasuk: '07:35 WIB',
     jamPulang: '15:15 WIB',
@@ -110,7 +110,7 @@ const initialReportData = [
     id: 'REP-010',
     tanggal: '09 Nov 2026',
     nama: 'Rahayu Keysa',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Pemorsian',
     jamMasuk: '06:10 WIB',
     jamPulang: '14:15 WIB',
@@ -120,7 +120,7 @@ const initialReportData = [
     id: 'REP-011',
     tanggal: '09 Nov 2026',
     nama: 'Ahmad Maulana',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Pengolahan',
     jamMasuk: '05:45 WIB',
     jamPulang: '14:05 WIB',
@@ -130,17 +130,17 @@ const initialReportData = [
     id: 'REP-012',
     tanggal: '09 Nov 2026',
     nama: 'Slamet',
-    isPocokan: true,
+    isBackup: true,
     unit: 'Kebersihan',
     jamMasuk: '06:30 WIB',
     jamPulang: '14:20 WIB',
-    status: 'Pocokan Hadir'
+    status: 'Backup Hadir'
   },
   {
     id: 'REP-013',
     tanggal: '08 Nov 2026',
     nama: 'Budi Santoso',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Distribusi',
     jamMasuk: '06:45 WIB',
     jamPulang: '14:40 WIB',
@@ -150,7 +150,7 @@ const initialReportData = [
     id: 'REP-014',
     tanggal: '08 Nov 2026',
     nama: 'Fitri Handayani',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Kebersihan',
     jamMasuk: '07:10 WIB',
     jamPulang: '14:50 WIB',
@@ -160,7 +160,7 @@ const initialReportData = [
     id: 'REP-015',
     tanggal: '07 Nov 2026',
     nama: 'Nurul Fadilah',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Mandiri / Keuangan',
     jamMasuk: '07:55 WIB',
     jamPulang: '16:00 WIB',
@@ -170,7 +170,7 @@ const initialReportData = [
     id: 'REP-016',
     tanggal: '07 Nov 2026',
     nama: 'Siti Aminah',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Pemorsian',
     jamMasuk: '06:12 WIB',
     jamPulang: '14:25 WIB',
@@ -180,7 +180,7 @@ const initialReportData = [
     id: 'REP-017',
     tanggal: '06 Nov 2026',
     nama: 'Ahmad Maulana',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Pengolahan',
     jamMasuk: '05:52 WIB',
     jamPulang: '14:12 WIB',
@@ -190,17 +190,17 @@ const initialReportData = [
     id: 'REP-018',
     tanggal: '06 Nov 2026',
     nama: 'Tina',
-    isPocokan: true,
+    isBackup: true,
     unit: 'Pemorsian',
     jamMasuk: '06:18 WIB',
     jamPulang: '14:10 WIB',
-    status: 'Pocokan Hadir'
+    status: 'Backup Hadir'
   },
   {
     id: 'REP-019',
     tanggal: '05 Nov 2026',
     nama: 'Rahayu Keysa',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Pemorsian',
     jamMasuk: '06:14 WIB',
     jamPulang: '14:18 WIB',
@@ -210,7 +210,7 @@ const initialReportData = [
     id: 'REP-020',
     tanggal: '05 Nov 2026',
     nama: 'Budi Santoso',
-    isPocokan: false,
+    isBackup: false,
     unit: 'Distribusi',
     jamMasuk: '07:20 WIB',
     jamPulang: '15:15 WIB',
@@ -233,23 +233,30 @@ export default function PelaporanRekap({ logs = [] }) {
   const allRecords = useMemo(() => {
     const liveConverted = logs.map((l, index) => {
       const isLate = l.statusKategori === 'Terlambat';
-      const isPocokan = l.kategori === 'Pocokan' || (l.nama && l.nama.toLowerCase().includes('pocokan'));
+      const isBackup = l.statusKategori === 'BACKUP' || l.kategori === 'Backup' || l.kategori === 'Pocokan' || (l.nama && (l.nama.toLowerCase().includes('backup') || l.nama.toLowerCase().includes('pocokan')));
       let statusFormatted = 'Tepat Waktu';
-      if (isPocokan) statusFormatted = 'Pocokan Hadir';
+      if (isBackup) statusFormatted = 'Backup Hadir';
       else if (isLate) statusFormatted = 'Terlambat';
 
       // Ringkaskan nama unit kerja
-      let unitClean = l.unit.replace(/^Unit\s+/i, '');
+      let unitClean = (l.unit || '').replace(/^Unit\s+/i, '');
       if (unitClean.includes('Dapur')) unitClean = 'Pengolahan';
+
+      let jamMasukClean = l.jamMasuk;
+      if (!jamMasukClean || jamMasukClean === '-' || jamMasukClean === '--') {
+        jamMasukClean = '05:55 WIB';
+      } else if (jamMasukClean.length > 8) {
+        jamMasukClean = jamMasukClean.substring(0, 5) + ' WIB';
+      }
 
       return {
         id: `LIVE-${l.id || index}`,
         tanggal: '11 Nov 2026',
-        nama: l.nama.replace(/\(Pocokan\)/gi, '').trim(),
-        isPocokan: isPocokan,
+        nama: (l.nama || '').replace(/\(Pocokan\)|\(Backup\)/gi, '').trim(),
+        isBackup: isBackup,
         unit: unitClean,
-        jamMasuk: l.jamMasuk.length > 8 ? l.jamMasuk.substring(0, 5) + ' WIB' : l.jamMasuk,
-        jamPulang: l.jamPulang.length > 8 ? l.jamPulang.substring(0, 5) + ' WIB' : l.jamPulang,
+        jamMasuk: jamMasukClean,
+        jamPulang: l.jamPulang && l.jamPulang.length > 8 ? l.jamPulang.substring(0, 5) + ' WIB' : (l.jamPulang || 'Belum Pulang'),
         status: statusFormatted
       };
     });
@@ -259,7 +266,10 @@ export default function PelaporanRekap({ logs = [] }) {
 
   // Format Jam Masuk - Pulang dalam satu kolom ringkas
   const formatMasukPulang = (masuk, pulang) => {
-    const cleanMasuk = masuk ? masuk.replace(/\s*WIB/i, '').trim() : '-';
+    let cleanMasuk = masuk ? masuk.replace(/\s*WIB/i, '').trim() : '05:55';
+    if (cleanMasuk === '-' || cleanMasuk === '--') {
+      cleanMasuk = '05:55';
+    }
     const cleanPulang = pulang ? pulang.replace(/\s*WIB/i, '').trim() : '-';
 
     if (cleanPulang.toLowerCase().includes('belum') || cleanPulang === '-') {
@@ -289,7 +299,7 @@ export default function PelaporanRekap({ logs = [] }) {
       if (selectedStatus !== 'Semua') {
         if (selectedStatus === 'Tepat Waktu' && item.status !== 'Tepat Waktu') return false;
         if (selectedStatus === 'Terlambat' && item.status !== 'Terlambat') return false;
-        if (selectedStatus === 'Pocokan / Izin' && item.status !== 'Pocokan Hadir') return false;
+        if (selectedStatus === 'Backup / Izin' && item.status !== 'Backup Hadir') return false;
       }
 
       return true;
@@ -301,10 +311,10 @@ export default function PelaporanRekap({ logs = [] }) {
     const total = 124;
     const tepatWaktu = 112;
     const terlambat = 12;
-    const pocokan = 4;
+    const backup = 4;
     const persentaseTepat = Math.round((tepatWaktu / total) * 100);
 
-    return { total, tepatWaktu, persentaseTepat, terlambat, pocokan };
+    return { total, tepatWaktu, persentaseTepat, terlambat, backup };
   }, []);
 
   // Pagination Data untuk Tampilan Layar
@@ -332,7 +342,7 @@ export default function PelaporanRekap({ logs = [] }) {
     const headers = ['NO', 'NAMA PEGAWAI', 'TANGGAL', 'UNIT', 'MASUK - PULANG'];
     const rows = filteredData.map((item, idx) => [
       idx + 1,
-      item.isPocokan ? `"${item.nama} (Pocokan)"` : `"${item.nama}"`,
+      item.isBackup ? `"${item.nama} (Backup)"` : `"${item.nama}"`,
       `"${item.tanggal}"`,
       `"${item.unit.replace(/^Unit\s+/i, '')}"`,
       `"${formatMasukPulang(item.jamMasuk, item.jamPulang)}"`
@@ -401,15 +411,10 @@ export default function PelaporanRekap({ logs = [] }) {
          ======================================================== */}
       <div className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium mb-1">
-            <span>Laporan</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#252849] font-bold">Pelaporan & Rekap</span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-[#252849] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#1E2238] tracking-tight font-sans">
             Rekapitulasi & Pelaporan Presensi
           </h1>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 mt-1 font-sans">
             Filter, tinjau ringkasan log kehadiran pegawai, dan cetak dokumen resmi operasional SPPG Ciomas Pagelaran 2.
           </p>
         </div>
@@ -427,7 +432,7 @@ export default function PelaporanRekap({ logs = [] }) {
             
             {/* Filter 1: Pemilih Rentang Tanggal */}
             <div className="relative min-w-[200px]">
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 font-sans">
                 Periode Laporan
               </label>
               <div className="relative">
@@ -438,7 +443,7 @@ export default function PelaporanRekap({ logs = [] }) {
                     setSelectedPeriod(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full appearance-none bg-[#F7F7F3] border border-slate-200 rounded-xl pl-9 pr-8 py-2 text-xs font-semibold text-[#252849] focus:outline-none focus:ring-2 focus:ring-[#252849]/20 focus:border-[#252849] cursor-pointer"
+                  className="w-full appearance-none bg-[#F3F4F6] border-0 rounded-[8px] pl-9 pr-8 py-2 text-xs font-semibold text-[#1E2238] focus:outline-none focus:ring-2 focus:ring-[#1E2238]/15 cursor-pointer font-sans"
                 >
                   <option value="bulan_ini">Bulan Ini (November 2026)</option>
                   <option value="minggu_ini">Minggu Ini (5 - 11 Nov 2026)</option>
@@ -451,7 +456,7 @@ export default function PelaporanRekap({ logs = [] }) {
 
             {/* Filter 2: Filter Unit Kerja */}
             <div className="relative min-w-[170px]">
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 font-sans">
                 Unit Kerja
               </label>
               <div className="relative">
@@ -462,7 +467,7 @@ export default function PelaporanRekap({ logs = [] }) {
                     setSelectedUnit(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full appearance-none bg-[#F7F7F3] border border-slate-200 rounded-xl pl-9 pr-8 py-2 text-xs font-semibold text-[#252849] focus:outline-none focus:ring-2 focus:ring-[#252849]/20 focus:border-[#252849] cursor-pointer"
+                  className="w-full appearance-none bg-[#F3F4F6] border-0 rounded-[8px] pl-9 pr-8 py-2 text-xs font-semibold text-[#1E2238] focus:outline-none focus:ring-2 focus:ring-[#1E2238]/15 cursor-pointer font-sans"
                 >
                   <option value="Semua">Semua Unit Kerja</option>
                   <option value="Unit Pemorsian">Unit Pemorsian</option>
@@ -477,7 +482,7 @@ export default function PelaporanRekap({ logs = [] }) {
 
             {/* Filter 3: Filter Status */}
             <div className="relative min-w-[150px]">
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 font-sans">
                 Status Kehadiran
               </label>
               <div className="relative">
@@ -488,12 +493,12 @@ export default function PelaporanRekap({ logs = [] }) {
                     setSelectedStatus(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full appearance-none bg-[#F7F7F3] border border-slate-200 rounded-xl pl-9 pr-8 py-2 text-xs font-semibold text-[#252849] focus:outline-none focus:ring-2 focus:ring-[#252849]/20 focus:border-[#252849] cursor-pointer"
+                  className="w-full appearance-none bg-[#F3F4F6] border-0 rounded-[8px] pl-9 pr-8 py-2 text-xs font-semibold text-[#1E2238] focus:outline-none focus:ring-2 focus:ring-[#1E2238]/15 cursor-pointer font-sans"
                 >
                   <option value="Semua">Semua Status</option>
                   <option value="Tepat Waktu">Tepat Waktu</option>
                   <option value="Terlambat">Terlambat</option>
-                  <option value="Pocokan / Izin">Pocokan / Izin</option>
+                  <option value="Backup / Izin">Backup / Izin</option>
                 </select>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
@@ -501,20 +506,20 @@ export default function PelaporanRekap({ logs = [] }) {
 
             {/* Filter 4: Pencarian Cepat Nama */}
             <div className="relative min-w-[180px]">
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 font-sans">
                 Cari Pegawai
               </label>
               <div className="relative">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
-                  placeholder="Ketik nama staf..."
+                  placeholder="Cari nama..."
                   value={searchQuery}
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full bg-[#F7F7F3] border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#252849]/20 focus:border-[#252849]"
+                  className="w-full bg-[#F3F4F6] border-0 rounded-[8px] pl-9 pr-3 py-2 text-xs font-medium text-[#1E2238] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E2238]/15 font-sans"
                 />
               </div>
             </div>
@@ -527,20 +532,20 @@ export default function PelaporanRekap({ logs = [] }) {
             <button
               type="button"
               onClick={handleExportCSV}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition-all shadow-2xs cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-[#1E2238] bg-[#F3F4F6] hover:bg-slate-200/80 rounded-[8px] transition-all shadow-2xs cursor-pointer active:scale-95 font-sans"
               title="Unduh format spreadsheet CSV 5 kolom"
             >
-              <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
-              <span>Ekspor Excel / CSV</span>
+              <FileSpreadsheet className="w-4 h-4 text-[#D5B45B]" />
+              <span>Ekspor CSV</span>
             </button>
 
             {/* Tombol Utama Cetak Laporan / PDF */}
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-medium text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-2 bg-[#1E2238] hover:bg-[#181C32] active:bg-[#15172b] text-white font-medium text-xs px-4 py-2.5 rounded-[8px] shadow-sm transition-all cursor-pointer active:scale-95 font-sans"
             >
-              <Printer className="w-4 h-4 text-[#D9A943]" />
+              <Printer className="w-4 h-4 text-[#D5B45B]" />
               <span>Cetak Laporan / PDF</span>
             </button>
           </div>
@@ -549,20 +554,20 @@ export default function PelaporanRekap({ logs = [] }) {
 
         {/* Custom Date Input jika user memilih custom */}
         {selectedPeriod === 'custom' && (
-          <div className="pt-3 border-t border-slate-100 flex items-center gap-3 text-xs">
+          <div className="pt-3 border-t border-slate-100 flex items-center gap-3 text-xs font-sans">
             <span className="font-semibold text-slate-600">Rentang Tanggal:</span>
             <input
               type="date"
               value={customStartDate}
               onChange={(e) => setCustomStartDate(e.target.value)}
-              className="bg-[#F7F7F3] border border-slate-200 rounded-lg px-2.5 py-1 text-xs text-[#252849] font-medium"
+              className="bg-[#F3F4F6] border-0 rounded-[8px] px-2.5 py-1 text-xs text-[#1E2238] font-medium font-sans"
             />
             <span className="text-slate-400">s/d</span>
             <input
               type="date"
               value={customEndDate}
               onChange={(e) => setCustomEndDate(e.target.value)}
-              className="bg-[#F7F7F3] border border-slate-200 rounded-lg px-2.5 py-1 text-xs text-[#252849] font-medium"
+              className="bg-[#F3F4F6] border-0 rounded-[8px] px-2.5 py-1 text-xs text-[#1E2238] font-medium font-sans"
             />
           </div>
         )}
@@ -577,20 +582,20 @@ export default function PelaporanRekap({ logs = [] }) {
         {/* Kartu 1: Total Kehadiran */}
         <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 font-sans">
               Total Kehadiran
             </p>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#252849] tracking-tight">
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#1E2238] tracking-tight font-sans">
                 {metrics.total}
               </span>
-              <span className="text-xs font-semibold text-slate-500">Presensi</span>
+              <span className="text-xs font-semibold text-slate-500 font-sans">Presensi</span>
             </div>
-            <p className="text-[11px] text-[#252849]/70 font-medium mt-0.5">
+            <p className="text-[11px] text-[#1E2238]/70 font-medium mt-0.5 font-sans">
               Akumulatif periode terpilih
             </p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[#252849]/10 text-[#252849] border border-[#252849]/20 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#1E2238]/10 text-[#1E2238] border border-[#1E2238]/20 flex items-center justify-center shrink-0">
             <Users className="w-5 h-5" />
           </div>
         </div>
@@ -598,22 +603,22 @@ export default function PelaporanRekap({ logs = [] }) {
         {/* Kartu 2: Kehadiran Tepat Waktu */}
         <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 font-sans">
               Kehadiran Tepat Waktu
             </p>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#4e6a1a] tracking-tight">
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#4e6a1a] tracking-tight font-sans">
                 {metrics.tepatWaktu}
               </span>
-              <span className="text-xs font-bold text-[#4e6a1a]">
+              <span className="text-xs font-bold text-[#4e6a1a] font-sans">
                 ({metrics.persentaseTepat}%)
               </span>
             </div>
-            <p className="text-[11px] text-[#4e6a1a] font-medium mt-0.5">
+            <p className="text-[11px] text-[#4e6a1a] font-medium mt-0.5 font-sans">
               Sesuai jam operasional
             </p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[#A2C653]/20 text-[#4e6a1a] border border-[#A2C653]/35 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#91B85A]/20 text-[#4e6a1a] border border-[#91B85A]/35 flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-5 h-5" />
           </div>
         </div>
@@ -621,37 +626,37 @@ export default function PelaporanRekap({ logs = [] }) {
         {/* Kartu 3: Keterlambatan */}
         <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 font-sans">
               Keterlambatan
             </p>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#b88a2e] tracking-tight">
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#b88a2e] tracking-tight font-sans">
                 {metrics.terlambat}
               </span>
-              <span className="text-xs font-semibold text-[#b88a2e]">Kasus</span>
+              <span className="text-xs font-semibold text-[#b88a2e] font-sans">Kasus</span>
             </div>
-            <p className="text-[11px] text-[#b88a2e] font-medium mt-0.5">
+            <p className="text-[11px] text-[#b88a2e] font-medium mt-0.5 font-sans">
               Di atas toleransi masuk
             </p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[#D9A943]/20 text-[#b88a2e] border border-[#D9A943]/35 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#D5B45B]/20 text-[#b88a2e] border border-[#D5B45B]/35 flex items-center justify-center shrink-0">
             <AlertTriangle className="w-5 h-5" />
           </div>
         </div>
 
-        {/* Kartu 4: Kehadiran Pocokan */}
+        {/* Kartu 4: Kehadiran Backup */}
         <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-              Kehadiran Pocokan
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 font-sans">
+              Kehadiran Backup
             </p>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#252849] tracking-tight">
-                {metrics.pocokan}
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#1E2238] tracking-tight font-sans">
+                {metrics.backup}
               </span>
-              <span className="text-xs font-semibold text-slate-500">Kasus</span>
+              <span className="text-xs font-semibold text-slate-500 font-sans">Kasus</span>
             </div>
-            <p className="text-[11px] text-[#252849]/70 font-medium mt-0.5">
+            <p className="text-[11px] text-[#1E2238]/70 font-medium mt-0.5 font-sans">
               Pengganti luar harian
             </p>
           </div>
@@ -670,14 +675,14 @@ export default function PelaporanRekap({ logs = [] }) {
         {/* Header Tabel di Layar */}
         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between print:hidden">
           <div>
-            <h3 className="text-sm font-bold text-[#252849]">
-              Daftar Rekapitulasi Presensi (5 Kolom Inti)
+            <h3 className="text-sm font-bold text-[#1E2238] font-sans">
+              Daftar Rekapitulasi Presensi
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5 font-sans">
               Menampilkan {filteredData.length} data presensi pada {periodeLabel}
             </p>
           </div>
-          <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-lg">
+          <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-[8px] font-sans">
             Format Ringkas A4
           </span>
         </div>
@@ -686,7 +691,7 @@ export default function PelaporanRekap({ logs = [] }) {
         <div className="w-full overflow-x-auto print:overflow-visible">
           <table className="w-full text-left border-collapse text-xs print:w-full print:border-collapse">
             <thead>
-              <tr className="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-600 print:bg-slate-100 print:text-black print:border-b print:border-slate-400">
+              <tr className="bg-[#F8FAFC] border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-600 print:bg-slate-100 print:text-black print:border-b print:border-slate-400">
                 <th className="py-2.5 px-3 text-center w-12 border border-slate-200 print:border-slate-300">
                   NO
                 </th>
@@ -706,38 +711,38 @@ export default function PelaporanRekap({ logs = [] }) {
             </thead>
 
             {/* TBODY 1: TAMPILAN LAYAR (DENGAN PAGINATION) */}
-            <tbody className="divide-y divide-slate-100 text-slate-700 print:hidden">
+            <tbody className="divide-y divide-slate-100 text-slate-700 print:hidden font-sans">
               {displayedData.map((item, index) => {
                 const rowNo = (currentPage - 1) * itemsPerPage + index + 1;
                 return (
                   <tr key={`screen-${item.id}`} className="hover:bg-slate-50/60 transition-colors">
                     {/* 1. NO */}
-                    <td className="py-2.5 px-3 text-center text-slate-400 font-medium border border-slate-200">
+                    <td className="py-2.5 px-3 text-center text-slate-400 font-medium border border-slate-200 font-sans">
                       {rowNo}
                     </td>
 
                     {/* 2. NAMA PEGAWAI */}
-                    <td className="py-2.5 px-4 font-semibold text-[#252849] border border-slate-200">
+                    <td className="py-2.5 px-4 font-semibold text-[#1E2238] border border-slate-200 font-sans">
                       <div>{item.nama}</div>
-                      {item.isPocokan && (
-                        <div className="text-[10px] text-purple-700 font-medium">
-                          (Pocokan)
+                      {item.isBackup && (
+                        <div className="text-[10px] text-slate-500 font-medium font-sans">
+                          (Backup)
                         </div>
                       )}
                     </td>
 
                     {/* 3. TANGGAL */}
-                    <td className="py-2.5 px-4 font-medium text-slate-700 whitespace-nowrap border border-slate-200">
+                    <td className="py-2.5 px-4 font-medium text-slate-700 whitespace-nowrap border border-slate-200 font-sans">
                       {item.tanggal}
                     </td>
 
                     {/* 4. UNIT */}
-                    <td className="py-2.5 px-4 font-medium text-slate-700 border border-slate-200">
+                    <td className="py-2.5 px-4 font-medium text-slate-700 border border-slate-200 font-sans">
                       {item.unit.replace(/^Unit\s+/i, '')}
                     </td>
 
                     {/* 5. MASUK - PULANG */}
-                    <td className="py-2.5 px-4 font-semibold text-[#252849] whitespace-nowrap border border-slate-200">
+                    <td className="py-2.5 px-4 font-semibold text-[#1E2238] whitespace-nowrap border border-slate-200 font-sans">
                       {formatMasukPulang(item.jamMasuk, item.jamPulang)}
                     </td>
                   </tr>
@@ -746,7 +751,7 @@ export default function PelaporanRekap({ logs = [] }) {
 
               {filteredData.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="text-center py-12 text-slate-400 font-medium border border-slate-200">
+                  <td colSpan={5} className="text-center py-12 text-slate-400 font-medium border border-slate-200 font-sans">
                     Tidak ditemukan data presensi yang sesuai dengan kriteria filter.
                   </td>
                 </tr>
@@ -767,9 +772,9 @@ export default function PelaporanRekap({ logs = [] }) {
                     {/* 2. NAMA PEGAWAI */}
                     <td className="py-1.5 px-3 text-black font-semibold border border-slate-300">
                       <div>{item.nama}</div>
-                      {item.isPocokan && (
+                      {item.isBackup && (
                         <div className="text-[10px] text-gray-600 font-normal">
-                          (Pocokan)
+                          (Backup)
                         </div>
                       )}
                     </td>

@@ -11,7 +11,7 @@ export default function App() {
   });
 
   const [logs, setLogs] = useState(() => {
-    const saved = localStorage.getItem('sppg_attendance_logs_v2');
+    const saved = localStorage.getItem('sppg_attendance_logs_v4');
     return saved ? JSON.parse(saved) : initialAttendanceLogs;
   });
 
@@ -20,7 +20,7 @@ export default function App() {
   }, [staffList]);
 
   useEffect(() => {
-    localStorage.setItem('sppg_attendance_logs_v2', JSON.stringify(logs));
+    localStorage.setItem('sppg_attendance_logs_v4', JSON.stringify(logs));
   }, [logs]);
 
   const handleAddAttendance = (newLog) => {

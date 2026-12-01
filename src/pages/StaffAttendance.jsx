@@ -1,18 +1,19 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  CheckCircle2, 
-  ChevronDown, 
-  ChevronRight,
-  AlertCircle, 
-  Calendar, 
-  User, 
-  Building2, 
-  LogIn, 
-  LogOut, 
-  Sparkles, 
+import {
+  CheckCircle2,
+  AlertCircle,
+  Calendar,
+  Clock,
+  MapPin,
+  User,
+  Building2,
+  LogIn,
+  LogOut,
+  Sparkles,
   ShieldCheck,
   Search,
-  X
+  X,
+  ChevronRight
 } from 'lucide-react';
 
 export default function StaffAttendance({ staffList, onRecordAttendance }) {
@@ -75,11 +76,11 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
   }, [staffList, selectedStaffId]);
 
   const unitFilterCategories = [
-    'Semua', 
-    'Pemorsian', 
-    'Pengolahan', 
-    'Distribusi', 
-    'Kebersihan', 
+    'Semua',
+    'Pemorsian',
+    'Pengolahan',
+    'Distribusi',
+    'Kebersihan',
     'Lainnya'
   ];
 
@@ -109,7 +110,7 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
         return unitLower.includes('kebersihan') || unitLower.includes('cuci') || unitLower.includes('sanitasi');
       }
       if (selectedUnitFilter === 'Lainnya') {
-        const isStandard = 
+        const isStandard =
           unitLower.includes('pemorsian') ||
           unitLower.includes('pengolahan') ||
           unitLower.includes('dapur') ||
@@ -134,20 +135,20 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
   };
 
   const formatTime = (date) => {
-    return date.toLocaleTimeString('id-ID', { 
-      hour: '2-digit', 
-      minute: '2-digit', 
+    return date.toLocaleTimeString('id-ID', {
+      hour: '2-digit',
+      minute: '2-digit',
       second: '2-digit',
-      hour12: false 
+      hour12: false
     }).replace(/\./g, ':');
   };
 
   const formatDate = (date) => {
-    return date.toLocaleDateString('id-ID', { 
-      weekday: 'long', 
-      day: 'numeric', 
-      month: 'short', 
-      year: 'numeric' 
+    return date.toLocaleDateString('id-ID', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
     });
   };
 
@@ -198,84 +199,268 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F3] flex flex-col justify-center items-center px-4 py-8 relative overflow-hidden font-sans">
-      
-      {/* Ambient soft glow background BGN theme */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-80 bg-gradient-to-b from-[#252849]/5 via-[#D9A943]/5 to-transparent blur-3xl -z-10 pointer-events-none"></div>
+    <div className="min-h-screen bg-[#F7F8F5] text-[#252747] flex flex-col justify-between items-center px-4 py-5 sm:py-8 relative overflow-x-hidden font-sans">
 
-      <div className="w-full max-w-md relative z-10">
+      {/* Top subtle government accent bar */}
+      <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#252747] via-[#D5B45B] to-[#252747] opacity-80" />
 
-        {/* 1. Header Minimalis SPPG (Badan Gizi Nasional) */}
-        <div className="text-center mb-5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-[#252849]/10 text-[#252849] rounded-full text-[11px] font-semibold mb-2.5 shadow-xs">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#A2C653] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#A2C653]"></span>
+      {/* Dekorasi Abstrak Geometris Sudut (Lengkungan & Gelombang Elegan Navy & Gold) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none -z-0" aria-hidden="true">
+        {/* Sudut Kanan Atas: Gelombang & Lengkungan Konsentris */}
+        <svg
+          className="absolute -top-10 -right-10 w-72 h-72 sm:w-96 sm:h-96"
+          viewBox="0 0 360 360"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          {/* Soft tinted geometric wave */}
+          <path
+            d="M360 0V260C260 260 180 180 180 0H360Z"
+            fill="#D5B45B"
+            fillOpacity="0.05"
+          />
+          {/* Main Gold Wave Stroke */}
+          <path
+            d="M360 80C240 80 140 180 140 360"
+            stroke="#D5B45B"
+            strokeWidth="1.8"
+            strokeOpacity="0.45"
+          />
+          {/* Secondary Gold Dashed Line */}
+          <path
+            d="M360 130C270 130 190 210 190 360"
+            stroke="#D5B45B"
+            strokeWidth="1.5"
+            strokeDasharray="6 6"
+            strokeOpacity="0.35"
+          />
+          {/* Navy Concentric Arc 1 */}
+          <circle
+            cx="360"
+            cy="0"
+            r="320"
+            stroke="#252747"
+            strokeWidth="1.8"
+            strokeOpacity="0.22"
+          />
+          {/* Navy Concentric Arc 2 (Dashed) */}
+          <circle
+            cx="360"
+            cy="0"
+            r="240"
+            stroke="#252747"
+            strokeWidth="1.5"
+            strokeDasharray="4 6"
+            strokeOpacity="0.18"
+          />
+          {/* Navy Concentric Arc 3 */}
+          <circle
+            cx="360"
+            cy="0"
+            r="160"
+            stroke="#252747"
+            strokeWidth="1.8"
+            strokeOpacity="0.20"
+          />
+          {/* Tiny Geometric Accent Dots */}
+          <circle cx="200" cy="160" r="3" fill="#D5B45B" fillOpacity="0.5" />
+          <circle cx="280" cy="80" r="2.5" fill="#252747" fillOpacity="0.3" />
+          <circle cx="120" cy="240" r="2" fill="#D5B45B" fillOpacity="0.4" />
+        </svg>
+
+        {/* Sudut Kiri Bawah: Gelombang & Lengkungan Geometris */}
+        <svg
+          className="absolute -bottom-12 -left-12 w-80 h-80 sm:w-96 sm:h-96"
+          viewBox="0 0 380 380"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          {/* Soft tinted navy curve */}
+          <path
+            d="M0 380V120C120 120 200 200 200 380H0Z"
+            fill="#252747"
+            fillOpacity="0.04"
+          />
+          {/* Navy Sweeping Wave Stroke */}
+          <path
+            d="M0 160C160 160 260 260 260 380"
+            stroke="#252747"
+            strokeWidth="1.8"
+            strokeOpacity="0.22"
+          />
+          {/* Gold Concentric Wave Stroke */}
+          <path
+            d="M0 210C130 210 210 290 210 380"
+            stroke="#D5B45B"
+            strokeWidth="1.8"
+            strokeOpacity="0.45"
+          />
+          {/* Gold Dashed Accent Line */}
+          <path
+            d="M0 260C90 260 150 320 150 380"
+            stroke="#D5B45B"
+            strokeWidth="1.5"
+            strokeDasharray="5 5"
+            strokeOpacity="0.35"
+          />
+          {/* Navy Outer Ring */}
+          <circle
+            cx="0"
+            cy="380"
+            r="340"
+            stroke="#252747"
+            strokeWidth="1.5"
+            strokeDasharray="4 6"
+            strokeOpacity="0.18"
+          />
+          {/* Tiny Accent Dots */}
+          <circle cx="160" cy="220" r="3" fill="#D5B45B" fillOpacity="0.5" />
+          <circle cx="80" cy="300" r="2.5" fill="#252747" fillOpacity="0.35" />
+        </svg>
+
+        {/* Sudut Kiri Atas: Lengkungan Minimalis Gold */}
+        <svg
+          className="absolute top-12 -left-8 w-48 h-48 sm:w-56 sm:h-56"
+          viewBox="0 0 200 200"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0 30C60 30 110 80 110 140"
+            stroke="#D5B45B"
+            strokeWidth="1.6"
+            strokeOpacity="0.35"
+          />
+          <path
+            d="M0 70C40 70 70 100 70 140"
+            stroke="#252747"
+            strokeWidth="1.4"
+            strokeDasharray="4 4"
+            strokeOpacity="0.2"
+          />
+          <circle cx="90" cy="110" r="2.5" fill="#D5B45B" fillOpacity="0.45" />
+        </svg>
+
+        {/* Sudut Kanan Bawah: Lengkungan Minimalis Navy & Gold */}
+        <svg
+          className="absolute bottom-16 -right-6 w-52 h-52 sm:w-64 sm:h-64"
+          viewBox="0 0 220 220"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M220 80C150 80 100 130 100 200"
+            stroke="#252747"
+            strokeWidth="1.6"
+            strokeOpacity="0.2"
+          />
+          <path
+            d="M220 120C170 120 140 150 140 200"
+            stroke="#D5B45B"
+            strokeWidth="1.5"
+            strokeDasharray="5 5"
+            strokeOpacity="0.35"
+          />
+          <circle cx="130" cy="170" r="2.5" fill="#252747" fillOpacity="0.3" />
+        </svg>
+      </div>
+
+      {/* Main Content Area */}
+      <div className="w-full max-w-md mx-auto my-auto relative z-10">
+
+        {/* 1. Header Compact & Elegan (Presensi Staff - SPPG Ciomas Pagelaran 2) */}
+        <header className="text-center mb-4 sm:mb-5">
+          {/* Badge PRESENSI STAFF */}
+          <div className="inline-flex items-center px-3 py-1 bg-white border border-slate-200 rounded-full shadow-2xs mb-2">
+            <span className="text-[10px] font-semibold tracking-wider uppercase text-slate-600">
+              PRESENSI STAFF
             </span>
-            <span className="tracking-wide">Presensi Digital Mandiri</span>
-            <span className="text-slate-300">•</span>
-            <span className="text-[#D9A943] font-bold">BGN</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#252849]">
+
+          {/* Judul Utama */}
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#252747]">
             SPPG CIOMAS PAGELARAN 2
           </h1>
-          <p className="text-xs text-slate-500 font-medium mt-1">
-            Badan Gizi Nasional • Satuan Pelayanan Pemenuhan Gizi
-          </p>
-        </div>
+        </header>
 
-        {/* 2. Satu Kartu Putih Terpadu (Single Card Mobile) */}
-        <div className="bg-white rounded-2xl shadow-[0_10px_35px_-5px_rgba(37,40,73,0.08),0_2px_8px_-1px_rgba(37,40,73,0.03)] border border-[#252849]/10 p-5 sm:p-6 transition-all">
-          
-          {/* Bagian Atas Kartu: Header Info (Jam Digital, Tanggal, & Badge Status GPS) */}
-          <div className="flex items-center justify-between gap-2">
+        {/* 2. Attendance Card (border-radius: 12px, Soft Shadows) */}
+        <div className="bg-white rounded-[12px] border border-slate-200/80 shadow-[0_4px_20px_-2px_rgba(37,39,71,0.06),0_2px_6px_-1px_rgba(37,39,71,0.02)] p-5 sm:p-6 transition-all">
+
+          {/* Bagian Waktu Presensi & Status Geofence */}
+          <div className="flex items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                WAKTU PRESENSI
-              </span>
-              <div className="text-3xl sm:text-4xl font-mono font-black text-[#252849] tracking-tight leading-none flex items-baseline gap-1.5">
-                {formatTime(currentTime)}
-                <span className="text-xs font-bold text-[#D9A943] font-sans tracking-normal">WIB</span>
+              <div className="flex items-center gap-1.5 mb-0.5">
+                <Clock className="w-3.5 h-3.5 text-[#D5B45B]" strokeWidth={2} />
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                  WAKTU PRESENSI
+                </span>
               </div>
-              <div className="text-xs text-slate-500 font-medium mt-1.5 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#D9A943] shrink-0" />
+              <div className="flex items-baseline">
+                <span className="text-3xl sm:text-4xl font-mono font-bold text-[#252747] tracking-tight tabular-nums">
+                  {formatTime(currentTime)}
+                </span>
+                <span className="text-xs font-semibold text-[#D5B45B] ml-1.5">WIB</span>
+              </div>
+              <div className="text-xs text-slate-500 font-normal mt-1 flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#D5B45B] shrink-0" strokeWidth={2} />
                 <span>{formatDate(currentTime)}</span>
               </div>
             </div>
 
-            <div className="text-right shrink-0">
+            {/* Indikator Radius Geofence (Pill-shaped badge: Radius Valid & Area SPPG) */}
+            <div className="shrink-0">
               {isInGeofence ? (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#A2C653]/15 text-[#4e6a1a] border border-[#A2C653]/40 rounded-full text-[11px] sm:text-xs font-bold shadow-xs">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#A2C653] opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#A2C653]"></span>
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#91B85A]/10 text-[#4c6922] border border-[#91B85A]/30 rounded-full shadow-2xs">
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#91B85A] opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#91B85A]" />
                   </span>
-                  Radius Valid • Area SPPG
-                </span>
+                  <div className="flex flex-col text-left leading-tight">
+                    <span className="text-[11px] sm:text-xs font-semibold text-[#4c6922]">
+                      Radius Valid
+                    </span>
+                    <span className="text-[10px] font-medium text-[#4c6922]/80">
+                      Area SPPG
+                    </span>
+                  </div>
+                </div>
               ) : (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-50 text-rose-700 border border-rose-200/80 rounded-full text-[11px] sm:text-xs font-semibold shadow-xs">
-                  <span className="w-2 h-2 rounded-full bg-rose-500"></span>
-                  Di Luar Radius SPPG
-                </span>
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-rose-50 text-rose-700 border border-rose-200/80 rounded-full shadow-2xs">
+                  <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
+                  <div className="flex flex-col text-left leading-tight">
+                    <span className="text-[11px] sm:text-xs font-semibold text-rose-700">
+                      Di Luar Radius
+                    </span>
+                    <span className="text-[10px] font-medium text-rose-600/80">
+                      Area SPPG
+                    </span>
+                  </div>
+                </div>
               )}
             </div>
           </div>
 
-          {/* Divider: Garis Batas Tipis Halus */}
-          <div className="border-b border-slate-100 my-5"></div>
+          {/* Thin horizontal divider line below this section */}
+          <div className="border-b border-slate-100 my-4" />
 
           {/* Notifikasi Pop-up Sukses */}
           {submittedStatus && (
-            <div className="mb-4 bg-gradient-to-r from-[#252849] to-[#343864] text-white p-3.5 rounded-xl shadow-md border-l-4 border-[#D9A943] flex items-start gap-3 animate-in fade-in duration-200">
-              <div className="p-1.5 bg-white/10 rounded-lg shrink-0 mt-0.5">
-                <CheckCircle2 className="w-4 h-4 text-[#A2C653]" />
+            <div className="mb-4 bg-[#252747] text-white p-3.5 rounded-[10px] border border-[#252747] shadow-sm flex items-start gap-3 animate-in fade-in duration-200">
+              <div className="w-8 h-8 rounded-lg bg-[#91B85A]/20 flex items-center justify-center shrink-0 text-[#91B85A] mt-0.5">
+                <CheckCircle2 className="w-4 h-4" strokeWidth={2} />
               </div>
-              <div className="text-xs">
-                <p className="font-bold text-sm text-white">Presensi Berhasil Dicatat!</p>
-                <p className="opacity-95 font-medium mt-0.5">{submittedStatus.nama}</p>
-                <p className="text-white/80 text-[11px] mt-0.5 flex items-center gap-1">
-                  <span>Presensi {submittedStatus.tipe}</span>
-                  <span className="text-[#D9A943] font-semibold">({submittedStatus.waktu})</span>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-semibold text-xs text-white">Presensi Berhasil</p>
+                  <span className="text-[10px] font-medium text-[#D5B45B] bg-[#D5B45B]/15 px-2 py-0.5 rounded-md">
+                    {submittedStatus.tipe}
+                  </span>
+                </div>
+                <p className="text-xs text-white/90 font-medium truncate mt-0.5">
+                  {submittedStatus.nama}
+                </p>
+                <p className="text-[11px] text-slate-300 mt-0.5">
+                  {submittedStatus.waktu}
                 </p>
               </div>
             </div>
@@ -283,18 +468,18 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
 
           {/* 3. Formulir Presensi */}
           <form onSubmit={handleSubmit} className="space-y-4">
-            
-            {/* Input: Nama Pegawai (Searchable Modal Picker Trigger) */}
+
+            {/* Field: Nama Pegawai (Borderless soft light grey input box with medium-rounded corners) */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#252849]">
-                  NAMA PEGAWAI
+                <label className="block text-xs font-semibold text-slate-800">
+                  Nama Pegawai
                 </label>
                 {selectedStaff && (
                   <button
                     type="button"
                     onClick={() => setIsPickerOpen(true)}
-                    className="text-[11px] font-bold text-[#252849] hover:text-[#D9A943] transition-colors cursor-pointer"
+                    className="text-[11px] font-medium text-slate-500 hover:text-[#252747] transition-colors cursor-pointer"
                   >
                     Ganti Nama
                   </button>
@@ -303,40 +488,36 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
 
               {selectedStaff ? (
                 /* Tampilan ketika nama sudah dipilih */
-                <div 
+                <div
                   onClick={() => setIsPickerOpen(true)}
-                  className="w-full bg-[#F7F7F3]/80 hover:bg-white border border-slate-200 hover:border-[#252849]/40 rounded-xl px-3.5 py-2.5 flex items-center justify-between cursor-pointer transition-all shadow-xs group"
+                  className="w-full bg-[#F1F3F5] hover:bg-[#E9ECEF] rounded-[10px] px-3.5 py-2.5 flex items-center justify-between cursor-pointer transition-all shadow-2xs group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-full bg-[#252849]/10 text-[#252849] font-bold text-xs flex items-center justify-center shrink-0 border border-[#252849]/15">
+                    <div className="w-8 h-8 rounded-full bg-[#252747]/8 text-[#252747] font-semibold text-xs flex items-center justify-center shrink-0 border border-[#252747]/10">
                       {getInitials(selectedStaff.nama)}
                     </div>
                     <div className="min-w-0 text-left">
-                      <p className="font-semibold text-sm text-[#252849] truncate">
+                      <p className="font-semibold text-sm text-[#252747] truncate">
                         {selectedStaff.nama}
-                      </p>
-                      <p className="text-[11px] text-slate-500 font-medium truncate">
-                        {selectedStaff.unit}
                       </p>
                     </div>
                   </div>
 
-                  <span className="text-xs font-semibold text-slate-400 group-hover:text-[#252849] transition-colors shrink-0">
+                  <span className="text-xs font-medium text-slate-500 group-hover:text-[#252747] transition-colors shrink-0">
                     Ubah
                   </span>
                 </div>
               ) : (
-                /* Tampilan input trigger ketika belum memilih nama */
+                /* Tampilan input trigger ketika belum memilih nama: soft light grey input box */
                 <button
                   type="button"
                   onClick={() => setIsPickerOpen(true)}
-                  className="w-full bg-[#F7F7F3]/80 hover:bg-white border border-slate-200 hover:border-[#252849]/40 rounded-xl pl-10 pr-4 py-3 text-sm text-left font-medium text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#252849]/20 focus:border-[#252849] focus:bg-white transition-all cursor-pointer shadow-xs flex items-center justify-between relative group"
+                  className="w-full bg-[#F1F3F5] hover:bg-[#E9ECEF] rounded-[10px] pl-10 pr-4 py-3 text-xs sm:text-sm text-left font-normal text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#252747]/10 transition-all cursor-pointer shadow-2xs flex items-center justify-between relative group"
                 >
-                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 group-hover:text-[#252849] transition-colors">
-                    <User className="w-4 h-4" />
+                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 group-hover:text-[#252747] transition-colors">
+                    <Search className="w-4 h-4" strokeWidth={2} />
                   </div>
-                  <span className="truncate">Sentuh untuk cari nama Anda...</span>
-                  <Search className="w-4 h-4 text-slate-400 shrink-0 group-hover:text-[#252849] transition-colors" />
+                  <span className="truncate">Cari nama...</span>
                 </button>
               )}
 
@@ -347,115 +528,114 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded text-[#252849] border-slate-300 focus:ring-[#252849] cursor-pointer"
+                    className="w-4 h-4 rounded text-[#252747] border-slate-300 focus:ring-[#252747]/20 cursor-pointer"
                   />
-                  <span className="text-xs text-slate-600 font-medium">
+                  <span className="text-xs text-slate-600 font-normal">
                     Ingat saya di perangkat ini
                   </span>
                 </label>
                 {rememberMe && selectedStaff && (
-                  <span className="text-[10px] text-[#4e6a1a] font-bold flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#A2C653]"></span>
+                  <span className="text-[10px] text-[#4c6922] font-medium flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#91B85A]" />
                     Tersimpan
                   </span>
                 )}
               </div>
             </div>
 
-            {/* Input: Unit Kerja (Visual Feedback Terkunci) */}
+            {/* Field: Unit Kerja (Borderless, soft light grey non-editable input box) */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#252849]">
-                  UNIT KERJA
+                <label className="block text-xs font-semibold text-slate-800">
+                  Unit Kerja
                 </label>
                 {selectedStaff && (
-                  <span className="text-[10px] font-bold text-[#b88a2e] flex items-center gap-1 bg-[#D9A943]/10 px-2 py-0.5 rounded-md border border-[#D9A943]/30">
-                    <Sparkles className="w-3 h-3 text-[#D9A943]" /> Terdeteksi Otomatis
+                  <span className="text-[10px] font-medium text-[#D5B45B] flex items-center gap-1 bg-[#D5B45B]/10 px-2 py-0.5 rounded-md border border-[#D5B45B]/20">
+                    <Sparkles className="w-3 h-3 text-[#D5B45B]" strokeWidth={2} /> Terdeteksi
                   </span>
                 )}
               </div>
               <div className="relative">
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                  <Building2 className={`w-4 h-4 transition-colors ${selectedStaff ? 'text-[#252849]' : 'text-slate-400'}`} />
+                  <Building2 className={`w-4 h-4 transition-colors ${selectedStaff ? 'text-[#252747]' : 'text-slate-400'}`} strokeWidth={2} />
                 </div>
                 <input
                   type="text"
                   readOnly
-                  value={selectedStaff ? selectedStaff.unit : 'Otomatis terisi setelah memilih nama'}
-                  className={`w-full rounded-xl pl-10 pr-3.5 py-3 text-xs sm:text-sm border transition-all shadow-xs ${
-                    selectedStaff 
-                      ? 'bg-[#A2C653]/15 border-[#A2C653]/40 text-[#252849] font-bold' 
-                      : 'bg-[#F7F7F3] border-slate-200 text-slate-400 italic'
-                  }`}
+                  value={selectedStaff ? selectedStaff.unit : 'Otomatis'}
+                  className={`w-full rounded-[10px] pl-10 pr-3.5 py-3 text-xs sm:text-sm transition-all shadow-2xs ${selectedStaff
+                    ? 'bg-[#91B85A]/10 text-[#252747] font-medium'
+                    : 'bg-[#F1F3F5] text-slate-400 italic font-normal'
+                    }`}
                 />
               </div>
             </div>
 
-            {/* Toggle: Tipe Presensi (Masuk vs Pulang) */}
+            {/* Action Area: Tipe Presensi (Borderless soft grey tray with two toggle buttons side-by-side) */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#252849] mb-1.5">
-                TIPE PRESENSI
+              <label className="block text-xs font-semibold text-slate-800 mb-1.5">
+                Tipe Presensi
               </label>
-              <div className="grid grid-cols-2 gap-2 p-1.5 bg-[#F7F7F3] border border-slate-200/80 rounded-xl">
+              <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F1F3F5] rounded-[10px]">
+                {/* Button Masuk */}
                 <button
                   type="button"
                   onClick={() => setAttendanceType('Masuk')}
-                  className={`py-3 px-3 text-xs sm:text-sm font-bold rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                    attendanceType === 'Masuk'
-                      ? 'bg-[#252849] text-white shadow-sm ring-1 ring-[#252849]'
-                      : 'text-slate-600 hover:text-[#252849] hover:bg-white/80 active:scale-[0.98]'
-                  }`}
+                  className={`py-2.5 px-3 text-xs sm:text-sm font-medium rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer ${attendanceType === 'Masuk'
+                    ? 'bg-[#252747] text-white shadow-xs'
+                    : 'text-slate-500 hover:text-slate-800 hover:bg-white/60 active:scale-[0.99]'
+                    }`}
                 >
-                  <LogIn className={`w-4 h-4 shrink-0 ${attendanceType === 'Masuk' ? 'text-[#A2C653]' : 'text-slate-400'}`} />
-                  <span>Presensi Masuk</span>
+                  <LogIn className={`w-4 h-4 shrink-0 ${attendanceType === 'Masuk' ? 'text-[#91B85A]' : 'text-slate-400'}`} strokeWidth={2} />
+                  <span>Masuk</span>
                 </button>
+
+                {/* Button Pulang */}
                 <button
                   type="button"
                   onClick={() => setAttendanceType('Pulang')}
-                  className={`py-3 px-3 text-xs sm:text-sm font-bold rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                    attendanceType === 'Pulang'
-                      ? 'bg-[#D9A943] text-white shadow-sm ring-1 ring-[#D9A943]'
-                      : 'text-slate-600 hover:text-[#252849] hover:bg-white/80 active:scale-[0.98]'
-                  }`}
+                  className={`py-2.5 px-3 text-xs sm:text-sm font-medium rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer ${attendanceType === 'Pulang'
+                    ? 'bg-[#252747] text-white shadow-xs'
+                    : 'text-slate-500 hover:text-slate-800 hover:bg-white/60 active:scale-[0.99]'
+                    }`}
                 >
-                  <LogOut className={`w-4 h-4 shrink-0 ${attendanceType === 'Pulang' ? 'text-white' : 'text-slate-400'}`} />
-                  <span>Presensi Pulang</span>
+                  <LogOut className={`w-4 h-4 shrink-0 ${attendanceType === 'Pulang' ? 'text-[#D5B45B]' : 'text-slate-400'}`} strokeWidth={2} />
+                  <span>Pulang</span>
                 </button>
               </div>
             </div>
 
-            {/* Tombol: Catat Presensi */}
+            {/* Tombol: Full-width "✓ Presensi" submit button with medium-rounded corners */}
             <button
               type="submit"
               disabled={!selectedStaff || !isInGeofence}
-              className={`w-full py-3.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2.5 transition-all ${
-                selectedStaff && isInGeofence
-                  ? 'bg-[#252849] hover:bg-[#1c1e38] active:bg-[#15172b] text-white shadow-md shadow-[#252849]/20 active:scale-[0.98] cursor-pointer'
-                  : 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'
-              }`}
+              className={`w-full py-3.5 px-4 rounded-[10px] text-sm font-medium flex items-center justify-center gap-2 transition-all min-h-[48px] ${selectedStaff && isInGeofence
+                ? 'bg-[#252747] hover:bg-[#1e203a] active:bg-[#17182c] text-white shadow-md shadow-[#252747]/15 active:scale-[0.99] cursor-pointer'
+                : 'bg-[#E2E5E9] text-slate-400 cursor-not-allowed shadow-none'
+                }`}
             >
-              <CheckCircle2 className={`w-5 h-5 ${selectedStaff && isInGeofence ? 'text-[#D9A943]' : 'text-slate-400'}`} />
-              <span>Catat Presensi Sekarang</span>
+              <CheckCircle2 className={`w-4 h-4 sm:w-5 sm:h-5 ${selectedStaff && isInGeofence ? 'text-[#D5B45B]' : 'text-slate-400'}`} strokeWidth={2} />
+              <span>Presensi</span>
             </button>
           </form>
 
           {!isInGeofence && (
             <p className="mt-3 text-center text-xs text-rose-500 font-medium flex items-center justify-center gap-1.5">
-              <AlertCircle className="w-4 h-4" /> Di luar radius kantor SPPG. Presensi dikunci.
+              <AlertCircle className="w-4 h-4" strokeWidth={2} /> Di luar radius kantor SPPG. Presensi dikunci.
             </p>
           )}
         </div>
 
-        {/* Footer Minimalis & Profesional */}
-        <div className="text-center mt-6 space-y-1">
-          <p className="text-[11px] font-semibold text-slate-500 flex items-center justify-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#D9A943]" />
-            Sistem Presensi Geofence Terverifikasi
+        {/* 4. Footer Area: Outside the bottom of the card, centered small dark grey text */}
+        <footer className="text-center mt-5 sm:mt-6 space-y-1">
+          <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-slate-500">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#D5B45B]" strokeWidth={2} />
+            <span>Sistem Presensi Geofence Terverifikasi</span>
+          </div>
+          <p className="text-[11px] text-slate-400 font-normal">
+            © 2026 • Hak Cipta Dilindungi
           </p>
-          <p className="text-[10px] text-slate-400">
-            Badan Gizi Nasional • SPPG Ciomas Pagelaran 2
-          </p>
-        </div>
+        </footer>
 
       </div>
 
@@ -464,36 +644,36 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
          ========================================================= */}
       {isPickerOpen && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center animate-in fade-in duration-200">
-          
+
           {/* Backdrop Blur Overlay */}
-          <div 
+          <div
             onClick={() => setIsPickerOpen(false)}
-            className="fixed inset-0 bg-[#252849]/60 backdrop-blur-xs transition-opacity cursor-pointer"
+            className="fixed inset-0 bg-[#252747]/40 backdrop-blur-xs transition-opacity cursor-pointer"
             aria-label="Tutup pencarian"
           />
 
           {/* Modal / Bottom Sheet Container */}
-          <div className="relative w-full sm:max-w-md max-h-[85vh] sm:max-h-[82vh] bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden z-10 animate-in slide-in-from-bottom-8 sm:slide-in-from-bottom-0 sm:zoom-in-95 duration-200">
-            
+          <div className="relative w-full sm:max-w-md max-h-[85vh] sm:max-h-[80vh] bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-[#E5E9EE] flex flex-col overflow-hidden z-10 animate-in slide-in-from-bottom-8 sm:slide-in-from-bottom-0 sm:zoom-in-95 duration-200">
+
             {/* Grab Handle bar (khusus tampilan mobile) */}
             <div className="pt-3 pb-1 sm:hidden flex justify-center">
-              <div className="w-10 h-1 rounded-full bg-slate-300" />
+              <div className="w-10 h-1 rounded-full bg-slate-200" />
             </div>
 
             {/* Header Modal */}
-            <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-3">
+            <div className="p-4 sm:p-5 border-b border-[#F0F2F5] flex items-center justify-between gap-3">
               <div>
-                <h3 className="text-base font-bold text-[#252849]">
-                  Cari & Pilih Nama Pegawai
+                <h3 className="text-base font-bold text-[#252747]">
+                  Cari & Pilih Nama
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Sentuh nama Anda untuk melanjutkan presensi
+                <p className="text-xs text-[#8792A3] font-normal mt-0.5">
+                  Sentuh nama untuk presensi
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsPickerOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-[#252849] hover:bg-slate-100 transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl text-[#8792A3] hover:text-[#252747] hover:bg-[#F7F8F5] transition-colors cursor-pointer"
                 title="Tutup"
               >
                 <X className="w-5 h-5" />
@@ -501,22 +681,22 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
             </div>
 
             {/* Search Bar Input */}
-            <div className="p-4 border-b border-slate-100 bg-[#F7F7F3]/40">
+            <div className="p-3.5 sm:p-4 border-b border-[#F0F2F5] bg-[#F7F8F5]/60">
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#8792A3] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Ketik nama Anda..."
-                  className="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-9 py-2.5 text-xs sm:text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#252849]/20 focus:border-[#252849] transition-all shadow-2xs"
+                  placeholder="Cari nama pegawai..."
+                  className="w-full bg-white border border-[#E5E9EE] rounded-xl pl-10 pr-9 py-2.5 text-xs sm:text-sm font-normal text-[#252747] placeholder:text-[#8792A3] focus:outline-none focus:ring-2 focus:ring-[#252747]/10 focus:border-[#252747] transition-all shadow-2xs"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8792A3] hover:text-[#252747] p-0.5 cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -525,7 +705,7 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
             </div>
 
             {/* Tab Filter Cepat Unit Kerja */}
-            <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-slate-100 overflow-x-auto bg-[#F7F7F3]/70 scrollbar-none">
+            <div className="flex items-center gap-1.5 px-4 py-2 border-b border-[#F0F2F5] overflow-x-auto bg-[#F7F8F5]/40 scrollbar-none">
               {unitFilterCategories.map((category) => {
                 const isActive = selectedUnitFilter === category;
                 return (
@@ -533,11 +713,10 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
                     key={category}
                     type="button"
                     onClick={() => setSelectedUnitFilter(category)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-[#252849] text-white shadow-2xs'
-                        : 'bg-white text-slate-600 hover:text-[#252849] hover:bg-slate-50 border border-slate-200/70'
-                    }`}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${isActive
+                      ? 'bg-[#252747] text-white shadow-2xs'
+                      : 'bg-white text-[#8792A3] hover:text-[#252747] hover:bg-slate-50 border border-[#E5E9EE]'
+                      }`}
                   >
                     {category}
                   </button>
@@ -546,7 +725,7 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
             </div>
 
             {/* Daftar Pegawai (Bersih tanpa NIP) */}
-            <div className="flex-1 overflow-y-auto p-3 sm:p-4 divide-y divide-slate-100">
+            <div className="flex-1 overflow-y-auto p-3 sm:p-4 divide-y divide-[#F0F2F5]">
               {filteredStaffList.length > 0 ? (
                 <div className="space-y-1">
                   {filteredStaffList.map((staff) => {
@@ -556,29 +735,27 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
                         key={staff.id}
                         type="button"
                         onClick={() => handleSelectStaff(staff)}
-                        className={`w-full p-3 rounded-xl flex items-center justify-between gap-3 transition-all text-left cursor-pointer ${
-                          isSelected
-                            ? 'bg-[#252849]/5 border border-[#252849]/20'
-                            : 'hover:bg-slate-50 border border-transparent'
-                        }`}
+                        className={`w-full p-3 rounded-xl flex items-center justify-between gap-3 transition-all text-left cursor-pointer ${isSelected
+                          ? 'bg-[#252747]/5 border border-[#252747]/15'
+                          : 'hover:bg-[#F7F8F5] border border-transparent'
+                          }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           {/* Avatar Inisial Lingkaran Warna Soft */}
-                          <div className={`w-10 h-10 rounded-full font-bold text-xs flex items-center justify-center shrink-0 border ${
-                            isSelected
-                              ? 'bg-[#252849] text-[#D9A943] border-[#D9A943]/40'
-                              : 'bg-[#252849]/10 text-[#252849] border-[#252849]/15'
-                          }`}>
+                          <div className={`w-9 h-9 rounded-full font-semibold text-xs flex items-center justify-center shrink-0 border ${isSelected
+                            ? 'bg-[#252747] text-[#D5B45B] border-[#D5B45B]/40'
+                            : 'bg-[#252747]/8 text-[#252747] border-[#252747]/10'
+                            }`}>
                             {getInitials(staff.nama)}
                           </div>
-                          
+
                           {/* Nama Lengkap & Badge Unit */}
                           <div className="min-w-0">
-                            <p className="font-medium text-sm text-slate-800 truncate">
+                            <p className="font-medium text-sm text-[#252747] truncate">
                               {staff.nama}
                             </p>
                             <div className="mt-0.5">
-                              <span className="inline-block px-2 py-0.5 text-[10px] font-semibold rounded-md bg-slate-100 text-slate-700 border border-slate-200/70">
+                              <span className="inline-block px-2 py-0.5 text-[10px] font-normal rounded-md bg-[#F7F8F5] text-[#8792A3] border border-[#E5E9EE]">
                                 {staff.unit}
                               </span>
                             </div>
@@ -588,11 +765,11 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
                         {/* Indikator Terpilih */}
                         <div className="shrink-0">
                           {isSelected ? (
-                            <div className="w-6 h-6 rounded-full bg-[#252849] text-white flex items-center justify-center shadow-xs">
-                              <CheckCircle2 className="w-4 h-4 text-[#A2C653]" />
+                            <div className="w-5 h-5 rounded-full bg-[#252747] text-[#91B85A] flex items-center justify-center shadow-xs">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#91B85A]" />
                             </div>
                           ) : (
-                            <ChevronRight className="w-4 h-4 text-slate-300" />
+                            <ChevronRight className="w-4 h-4 text-[#8792A3]/60" />
                           )}
                         </div>
                       </button>
@@ -601,11 +778,11 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
                 </div>
               ) : (
                 /* State Kosong jika tidak ditemukan */
-                <div className="py-12 text-center text-slate-400">
-                  <User className="w-10 h-10 mx-auto mb-2 text-slate-300" />
-                  <p className="font-semibold text-slate-700 text-xs">Nama tidak ditemukan</p>
-                  <p className="text-[11px] text-slate-400 mt-1 max-w-xs mx-auto">
-                    {searchQuery 
+                <div className="py-12 text-center text-[#8792A3]">
+                  <User className="w-10 h-10 mx-auto mb-2 text-[#8792A3]/50" />
+                  <p className="font-semibold text-[#252747] text-xs">Nama tidak ditemukan</p>
+                  <p className="text-[11px] text-[#8792A3] mt-1 max-w-xs mx-auto font-normal">
+                    {searchQuery
                       ? `Tidak ada pegawai dengan nama "${searchQuery}" pada filter "${selectedUnitFilter}".`
                       : `Belum ada pegawai pada kategori unit "${selectedUnitFilter}".`}
                   </p>
@@ -615,7 +792,7 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
                       setSearchQuery('');
                       setSelectedUnitFilter('Semua');
                     }}
-                    className="mt-3 text-xs font-bold text-[#252849] hover:text-[#D9A943] underline cursor-pointer"
+                    className="mt-3 text-xs font-medium text-[#252747] hover:text-[#D5B45B] underline cursor-pointer"
                   >
                     Reset Filter & Pencarian
                   </button>
@@ -624,8 +801,8 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
             </div>
 
             {/* Footer Modal Ringkas */}
-            <div className="p-3 bg-[#F7F7F3] border-t border-slate-100 text-center">
-              <span className="text-[11px] text-slate-500 font-medium">
+            <div className="p-3 bg-[#F7F8F5] border-t border-[#F0F2F5] text-center">
+              <span className="text-[11px] text-[#8792A3] font-normal">
                 Menampilkan {filteredStaffList.length} dari {staffList.length} staf terdaftar
               </span>
             </div>

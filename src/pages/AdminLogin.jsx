@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
-import { 
-  ShieldCheck, 
-  User, 
-  Lock, 
-  Eye, 
-  EyeOff, 
-  ArrowRight, 
-  AlertCircle, 
-  KeyRound,
-  CheckCircle2
+import {
+  ShieldCheck,
+  User,
+  Lock,
+  Eye,
+  EyeOff,
+  AlertCircle
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -37,7 +34,7 @@ export default function AdminLogin({ onLoginSuccess }) {
       const trimmedPass = password.trim();
 
       const isValid = validCredentials.some(
-        cred => cred.user.toLowerCase() === trimmedUser && cred.pass === trimmedPass
+        (cred) => cred.user.toLowerCase() === trimmedUser && cred.pass === trimmedPass
       );
 
       if (isValid) {
@@ -54,161 +51,217 @@ export default function AdminLogin({ onLoginSuccess }) {
     }, 400);
   };
 
-  const fillDemoAccount = () => {
-    setUsername('admin');
-    setPassword('admin123');
-    setErrorMessage('');
-  };
-
   return (
-    <div className="min-h-screen bg-[#F7F7F3] flex flex-col justify-center items-center px-4 py-8 relative overflow-hidden font-sans">
-      
-      {/* Ambient soft glow background BGN theme */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-72 bg-gradient-to-b from-[#252849]/5 via-[#D9A943]/5 to-transparent blur-3xl -z-10 pointer-events-none"></div>
+    <div className="min-h-screen bg-[#F7F8F5] text-[#252747] flex flex-col justify-center items-center px-4 py-8 relative overflow-x-hidden font-sans">
+
+      {/* Top subtle government accent bar */}
+      <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#252747] via-[#D5B45B] to-[#252747] opacity-80" />
+
+      {/* Dekorasi Abstrak Geometris Sudut (Lengkungan & Gelombang Elegan Navy & Gold) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none -z-0" aria-hidden="true">
+        {/* Sudut Kanan Atas */}
+        <svg
+          className="absolute -top-10 -right-10 w-72 h-72 sm:w-96 sm:h-96"
+          viewBox="0 0 360 360"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M360 0V260C260 260 180 180 180 0H360Z"
+            fill="#D5B45B"
+            fillOpacity="0.05"
+          />
+          <path
+            d="M360 80C240 80 140 180 140 360"
+            stroke="#D5B45B"
+            strokeWidth="1.8"
+            strokeOpacity="0.45"
+          />
+          <path
+            d="M360 130C270 130 190 210 190 360"
+            stroke="#D5B45B"
+            strokeWidth="1.5"
+            strokeDasharray="6 6"
+            strokeOpacity="0.35"
+          />
+          <circle
+            cx="360"
+            cy="0"
+            r="320"
+            stroke="#252747"
+            strokeWidth="1.8"
+            strokeOpacity="0.22"
+          />
+          <circle
+            cx="360"
+            cy="0"
+            r="240"
+            stroke="#252747"
+            strokeWidth="1.5"
+            strokeDasharray="4 6"
+            strokeOpacity="0.18"
+          />
+          <circle cx="200" cy="160" r="3" fill="#D5B45B" fillOpacity="0.5" />
+          <circle cx="280" cy="80" r="2.5" fill="#252747" fillOpacity="0.3" />
+        </svg>
+
+        {/* Sudut Kiri Bawah */}
+        <svg
+          className="absolute -bottom-12 -left-12 w-80 h-80 sm:w-96 sm:h-96"
+          viewBox="0 0 380 380"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0 380V120C120 120 200 200 200 380H0Z"
+            fill="#252747"
+            fillOpacity="0.04"
+          />
+          <path
+            d="M0 160C160 160 260 260 260 380"
+            stroke="#252747"
+            strokeWidth="1.8"
+            strokeOpacity="0.22"
+          />
+          <path
+            d="M0 210C130 210 210 290 210 380"
+            stroke="#D5B45B"
+            strokeWidth="1.8"
+            strokeOpacity="0.45"
+          />
+          <circle
+            cx="0"
+            cy="380"
+            r="340"
+            stroke="#252747"
+            strokeWidth="1.5"
+            strokeDasharray="4 6"
+            strokeOpacity="0.18"
+          />
+          <circle cx="160" cy="220" r="3" fill="#D5B45B" fillOpacity="0.5" />
+        </svg>
+      </div>
 
       <div className="w-full max-w-md relative z-10">
 
-        {/* Card Utama Login Admin */}
-        <div className="bg-white rounded-2xl shadow-[0_10px_35px_-5px_rgba(37,40,73,0.08),0_2px_8px_-1px_rgba(37,40,73,0.03)] border border-[#252849]/10 p-6 sm:p-8 transition-all">
-          
-          {/* Header Identitas Portal */}
+        {/* Card Utama Login Admin (border-radius: 12px, soft shadows) */}
+        <div className="bg-white rounded-[12px] border border-slate-200/80 shadow-[0_4px_20px_-2px_rgba(37,39,71,0.06),0_2px_6px_-1px_rgba(37,39,71,0.02)] p-6 sm:p-8 transition-all">
+
+          {/* Top Brand Area */}
           <div className="text-center mb-6">
-            <div className="w-12 h-12 rounded-2xl bg-[#252849] text-[#D9A943] border border-[#D9A943]/30 flex items-center justify-center mx-auto mb-3 shadow-md shadow-[#252849]/20">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#252849]/5 text-[#252849] border border-[#252849]/15 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A2C653]"></span>
-              Akses Terbatas Petugas SPPG
+            {/* Small dark blue shield icon with a gold border inside a rounded square badge */}
+            <div className="w-12 h-12 rounded-xl bg-[#252747] text-[#D5B45B] border border-[#D5B45B]/40 flex items-center justify-center mx-auto mb-3 shadow-sm">
+              <ShieldCheck className="w-6 h-6 text-[#D5B45B]" strokeWidth={2} />
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-extrabold text-[#252849] tracking-tight">
-              Portal Admin SPPG
+            {/* "ADMIN" in bold, large navy-blue typography */}
+            <h1 className="text-xl sm:text-2xl font-bold text-[#252747] tracking-tight">
+              ADMIN
             </h1>
-            <p className="text-xs text-slate-500 mt-1 font-medium">
-              Badan Gizi Nasional • Ciomas Pagelaran 2
+
+            {/* "SPPG Ciomas Pagelaran 2" in a smaller, regular font */}
+            <p className="text-xs text-slate-500 mt-1 font-normal">
+              SPPG Ciomas Pagelaran 2
             </p>
           </div>
 
           {/* Alert Error jika login gagal */}
           {errorMessage && (
-            <div className="mb-4 bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-xl text-xs font-semibold flex items-center gap-2 animate-in fade-in duration-200">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+            <div className="mb-4 bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-[10px] text-xs font-semibold flex items-center gap-2 animate-in fade-in duration-200">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" strokeWidth={2} />
               <span>{errorMessage}</span>
             </div>
           )}
 
-          {/* Form Login */}
+          {/* Form Area */}
           <form onSubmit={handleSubmit} className="space-y-4">
-            
-            {/* Input: Username */}
+
+            {/* Field: Username */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#252849] mb-1.5">
-                Username Admin
+              <label className="block text-xs font-semibold text-slate-800 mb-1.5">
+                Username
               </label>
               <div className="relative group">
-                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 group-focus-within:text-[#252849] transition-colors">
-                  <User className="w-4 h-4" />
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 group-focus-within:text-[#252747] transition-colors">
+                  <User className="w-4 h-4" strokeWidth={2} />
                 </div>
                 <input
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Masukkan username"
-                  className="w-full bg-[#F7F7F3]/70 hover:bg-white border border-slate-200 rounded-xl pl-10 pr-3.5 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#252849]/20 focus:border-[#252849] focus:bg-white transition-all shadow-xs"
+                  placeholder="Enter your username"
+                  className="w-full bg-[#F1F3F5] hover:bg-[#E9ECEF] rounded-[10px] pl-10 pr-3.5 py-3 text-xs sm:text-sm font-normal text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#252747]/10 transition-all shadow-2xs"
                   required
                   autoFocus
                 />
               </div>
             </div>
 
-            {/* Input: Password */}
+            {/* Field: Password */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#252849] mb-1.5">
-                Kata Sandi
+              <label className="block text-xs font-semibold text-slate-800 mb-1.5">
+                Password
               </label>
               <div className="relative group">
-                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 group-focus-within:text-[#252849] transition-colors">
-                  <Lock className="w-4 h-4" />
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 group-focus-within:text-[#252747] transition-colors">
+                  <Lock className="w-4 h-4" strokeWidth={2} />
                 </div>
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Masukkan kata sandi"
-                  className="w-full bg-[#F7F7F3]/70 hover:bg-white border border-slate-200 rounded-xl pl-10 pr-10 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#252849]/20 focus:border-[#252849] focus:bg-white transition-all shadow-xs font-mono"
+                  placeholder="Enter your password"
+                  className="w-full bg-[#F1F3F5] hover:bg-[#E9ECEF] rounded-[10px] pl-10 pr-10 py-3 text-xs sm:text-sm font-normal text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#252747]/10 transition-all shadow-2xs"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-[#252849] transition-colors cursor-pointer"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-[#252747] transition-colors cursor-pointer"
                   tabIndex={-1}
+                  title={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {showPassword ? <EyeOff className="w-4 h-4" strokeWidth={2} /> : <Eye className="w-4 h-4" strokeWidth={2} />}
                 </button>
               </div>
             </div>
 
-            {/* Opsi Ingat Saya */}
-            <div className="flex items-center justify-between pt-1">
+            {/* Checkbox: Remember me */}
+            <div className="flex items-center justify-between pt-0.5">
               <label className="flex items-center gap-2 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded text-[#252849] border-slate-300 focus:ring-[#252849]"
+                  className="w-4 h-4 rounded text-[#252747] border-slate-300 focus:ring-[#252747]/20 cursor-pointer"
                 />
-                <span className="text-xs text-slate-600 font-medium">Ingat sesi di perangkat ini</span>
+                <span className="text-xs text-slate-600 font-normal">Remember me</span>
               </label>
             </div>
 
-            {/* Tombol Submit Masuk */}
+            {/* Button & Action Area: Full-width solid deep navy-blue button */}
             <button
               type="submit"
               disabled={isLoading}
-              className={`w-full py-3.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all ${
+              className={`w-full py-3.5 px-4 rounded-[10px] text-sm font-bold text-white flex items-center justify-center transition-all min-h-[48px] ${
                 isLoading
-                  ? 'bg-slate-300 text-slate-500 cursor-wait'
-                  : 'bg-[#252849] hover:bg-[#1c1e38] active:bg-[#15172b] text-white shadow-md shadow-[#252849]/20 active:scale-[0.98] cursor-pointer'
+                  ? 'bg-slate-400 cursor-wait'
+                  : 'bg-[#252747] hover:bg-[#1e203a] active:bg-[#17182c] shadow-md shadow-[#252747]/15 active:scale-[0.99] cursor-pointer'
               }`}
             >
-              <span>{isLoading ? 'Memverifikasi...' : 'Masuk ke Monitoring'}</span>
-              <ArrowRight className="w-4 h-4 text-[#D9A943]" />
+              <span>{isLoading ? 'Verifying...' : 'Login'}</span>
             </button>
           </form>
-
-          {/* Kotak Info Akun Demo */}
-          <div className="mt-6 pt-5 border-t border-slate-100">
-            <div className="bg-[#F7F7F3] border border-slate-200/80 rounded-xl p-3 flex items-start justify-between gap-3">
-              <div className="flex items-start gap-2.5">
-                <KeyRound className="w-4 h-4 text-[#D9A943] shrink-0 mt-0.5" />
-                <div className="text-[11px] text-slate-600">
-                  <p className="font-bold text-[#252849]">Kredensial Akses Admin:</p>
-                  <p className="mt-0.5 text-slate-500 font-mono">
-                    User: <strong className="text-slate-800">admin</strong> • Sandi: <strong className="text-slate-800">admin123</strong>
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={fillDemoAccount}
-                className="shrink-0 text-[11px] font-bold text-[#252849] hover:text-[#D9A943] hover:underline cursor-pointer"
-              >
-                Gunakan
-              </button>
-            </div>
-          </div>
 
         </div>
 
         {/* Tautan Kembali ke Presensi Staf */}
-        <div className="text-center mt-6">
+        <div className="text-center mt-5">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#252849] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-normal text-slate-500 hover:text-[#252747] transition-colors"
           >
-            <span>← Kembali ke Layar Presensi Staf (Mobile)</span>
+            <span>← Kembali ke Layar Presensi Staf</span>
           </Link>
         </div>
 
@@ -216,4 +269,3 @@ export default function AdminLogin({ onLoginSuccess }) {
     </div>
   );
 }
-
