@@ -7,12 +7,14 @@ import {
   EyeOff,
   AlertCircle
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { loginAdmin } from '../services/api';
 
 // Sakelar fitur bantuan kredensial demo sementara (ubah ke false atau hapus setelah presentasi)
 const IS_DEMO_MODE = true;
 
 export default function AdminLogin({ onLoginSuccess }) {
+  const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -43,44 +45,46 @@ export default function AdminLogin({ onLoginSuccess }) {
     return () => window.removeEventListener('pageshow', handlePageShow);
   }, []);
 
-  // Daftar kredensial yang valid
-  const validCredentials = [
-    { user: 'admin', pass: 'admin123' },
-    { user: 'admin.sppg', pass: 'admin2026' },
-    { user: 'koordinator', pass: 'sppg2026' }
-  ];
-
   const handleUseDemoCredentials = () => {
     setUsername('admin');
     setPassword('admin123');
     setErrorMessage('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMessage('');
     setIsLoading(true);
 
     const shouldRemember = rememberMe;
 
-    setTimeout(() => {
-      const trimmedUser = username.trim().toLowerCase();
-      const trimmedPass = password.trim();
+    try {
+      const response = await loginAdmin({
+        username: username.trim(),
+        password: password.trim(),
+        remember_me: shouldRemember,
+      });
 
-      const isValid = validCredentials.some(
-        (cred) => cred.user.toLowerCase() === trimmedUser && cred.pass === trimmedPass
-      );
-
-      if (isValid) {
-        setUsername('');
-        setPassword('');
-        setIsLoading(false);
-        onLoginSuccess(shouldRemember);
-      } else {
-        setErrorMessage('Username atau kata sandi tidak sesuai. Silakan periksa kembali.');
-        setIsLoading(false);
+      const authData = response?.data || {};
+      if (!authData.token) {
+        throw new Error('Token autentikasi tidak diterima dari server.');
       }
-    }, 400);
+
+      setUsername('');
+      setPassword('');
+      setIsLoading(false);
+      onLoginSuccess({
+        token: authData.token,
+        admin: authData.admin || null,
+        rememberMe: shouldRemember,
+      });
+      navigate('/admin/dashboard', { replace: true });
+    } catch (err) {
+      setErrorMessage(
+        err?.message || 'Username atau kata sandi tidak sesuai. Silakan periksa kembali.'
+      );
+      setIsLoading(false);
+    }
   };
 
   return (

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   BarChart3,
   UserCheck,
@@ -33,217 +33,118 @@ import {
   Layers,
   Package
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import AdminLogin from './AdminLogin';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import TitikLokasi from '../components/TitikLokasi';
 import PelaporanRekap from '../components/PelaporanRekap';
+import {
+  getStoredAdminProfile,
+  fetchMonitoringDashboard,
+  createBackupAttendance,
+  createExceptionAttendance,
+  deleteAttendanceLog,
+  fetchStaffList,
+  createStaffMember,
+  updateStaffMember,
+  deleteStaffMember,
+  fetchUnitList,
+  createWorkUnit,
+  updateWorkUnit,
+  deleteWorkUnit,
+} from '../services/api';
 
-export const initialUnitList = [
-  {
-    id: 1,
-    nama: "Unit Pemorsian",
-    kategori: "Operasional Tim",
-    jamMasuk: "06:30 WIB",
-    jamPulang: "Fleksibel (Selesai Tugas)",
-    jumlahStaf: 2,
-    icon: "UtensilsCrossed",
-    color: "blue"
-  },
-  {
-    id: 2,
-    nama: "Unit Pengolahan (Dapur)",
-    kategori: "Operasional Tim",
-    jamMasuk: "05:00 WIB",
-    jamPulang: "Fleksibel (Selesai Tugas)",
-    jumlahStaf: 3,
-    icon: "Flame",
-    color: "amber"
-  },
-  {
-    id: 3,
-    nama: "Unit Distribusi",
-    kategori: "Operasional Tim",
-    jamMasuk: "08:00 WIB",
-    jamPulang: "Fleksibel (Selesai Tugas)",
-    jumlahStaf: 2,
-    icon: "Truck",
-    color: "emerald"
-  },
-  {
-    id: 4,
-    nama: "Unit Kebersihan & Cuci",
-    kategori: "Operasional Tim",
-    jamMasuk: "07:00 WIB",
-    jamPulang: "Fleksibel (Selesai Tugas)",
-    jumlahStaf: 2,
-    icon: "Sparkles",
-    color: "teal"
-  },
-  {
-    id: 5,
-    nama: "Unit Persiapan Bahan",
-    kategori: "Operasional Tim",
-    jamMasuk: "04:30 WIB",
-    jamPulang: "Fleksibel (Selesai Tugas)",
-    jumlahStaf: 1,
-    icon: "Layers",
-    color: "blue"
-  },
-  {
-    id: 6,
-    nama: "Unit Packing & Label",
-    kategori: "Operasional Tim",
-    jamMasuk: "07:00 WIB",
-    jamPulang: "Fleksibel (Selesai Tugas)",
-    jumlahStaf: 1,
-    icon: "Package",
-    color: "amber"
-  },
-  {
-    id: 7,
-    nama: "Unit Logistik & Gudang",
-    kategori: "Operasional Tim",
-    jamMasuk: "07:30 WIB",
-    jamPulang: "Fleksibel (Selesai Tugas)",
-    jumlahStaf: 1,
-    icon: "Building2",
-    color: "indigo"
-  },
-  {
-    id: 8,
-    nama: "Ahli Gizi & Mutu",
-    kategori: "Fungsional / Mandiri",
-    jamMasuk: "07:30 WIB",
-    jamPulang: "Fleksibel (Selesai Tugas)",
-    jumlahStaf: 1,
-    icon: "HeartPulse",
-    color: "purple"
-  },
-  {
-    id: 9,
-    nama: "Asisten Lapangan (Aslap)",
-    kategori: "Fungsional / Mandiri",
-    jamMasuk: "07:00 WIB",
-    jamPulang: "Fleksibel (Selesai Tugas)",
-    jumlahStaf: 1,
-    icon: "Wrench",
-    color: "purple"
-  },
-  {
-    id: 10,
-    nama: "Administrasi & Keuangan",
-    kategori: "Fungsional / Mandiri",
-    jamMasuk: "08:00 WIB",
-    jamPulang: "Fleksibel (Selesai Tugas)",
-    jumlahStaf: 1,
-    icon: "Users",
-    color: "purple"
-  }
+const VALID_MENU_IDS = [
+  'monitoring',
+  'pengecualian',
+  'master',
+  'unit_jam',
+  'titik_lokasi',
+  'laporan'
 ];
 
-const ADMIN_REMEMBER_KEY = 'sppg_admin_remember';
-
-const hasRememberedAdminSession = () => {
-  try {
-    return localStorage.getItem(ADMIN_REMEMBER_KEY) === 'true';
-  } catch {
-    return false;
-  }
+const normalizeScheduleForApi = (value) => {
+  const cleaned = String(value || '').replace(/wib/gi, '').trim();
+  const match = cleaned.match(/^(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?$/);
+  if (!match) return cleaned;
+  const hh = match[1].padStart(2, '0');
+  const mm = match[2];
+  return match[3] ? `${hh}:${mm}:${match[3]}` : `${hh}:${mm}`;
 };
 
-const clearAllAdminAuthStorage = () => {
-  try {
-    localStorage.removeItem(ADMIN_REMEMBER_KEY);
-    sessionStorage.removeItem(ADMIN_REMEMBER_KEY);
-    // Bersihkan juga key sesi lama jika masih tersisa
-    sessionStorage.removeItem('sppg_admin_auth');
-    localStorage.removeItem('sppg_admin_auth');
-    sessionStorage.removeItem('sppg_admin_authenticated');
-    localStorage.removeItem('sppg_admin_authenticated');
-  } catch {
-    // Abaikan jika browser membatasi akses storage
-  }
-};
+const mapMonitoringLog = (row) => ({
+  id: Number(row.id),
+  recordCode: row.record_code,
+  nama: row.staff_name,
+  nip: '',
+  unitId: row.unit_id,
+  unit: row.unit_name,
+  jamMasuk: row.check_in_at || '-',
+  jamPulang: row.check_out_at || 'Belum Pulang',
+  deviasiGps: row.gps_deviation_label || '-',
+  kategori: row.record_category,
+  statusKategori: row.attendance_status,
+  keterangan: row.notes || '',
+});
 
-const cleanupLegacyAuthKeys = () => {
-  try {
-    sessionStorage.removeItem('sppg_admin_auth');
-    localStorage.removeItem('sppg_admin_auth');
-    sessionStorage.removeItem('sppg_admin_authenticated');
-    localStorage.removeItem('sppg_admin_authenticated');
-    sessionStorage.removeItem(ADMIN_REMEMBER_KEY);
-  } catch {
-    // Abaikan jika browser membatasi akses storage
-  }
-};
+const mapStaffItem = (row) => ({
+  id: Number(row.id),
+  nama: row.full_name,
+  nip: '',
+  unitId: row.unit_id !== null ? Number(row.unit_id) : null,
+  unit: row.unit_label,
+  status: row.employment_status || 'Aktif',
+});
 
-export default function AdminDashboard({
-  staffList,
-  logs,
-  onRecordAttendance,
-  onDeleteAttendance,
-  onAddStaff,
-  onEditStaff,
-  onDeleteStaff
-}) {
-  // Hybrid Session:
-  // - Mode Perangkat Pribadi: otomatis masuk jika sppg_admin_remember === 'true' di localStorage
-  // - Mode Ketat (Default): murni state memori React (useState(false)) tanpa storage
-  const [isAuthenticated, setIsAuthenticated] = useState(() => hasRememberedAdminSession());
-  const [loginSessionKey, setLoginSessionKey] = useState(0);
+const mapUnitItem = (row) => ({
+  id: Number(row.id),
+  nama: row.unit_name,
+  shortName: row.unit_short_name,
+  kategori: row.category_type,
+  jamMasuk: row.check_in_schedule,
+  jamPulang: row.check_out_policy || 'Fleksibel (Selesai Tugas)',
+  jumlahStaf: Number(row.planned_staff_count || 1),
+  registeredStaffCount: Number(row.registered_staff_count || 0),
+  icon: row.icon_name || 'Building2',
+});
 
-  // Proteksi navigasi Back/Forward (popstate), bfcache (pageshow), & sinkronisasi lintas tab (storage)
-  useEffect(() => {
-    cleanupLegacyAuthKeys();
+export default function AdminDashboard({ onLogout }) {
+  const { menu } = useParams();
+  const navigate = useNavigate();
 
-    const syncHybridSession = () => {
-      if (hasRememberedAdminSession()) {
-        setIsAuthenticated(true);
-      } else {
-        setIsAuthenticated(false);
-        setActiveMenu('monitoring');
-        setIsSidebarOpen(false);
-        setLoginSessionKey((prev) => prev + 1);
-        if (window.location.pathname === '/admin') {
-          window.history.replaceState(null, '', '/admin');
-        }
-      }
-    };
+  const isInvalidMenu = Boolean(menu) && !VALID_MENU_IDS.includes(menu);
+  const activeMenu = menu && VALID_MENU_IDS.includes(menu) ? menu : 'monitoring';
 
-    const handlePopState = () => {
-      syncHybridSession();
-    };
+  const adminProfile = getStoredAdminProfile();
+  const adminDisplayName = adminProfile?.full_name || 'Admin SPPG';
+  const todayDisplayDate = new Date().toLocaleDateString('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 
-    const handlePageShow = (event) => {
-      const navEntry = performance.getEntriesByType?.('navigation')?.[0];
-      if (event.persisted || navEntry?.type === 'back_forward') {
-        syncHybridSession();
-      }
-    };
-
-    const handleStorageChange = (event) => {
-      if (!event.key || event.key === ADMIN_REMEMBER_KEY) {
-        if (!hasRememberedAdminSession()) {
-          syncHybridSession();
-        }
-      }
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    window.addEventListener('pageshow', handlePageShow);
-    window.addEventListener('storage', handleStorageChange);
-
-    return () => {
-      window.removeEventListener('popstate', handlePopState);
-      window.removeEventListener('pageshow', handlePageShow);
-      window.removeEventListener('storage', handleStorageChange);
-    };
-  }, []);
-
-  const [activeMenu, setActiveMenu] = useState('monitoring');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedUnitFilter, setSelectedUnitFilter] = useState('Semua');
+
+  // Data live dari Backend API (MySQL)
+  const [logs, setLogs] = useState([]);
+  const [monitoringSummary, setMonitoringSummary] = useState({
+    total_permanent_staff: 0,
+    on_time_count: 0,
+    late_count: 0,
+    backup_exception_total: 0,
+    backup_count: 0,
+    exception_count: 0,
+  });
+
+  const [staffList, setStaffList] = useState([]);
+  const [staffSummary, setStaffSummary] = useState({
+    total_registered_staff: 0,
+    active_shift_today: 0,
+    total_placement_units: 0,
+  });
+
+  const [unitList, setUnitList] = useState([]);
 
   // Menutup sidebar otomatis saat ukuran layar membesar ke desktop (>= 1024px / lg)
   useEffect(() => {
@@ -271,23 +172,13 @@ export default function AdminDashboard({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingStaff, setEditingStaff] = useState(null);
   const [staffFormNama, setStaffFormNama] = useState('');
-  const [staffFormNip, setStaffFormNip] = useState('');
-  const [staffFormUnit, setStaffFormUnit] = useState('Unit Pemorsian');
+  const [staffFormUnitId, setStaffFormUnitId] = useState('');
   const [masterSearchQuery, setMasterSearchQuery] = useState('');
   const [masterUnitFilter, setMasterUnitFilter] = useState('Semua');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 5;
 
   // State untuk Unit & Jam Kerja
-  const [unitList, setUnitList] = useState(() => {
-    const saved = localStorage.getItem('sppg_unit_list_v3');
-    return saved ? JSON.parse(saved) : initialUnitList;
-  });
-
-  useEffect(() => {
-    localStorage.setItem('sppg_unit_list_v3', JSON.stringify(unitList));
-  }, [unitList]);
-
   const [unitSearchQuery, setUnitSearchQuery] = useState('');
   const [unitCategoryFilter, setUnitCategoryFilter] = useState('Semua');
   const [unitCurrentPage, setUnitCurrentPage] = useState(1);
@@ -303,25 +194,127 @@ export default function AdminDashboard({
   // Form Pengecualian / Sakit / Backup
   const [backupNama, setBackupNama] = useState('');
   const [replacedStaffId, setReplacedStaffId] = useState('');
-  const [backupUnit, setBackupUnit] = useState('Unit Pemorsian');
+  const [backupUnitId, setBackupUnitId] = useState('');
   const [sakitStaffId, setSakitStaffId] = useState('');
   const [sakitKategori, setSakitKategori] = useState('');
   const [sakitAlasan, setSakitAlasan] = useState('');
 
   const [feedbackMsg, setFeedbackMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Perhitungan KPI Card
-  const totalPegawaiTetap = staffList.length || 5;
-  const hadirTepatWaktu = logs.filter(l => l.statusKategori === 'Tepat Waktu').length;
-  const terlambat = logs.filter(l => l.statusKategori === 'Terlambat').length;
-  const totalBackup = logs.filter(l => l.kategori === 'Backup' || l.statusKategori === 'BACKUP').length;
-  const totalIzinSakit = logs.filter(l => l.kategori === 'Pengecualian' || l.statusKategori === 'SAKIT' || l.statusKategori === 'IZIN').length;
-  const totalBackupPengecualian = totalBackup + totalIzinSakit;
+  const showFeedback = useCallback((message) => {
+    setErrorMsg('');
+    setFeedbackMsg(message);
+    setTimeout(() => setFeedbackMsg(''), 4000);
+  }, []);
+
+  const showError = useCallback((message) => {
+    setFeedbackMsg('');
+    setErrorMsg(message);
+    setTimeout(() => setErrorMsg(''), 5000);
+  }, []);
+
+  const loadMonitoring = useCallback(async () => {
+    try {
+      const res = await fetchMonitoringDashboard();
+      const data = res?.data || {};
+      setMonitoringSummary(
+        data.summary || {
+          total_permanent_staff: 0,
+          on_time_count: 0,
+          late_count: 0,
+          backup_exception_total: 0,
+          backup_count: 0,
+          exception_count: 0,
+        }
+      );
+      setLogs((data.logs || []).map(mapMonitoringLog));
+    } catch (err) {
+      if (err?.status !== 401) {
+        showError(err?.message || 'Gagal memuat data monitoring dari server.');
+      }
+    }
+  }, [showError]);
+
+  const loadStaff = useCallback(async () => {
+    try {
+      const res = await fetchStaffList({ limit: 100 });
+      const data = res?.data || {};
+      const mapped = (data.items || []).map(mapStaffItem);
+      setStaffList(mapped);
+      if (data.summary) {
+        setStaffSummary(data.summary);
+      }
+    } catch (err) {
+      if (err?.status !== 401) {
+        showError(err?.message || 'Gagal memuat data master pegawai dari server.');
+      }
+    }
+  }, [showError]);
+
+  const loadUnits = useCallback(async () => {
+    try {
+      const res = await fetchUnitList({ limit: 100 });
+      const data = res?.data || {};
+      const mapped = (data.items || []).map(mapUnitItem);
+      setUnitList(mapped);
+      setBackupUnitId((prev) => {
+        if (prev && mapped.some((u) => String(u.id) === String(prev))) {
+          return prev;
+        }
+        return mapped[0]?.id ? String(mapped[0].id) : '';
+      });
+      setMasterUnitFilter((prev) =>
+        prev === 'Semua' || mapped.some((u) => u.nama === prev) ? prev : 'Semua'
+      );
+      setSelectedUnitFilter((prev) =>
+        prev === 'Semua' || mapped.some((u) => u.nama === prev) ? prev : 'Semua'
+      );
+    } catch (err) {
+      if (err?.status !== 401) {
+        showError(err?.message || 'Gagal memuat data unit kerja dari server.');
+      }
+    }
+  }, [showError]);
+
+  // Sinkronisasi awal saat dashboard dimuat
+  useEffect(() => {
+    Promise.all([loadMonitoring(), loadStaff(), loadUnits()]);
+  }, [loadMonitoring, loadStaff, loadUnits]);
+
+  // Segarkan data terbaru setiap berpindah menu relevan
+  useEffect(() => {
+    if (activeMenu === 'monitoring') {
+      loadMonitoring();
+    } else if (activeMenu === 'master') {
+      loadStaff();
+      loadUnits();
+    } else if (activeMenu === 'unit_jam') {
+      loadUnits();
+      loadStaff();
+    } else if (activeMenu === 'pengecualian') {
+      loadStaff();
+      loadUnits();
+    }
+  }, [activeMenu, loadMonitoring, loadStaff, loadUnits]);
+
+  // Perhitungan KPI Card dari ringkasan backend
+  const totalPegawaiTetap = monitoringSummary.total_permanent_staff;
+  const hadirTepatWaktu = monitoringSummary.on_time_count;
+  const terlambat = monitoringSummary.late_count;
+  const totalBackup = monitoringSummary.backup_count;
+  const totalIzinSakit = monitoringSummary.exception_count;
+  const totalBackupPengecualian = monitoringSummary.backup_exception_total;
 
   // Filter Tabel Log (Hanya Nama tanpa NIP)
+  const selectedMonitoringUnit = unitList.find((u) => u.nama === selectedUnitFilter);
   const filteredLogs = logs.filter((log) => {
     const matchesSearch = log.nama.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesUnit = selectedUnitFilter === 'Semua' || log.unit.toLowerCase().includes(selectedUnitFilter.toLowerCase());
+    const matchesUnit =
+      selectedUnitFilter === 'Semua' ||
+      (selectedMonitoringUnit && log.unitId === selectedMonitoringUnit.id) ||
+      log.unit.toLowerCase().includes(selectedUnitFilter.toLowerCase());
     return matchesSearch && matchesUnit;
   });
 
@@ -346,56 +339,71 @@ export default function AdminDashboard({
     document.body.removeChild(link);
   };
 
-  const handleSimpanBackup = (e) => {
-    e.preventDefault();
-    const replaced = staffList.find(s => s.id === Number(replacedStaffId));
-    if (!backupNama || !replaced) return;
-
-    const newLog = {
-      id: Date.now(),
-      nama: `${backupNama} (Backup)`,
-      nip: '',
-      unit: backupUnit,
-      jamMasuk: "06:00:00 WIB",
-      jamPulang: "14:00:00 WIB",
-      deviasiGps: "12 m",
-      kategori: "Backup",
-      statusKategori: "BACKUP",
-      statusBadgeColor: "neutral",
-      keterangan: `Pengganti ${replaced.nama}`
-    };
-    onRecordAttendance(newLog);
-    setFeedbackMsg(`Staf backup ${backupNama} berhasil dicatat.`);
-    setBackupNama('');
-    setReplacedStaffId('');
-    setTimeout(() => setFeedbackMsg(''), 4000);
+  const handleDeleteAttendanceClick = async (item) => {
+    if (!confirm(`Hapus presensi untuk ${item.nama}?`)) return;
+    try {
+      const res = await deleteAttendanceLog(item.id);
+      await loadMonitoring();
+      showFeedback(res?.message || `Log presensi ${item.nama} berhasil dihapus.`);
+    } catch (err) {
+      showError(err?.message || 'Gagal menghapus data log presensi.');
+    }
   };
 
-  const handleSimpanSakit = (e) => {
+  const handleSimpanBackup = async (e) => {
+    e.preventDefault();
+    const replaced = staffList.find(s => s.id === Number(replacedStaffId));
+    if (!backupNama.trim() || !replaced || isSubmitting) return;
+
+    setIsSubmitting(true);
+    try {
+      const selectedUnitObj = unitList.find((u) => String(u.id) === String(backupUnitId));
+      const payload = {
+        backup_name: backupNama.trim(),
+        replaced_staff_id: replaced.id,
+      };
+      if (selectedUnitObj) {
+        payload.unit_id = selectedUnitObj.id;
+        payload.unit_name = selectedUnitObj.nama;
+      }
+
+      const res = await createBackupAttendance(payload);
+      await loadMonitoring();
+      showFeedback(res?.message || `Staf backup ${backupNama.trim()} berhasil dicatat.`);
+      setBackupNama('');
+      setReplacedStaffId('');
+    } catch (err) {
+      showError(err?.message || 'Gagal menyimpan data staf backup.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleSimpanSakit = async (e) => {
     e.preventDefault();
     const staff = staffList.find(s => s.id === Number(sakitStaffId));
-    if (!staff) return;
+    if (!staff || !sakitKategori || !sakitAlasan.trim() || isSubmitting) return;
 
-    const statusBadge = sakitKategori === 'Izin Resmi / Dinas' ? 'IZIN' : 'SAKIT';
-    const newLog = {
-      id: Date.now(),
-      nama: staff.nama,
-      nip: '',
-      unit: staff.unit,
-      jamMasuk: "-",
-      jamPulang: "Belum Pulang",
-      deviasiGps: "-",
-      kategori: "Pengecualian",
-      statusKategori: statusBadge,
-      statusBadgeColor: "rose",
-      keterangan: sakitAlasan || sakitKategori || "Sakit resmi tercatat di portal admin"
-    };
-    onRecordAttendance(newLog);
-    setFeedbackMsg(`Catatan ${sakitKategori || 'Sakit/Izin'} untuk ${staff.nama} berhasil dicatat.`);
-    setSakitStaffId('');
-    setSakitKategori('');
-    setSakitAlasan('');
-    setTimeout(() => setFeedbackMsg(''), 4000);
+    setIsSubmitting(true);
+    try {
+      const exceptionType = sakitKategori === 'Sakit' ? 'Sakit' : 'Izin';
+      const res = await createExceptionAttendance({
+        staff_id: staff.id,
+        exception_type: exceptionType,
+        exception_reason: sakitAlasan.trim(),
+      });
+      await loadMonitoring();
+      showFeedback(
+        res?.message || `Catatan ${sakitKategori} untuk ${staff.nama} berhasil dicatat.`
+      );
+      setSakitStaffId('');
+      setSakitKategori('');
+      setSakitAlasan('');
+    } catch (err) {
+      showError(err?.message || 'Gagal menyimpan data pengecualian (Sakit/Izin).');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // Filter & Handlers untuk Master Pegawai
@@ -406,7 +414,8 @@ export default function AdminDashboard({
   });
 
   const totalPages = Math.ceil(filteredMasterStaff.length / itemsPerPage) || 1;
-  const startIndex = (currentPage - 1) * itemsPerPage;
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const startIndex = (safeCurrentPage - 1) * itemsPerPage;
   const endIndex = Math.min(startIndex + itemsPerPage, filteredMasterStaff.length);
   const displayedStaff = filteredMasterStaff.slice(startIndex, endIndex);
 
@@ -422,56 +431,66 @@ export default function AdminDashboard({
   const handleOpenAddModal = () => {
     setEditingStaff(null);
     setStaffFormNama('');
-    setStaffFormNip('');
-    setStaffFormUnit('Unit Pemorsian');
+    setStaffFormUnitId(unitList[0]?.id ? String(unitList[0].id) : '');
     setIsModalOpen(true);
   };
 
   const handleOpenEditModal = (staff) => {
     setEditingStaff(staff);
     setStaffFormNama(staff.nama);
-    setStaffFormNip('');
-    setStaffFormUnit(staff.unit);
+    const matchedUnit =
+      unitList.find((u) => u.id === staff.unitId) ||
+      unitList.find((u) => u.nama.toLowerCase() === (staff.unit || '').toLowerCase());
+    setStaffFormUnitId(matchedUnit ? String(matchedUnit.id) : (unitList[0]?.id ? String(unitList[0].id) : ''));
     setIsModalOpen(true);
   };
 
-  const handleSaveStaff = (e) => {
+  const handleSaveStaff = async (e) => {
     e.preventDefault();
-    if (!staffFormNama.trim()) return;
+    if (!staffFormNama.trim() || !staffFormUnitId || isSubmitting) return;
 
-    if (editingStaff) {
-      if (onEditStaff) {
-        onEditStaff({
-          id: editingStaff.id,
-          nama: staffFormNama.trim(),
-          nip: '',
-          unit: staffFormUnit
-        });
+    const selectedUnitObj = unitList.find((u) => String(u.id) === String(staffFormUnitId));
+    setIsSubmitting(true);
+    try {
+      const payload = {
+        full_name: staffFormNama.trim(),
+        unit_id: Number(staffFormUnitId),
+        unit_label: selectedUnitObj?.nama,
+      };
+
+      let res;
+      if (editingStaff) {
+        res = await updateStaffMember(editingStaff.id, payload);
+      } else {
+        res = await createStaffMember(payload);
       }
-      setFeedbackMsg(`Data pegawai "${staffFormNama.trim()}" berhasil diperbarui.`);
-    } else {
-      if (onAddStaff) {
-        onAddStaff({
-          id: Date.now(),
-          nama: staffFormNama.trim(),
-          nip: '',
-          unit: staffFormUnit
-        });
-      }
-      setFeedbackMsg(`Pegawai baru "${staffFormNama.trim()}" berhasil ditambahkan.`);
+
+      await Promise.all([loadStaff(), loadUnits(), loadMonitoring()]);
+      setIsModalOpen(false);
+      showFeedback(
+        res?.message ||
+          (editingStaff
+            ? `Data pegawai "${staffFormNama.trim()}" berhasil diperbarui.`
+            : `Pegawai baru "${staffFormNama.trim()}" berhasil ditambahkan.`)
+      );
+    } catch (err) {
+      showError(err?.message || 'Gagal menyimpan data pegawai.');
+    } finally {
+      setIsSubmitting(false);
     }
-
-    setIsModalOpen(false);
-    setTimeout(() => setFeedbackMsg(''), 4000);
   };
 
-  const handleDeleteStaffClick = (staff) => {
-    if (confirm(`Apakah Anda yakin ingin menghapus pegawai "${staff.nama}"?\nPegawai ini tidak akan muncul lagi di formulir presensi.`)) {
-      if (onDeleteStaff) {
-        onDeleteStaff(staff.id);
-      }
-      setFeedbackMsg(`Pegawai "${staff.nama}" berhasil dihapus.`);
-      setTimeout(() => setFeedbackMsg(''), 4000);
+  const handleDeleteStaffClick = async (staff) => {
+    if (!confirm(`Apakah Anda yakin ingin menghapus pegawai "${staff.nama}"?\nPegawai ini tidak akan muncul lagi di formulir presensi.`)) {
+      return;
+    }
+
+    try {
+      const res = await deleteStaffMember(staff.id);
+      await Promise.all([loadStaff(), loadUnits(), loadMonitoring()]);
+      showFeedback(res?.message || `Pegawai "${staff.nama}" berhasil dihapus.`);
+    } catch (err) {
+      showError(err?.message || `Gagal menghapus pegawai "${staff.nama}".`);
     }
   };
 
@@ -486,7 +505,8 @@ export default function AdminDashboard({
   });
 
   const unitTotalPages = Math.ceil(filteredUnits.length / unitItemsPerPage) || 1;
-  const unitStartIndex = (unitCurrentPage - 1) * unitItemsPerPage;
+  const safeUnitCurrentPage = Math.min(unitCurrentPage, unitTotalPages);
+  const unitStartIndex = (safeUnitCurrentPage - 1) * unitItemsPerPage;
   const unitEndIndex = Math.min(unitStartIndex + unitItemsPerPage, filteredUnits.length);
   const displayedUnits = filteredUnits.slice(unitStartIndex, unitEndIndex);
 
@@ -513,44 +533,56 @@ export default function AdminDashboard({
     setIsUnitModalOpen(true);
   };
 
-  const handleSaveUnit = (e) => {
+  const handleSaveUnit = async (e) => {
     e.preventDefault();
-    if (!unitFormNama.trim()) return;
+    if (!unitFormNama.trim() || isSubmitting) return;
 
-    if (editingUnit) {
-      setUnitList(prev => prev.map(u => u.id === editingUnit.id ? {
-        ...u,
-        nama: unitFormNama.trim(),
-        kategori: unitFormKategori,
-        jamMasuk: unitFormJamMasuk.trim(),
-        jamPulang: "Fleksibel (Selesai Tugas)",
-        jumlahStaf: Number(unitFormStaf) || 1
-      } : u));
-      setFeedbackMsg(`Aturan unit "${unitFormNama.trim()}" berhasil diperbarui.`);
-    } else {
-      const newUnit = {
-        id: Date.now(),
-        nama: unitFormNama.trim(),
-        kategori: unitFormKategori,
-        jamMasuk: unitFormJamMasuk.trim(),
-        jamPulang: "Fleksibel (Selesai Tugas)",
-        jumlahStaf: Number(unitFormStaf) || 1,
-        icon: unitFormKategori === 'Operasional Tim' ? 'Building2' : 'Users',
-        color: unitFormKategori === 'Operasional Tim' ? 'blue' : 'purple'
+    setIsSubmitting(true);
+    try {
+      const payload = {
+        unit_name: unitFormNama.trim(),
+        category_type: unitFormKategori,
+        check_in_schedule: normalizeScheduleForApi(unitFormJamMasuk),
+        check_out_policy: 'Fleksibel (Selesai Tugas)',
+        planned_staff_count: Number(unitFormStaf) || 1,
+        icon_name:
+          editingUnit?.icon ||
+          (unitFormKategori === 'Operasional Tim' ? 'Building2' : 'Users'),
       };
-      setUnitList(prev => [...prev, newUnit]);
-      setFeedbackMsg(`Unit kerja baru "${unitFormNama.trim()}" berhasil ditambahkan.`);
-    }
 
-    setIsUnitModalOpen(false);
-    setTimeout(() => setFeedbackMsg(''), 4000);
+      let res;
+      if (editingUnit) {
+        res = await updateWorkUnit(editingUnit.id, payload);
+      } else {
+        res = await createWorkUnit(payload);
+      }
+
+      await Promise.all([loadUnits(), loadStaff(), loadMonitoring()]);
+      setIsUnitModalOpen(false);
+      showFeedback(
+        res?.message ||
+          (editingUnit
+            ? `Aturan unit "${unitFormNama.trim()}" berhasil diperbarui.`
+            : `Unit kerja baru "${unitFormNama.trim()}" berhasil ditambahkan.`)
+      );
+    } catch (err) {
+      showError(err?.message || 'Gagal menyimpan data unit kerja.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleDeleteUnitClick = (unit) => {
-    if (confirm(`Apakah Anda yakin ingin menghapus unit kerja "${unit.nama}"?`)) {
-      setUnitList(prev => prev.filter(u => u.id !== unit.id));
-      setFeedbackMsg(`Unit kerja "${unit.nama}" berhasil dihapus.`);
-      setTimeout(() => setFeedbackMsg(''), 4000);
+  const handleDeleteUnitClick = async (unit) => {
+    if (!confirm(`Apakah Anda yakin ingin menghapus unit kerja "${unit.nama}"?`)) {
+      return;
+    }
+
+    try {
+      const res = await deleteWorkUnit(unit.id);
+      await Promise.all([loadUnits(), loadStaff(), loadMonitoring()]);
+      showFeedback(res?.message || `Unit kerja "${unit.nama}" berhasil dihapus.`);
+    } catch (err) {
+      showError(err?.message || `Gagal menghapus unit kerja "${unit.nama}".`);
     }
   };
 
@@ -582,33 +614,28 @@ export default function AdminDashboard({
     { id: 'laporan', label: 'Pelaporan & Rekap', icon: Printer },
   ];
 
-  const handleLoginSuccess = (rememberMe = false) => {
-    if (rememberMe) {
-      try {
-        localStorage.setItem(ADMIN_REMEMBER_KEY, 'true');
-        cleanupLegacyAuthKeys();
-      } catch {
-        // Abaikan jika browser membatasi akses storage
-      }
-    } else {
-      clearAllAdminAuthStorage();
-    }
-    setIsAuthenticated(true);
+  const handleSelectMenu = (menuId) => {
+    setIsSidebarOpen(false);
+    if (menuId === activeMenu) return;
+    const targetPath =
+      menuId === 'monitoring'
+        ? '/admin/dashboard'
+        : `/admin/dashboard/${menuId}`;
+    navigate(targetPath);
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     if (confirm("Apakah Anda yakin ingin keluar dari sesi admin?")) {
-      clearAllAdminAuthStorage();
-      setIsAuthenticated(false);
-      setActiveMenu('monitoring');
       setIsSidebarOpen(false);
-      setLoginSessionKey((prev) => prev + 1);
-      window.history.replaceState(null, '', '/admin');
+      if (onLogout) {
+        await onLogout();
+      }
+      navigate('/login', { replace: true });
     }
   };
 
-  if (!isAuthenticated) {
-    return <AdminLogin key={loginSessionKey} onLoginSuccess={handleLoginSuccess} />;
+  if (isInvalidMenu) {
+    return <Navigate to="/admin/dashboard" replace />;
   }
 
   return (
@@ -671,10 +698,7 @@ export default function AdminDashboard({
               return (
                 <button
                   key={item.id}
-                  onClick={() => {
-                    setActiveMenu(item.id);
-                    setIsSidebarOpen(false);
-                  }}
+                  onClick={() => handleSelectMenu(item.id)}
                   className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-xs font-semibold transition-all cursor-pointer ${isActive
                     ? 'bg-white/15 text-white font-bold shadow-xs'
                     : 'text-slate-300 hover:bg-white/10 hover:text-white'
@@ -746,15 +770,15 @@ export default function AdminDashboard({
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-500 font-medium border-r border-slate-200 pr-4">
               <Calendar className="w-3.5 h-3.5 text-[#D5B45B]" strokeWidth={2} />
-              <span>Rabu, 25 November 2026</span>
+              <span>{todayDisplayDate}</span>
             </div>
 
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-[#252849] text-[#D5B45B] border border-[#D5B45B]/30 font-bold text-xs flex items-center justify-center shadow-xs">
-                AD
+                {getInitials(adminDisplayName)}
               </div>
               <div className="hidden sm:block text-left leading-tight">
-                <span className="text-xs font-bold text-[#252849] block">Admin SPPG</span>
+                <span className="text-xs font-bold text-[#252849] block">{adminDisplayName}</span>
                 <span className="text-[10px] text-[#4e6a1a] font-bold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#91B85A]" />
                   Aktif
@@ -772,6 +796,14 @@ export default function AdminDashboard({
             <div className="mb-6 p-4 bg-[#91B85A]/15 border border-[#91B85A]/35 text-[#2e4210] rounded-xl flex items-center gap-2.5 text-xs font-semibold shadow-xs">
               <CheckCircle2 className="w-4 h-4 text-[#4e6a1a] shrink-0" strokeWidth={2} />
               {feedbackMsg}
+            </div>
+          )}
+
+          {/* Banner Error API */}
+          {errorMsg && (
+            <div className="mb-6 p-4 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl flex items-center gap-2.5 text-xs font-semibold shadow-xs">
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" strokeWidth={2} />
+              {errorMsg}
             </div>
           )}
 
@@ -886,10 +918,9 @@ export default function AdminDashboard({
                         className="appearance-none bg-[#F1F5F9] border-0 rounded-[10px] px-3 pr-8 py-2 text-xs font-medium text-[#252849] focus:outline-none focus:ring-2 focus:ring-[#252849]/15 cursor-pointer"
                       >
                         <option value="Semua">Semua Unit Kerja</option>
-                        <option value="Pemorsian">Unit Pemorsian</option>
-                        <option value="Distribusi">Unit Distribusi</option>
-                        <option value="Dapur">Unit Dapur</option>
-                        <option value="Kebersihan">Unit Kebersihan</option>
+                        {unitList.map((u) => (
+                          <option key={u.id} value={u.nama}>{u.nama}</option>
+                        ))}
                       </select>
                       <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={2} />
                     </div>
@@ -1008,11 +1039,7 @@ export default function AdminDashboard({
                             {/* Kolom Aksi (Hapus Data) */}
                             <td className="py-3.5 px-5 text-center">
                               <button
-                                onClick={() => {
-                                  if (confirm(`Hapus presensi untuk ${item.nama}?`)) {
-                                    onDeleteAttendance(item.id);
-                                  }
-                                }}
+                                onClick={() => handleDeleteAttendanceClick(item)}
                                 className="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
                                 title="Hapus baris"
                               >
@@ -1097,7 +1124,9 @@ export default function AdminDashboard({
                           >
                             <option value="">-- Pilih Staf yang Digantikan --</option>
                             {staffList.map((s) => (
-                              <option key={s.id} value={s.id}>{s.nama} — {s.unit}</option>
+                              <option key={s.id} value={s.id}>
+                                {s.unit ? `${s.nama} — ${s.unit}` : s.nama}
+                              </option>
                             ))}
                           </select>
                           <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={2} />
@@ -1111,15 +1140,13 @@ export default function AdminDashboard({
                         </label>
                         <div className="relative">
                           <select
-                            value={backupUnit}
-                            onChange={(e) => setBackupUnit(e.target.value)}
+                            value={backupUnitId}
+                            onChange={(e) => setBackupUnitId(e.target.value)}
                             className="w-full appearance-none bg-[#F3F4F6] border-0 rounded-[8px] p-3 pr-10 text-xs focus:ring-2 focus:ring-[#1E2238]/15 focus:outline-none transition-all cursor-pointer font-sans font-medium text-slate-800"
                           >
-                            <option value="Unit Pemorsian">Unit Pemorsian</option>
-                            <option value="Unit Distribusi">Unit Distribusi</option>
-                            <option value="Unit Dapur">Unit Dapur</option>
-                            <option value="Unit Kebersihan">Unit Kebersihan</option>
-                            <option value="Unit Logistik & Gudang">Unit Logistik & Gudang</option>
+                            {unitList.map((u) => (
+                              <option key={u.id} value={u.id}>{u.nama}</option>
+                            ))}
                           </select>
                           <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={2} />
                         </div>
@@ -1166,7 +1193,9 @@ export default function AdminDashboard({
                           >
                             <option value="">-- Pilih Staf --</option>
                             {staffList.map((s) => (
-                              <option key={s.id} value={s.id}>{s.nama} — {s.unit}</option>
+                              <option key={s.id} value={s.id}>
+                                {s.unit ? `${s.nama} — ${s.unit}` : s.nama}
+                              </option>
                             ))}
                           </select>
                           <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={2} />
@@ -1241,7 +1270,7 @@ export default function AdminDashboard({
                     </p>
                     <div className="flex items-baseline gap-1.5 my-0.5">
                       <span className="text-2xl sm:text-3xl font-extrabold text-[#252849] tracking-tight">
-                        {staffList.length || 5}
+                        {staffSummary.total_registered_staff ?? staffList.length}
                       </span>
                       <span className="text-xs font-semibold text-slate-500">Pegawai</span>
                     </div>
@@ -1260,7 +1289,7 @@ export default function AdminDashboard({
                     </p>
                     <div className="flex items-baseline gap-1.5 my-0.5">
                       <span className="text-2xl sm:text-3xl font-extrabold text-[#252849] tracking-tight">
-                        {staffList.length || 5}
+                        {staffSummary.active_shift_today ?? staffList.length}
                       </span>
                       <span className="text-xs font-semibold text-slate-500">Pegawai</span>
                     </div>
@@ -1279,7 +1308,7 @@ export default function AdminDashboard({
                     </p>
                     <div className="flex items-baseline gap-1.5 my-0.5">
                       <span className="text-2xl sm:text-3xl font-extrabold text-[#252849] tracking-tight">
-                        {new Set(staffList.map(s => s.unit).filter(Boolean)).size || 4}
+                        {unitList.length}
                       </span>
                       <span className="text-xs font-semibold text-slate-500">Unit</span>
                     </div>
@@ -1388,7 +1417,7 @@ export default function AdminDashboard({
                           <td className="py-3.5 px-5">
                             <div className="flex items-center gap-1.5 text-xs text-slate-700 font-medium">
                               <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" strokeWidth={2} />
-                              <span>{staff.unit}</span>
+                              <span>{staff.unit || '-'}</span>
                             </div>
                           </td>
 
@@ -1445,7 +1474,7 @@ export default function AdminDashboard({
                     <button
                       type="button"
                       onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                      disabled={currentPage === 1}
+                      disabled={safeCurrentPage === 1}
                       className="px-3 py-1.5 text-xs font-medium rounded-[8px] border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#252849] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-2xs cursor-pointer"
                     >
                       Previous
@@ -1453,7 +1482,7 @@ export default function AdminDashboard({
                     <button
                       type="button"
                       onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                      disabled={currentPage === totalPages || totalPages === 0}
+                      disabled={safeCurrentPage === totalPages || totalPages === 0}
                       className="px-3 py-1.5 text-xs font-medium rounded-[8px] border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#252849] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-2xs cursor-pointer"
                     >
                       Next
@@ -1708,15 +1737,9 @@ export default function AdminDashboard({
                               {/* 6. TOTAL STAF (Teks Polos Bersih) */}
                               <td className="py-3.5 px-4 text-center font-sans">
                                 <span className="text-slate-700 font-medium">
-                                  {(() => {
-                                    const count = staffList ? staffList.filter(s => {
-                                      if (!s.unit) return false;
-                                      const su = s.unit.toLowerCase().replace(/^unit\s+/i, '').trim();
-                                      const un = unit.nama.toLowerCase().replace(/^unit\s+/i, '').trim();
-                                      return su === un || un.includes(su) || su.includes(un);
-                                    }).length : 0;
-                                    return count > 0 ? `${count} Staf` : `${unit.jumlahStaf || 1} Staf`;
-                                  })()}
+                                  {unit.registeredStaffCount > 0
+                                    ? `${unit.registeredStaffCount} Staf`
+                                    : `${unit.jumlahStaf || 1} Staf`}
                                 </span>
                               </td>
 
@@ -1766,18 +1789,18 @@ export default function AdminDashboard({
                     <button
                       type="button"
                       onClick={() => setUnitCurrentPage(p => Math.max(1, p - 1))}
-                      disabled={unitCurrentPage === 1}
+                      disabled={safeUnitCurrentPage === 1}
                       className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#252849] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-2xs cursor-pointer"
                     >
                       Previous
                     </button>
                     <span className="text-xs font-semibold text-[#252849] px-2">
-                      {unitCurrentPage} / {unitTotalPages || 1}
+                      {safeUnitCurrentPage} / {unitTotalPages || 1}
                     </span>
                     <button
                       type="button"
                       onClick={() => setUnitCurrentPage(p => Math.min(unitTotalPages, p + 1))}
-                      disabled={unitCurrentPage === unitTotalPages || unitTotalPages === 0}
+                      disabled={safeUnitCurrentPage === unitTotalPages || unitTotalPages === 0}
                       className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#252849] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-2xs cursor-pointer"
                     >
                       Next
@@ -1810,7 +1833,7 @@ export default function AdminDashboard({
 
           {/* KONTEN MENU 6: PELAPORAN & REKAP */}
           {activeMenu === 'laporan' && (
-            <PelaporanRekap logs={logs} />
+            <PelaporanRekap unitList={unitList} />
           )}
 
         </main>
@@ -1872,22 +1895,17 @@ export default function AdminDashboard({
                 </label>
                 <div className="relative">
                   <select
-                    value={staffFormUnit}
-                    onChange={(e) => setStaffFormUnit(e.target.value)}
+                    value={staffFormUnitId}
+                    onChange={(e) => setStaffFormUnitId(e.target.value)}
                     className="w-full appearance-none bg-[#F1F5F9] border-0 rounded-[8px] px-3.5 pr-10 py-2.5 text-xs text-[#252849] font-medium focus:outline-none focus:ring-2 focus:ring-[#252849]/15 transition-all cursor-pointer font-sans"
+                    required
                   >
-                    {unitList && unitList.length > 0 ? (
-                      unitList.map((u) => (
-                        <option key={u.id} value={u.nama}>{u.nama}</option>
-                      ))
-                    ) : (
-                      <>
-                        <option value="Unit Pemorsian">Unit Pemorsian</option>
-                        <option value="Unit Distribusi">Unit Distribusi</option>
-                        <option value="Unit Dapur">Unit Dapur</option>
-                        <option value="Unit Kebersihan">Unit Kebersihan</option>
-                      </>
+                    {unitList.length === 0 && (
+                      <option value="">-- Memuat Unit Kerja --</option>
                     )}
+                    {unitList.map((u) => (
+                      <option key={u.id} value={u.id}>{u.nama}</option>
+                    ))}
                   </select>
                   <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>

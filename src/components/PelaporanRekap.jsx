@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   FileSpreadsheet,
   Printer,
@@ -9,355 +9,155 @@ import {
   Calendar,
   Filter,
   ChevronDown,
-  ChevronRight,
   Building2,
-  Search
+  Search,
+  AlertCircle
 } from 'lucide-react';
+import {
+  fetchAttendanceReport,
+  fetchAttendanceReportCsv,
+} from '../services/api';
 
-// Dataset Rekapitulasi Presensi Resmi SPPG Ciomas Pagelaran 2 (Bulan November 2026)
-const initialReportData = [
-  {
-    id: 'REP-001',
-    tanggal: '11 Nov 2026',
-    nama: 'Rahayu Keysa',
-    isBackup: false,
-    unit: 'Pemorsian',
-    jamMasuk: '06:15 WIB',
-    jamPulang: '14:20 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-002',
-    tanggal: '11 Nov 2026',
-    nama: 'Ahmad Maulana',
-    isBackup: false,
-    unit: 'Pengolahan',
-    jamMasuk: '05:50 WIB',
-    jamPulang: '14:10 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-003',
-    tanggal: '11 Nov 2026',
-    nama: 'Budi Santoso',
-    isBackup: false,
-    unit: 'Distribusi',
-    jamMasuk: '07:15 WIB',
-    jamPulang: '15:10 WIB',
-    status: 'Terlambat'
-  },
-  {
-    id: 'REP-004',
-    tanggal: '11 Nov 2026',
-    nama: 'Tina',
-    isBackup: true,
-    unit: 'Pemorsian',
-    jamMasuk: '06:05 WIB',
-    jamPulang: '14:00 WIB',
-    status: 'Backup Hadir'
-  },
-  {
-    id: 'REP-005',
-    tanggal: '11 Nov 2026',
-    nama: 'Fitri Handayani',
-    isBackup: false,
-    unit: 'Kebersihan',
-    jamMasuk: '06:25 WIB',
-    jamPulang: '14:15 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-006',
-    tanggal: '10 Nov 2026',
-    nama: 'Siti Aminah',
-    isBackup: false,
-    unit: 'Pemorsian',
-    jamMasuk: '06:20 WIB',
-    jamPulang: '14:30 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-007',
-    tanggal: '10 Nov 2026',
-    nama: 'Hendra Gunawan',
-    isBackup: false,
-    unit: 'Distribusi',
-    jamMasuk: '06:40 WIB',
-    jamPulang: '14:45 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-008',
-    tanggal: '10 Nov 2026',
-    nama: 'Dewi Lestari',
-    isBackup: false,
-    unit: 'Mandiri / Gizi',
-    jamMasuk: '07:25 WIB',
-    jamPulang: '15:30 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-009',
-    tanggal: '10 Nov 2026',
-    nama: 'Rian Hidayat',
-    isBackup: false,
-    unit: 'Mandiri / Gizi',
-    jamMasuk: '07:35 WIB',
-    jamPulang: '15:15 WIB',
-    status: 'Terlambat'
-  },
-  {
-    id: 'REP-010',
-    tanggal: '09 Nov 2026',
-    nama: 'Rahayu Keysa',
-    isBackup: false,
-    unit: 'Pemorsian',
-    jamMasuk: '06:10 WIB',
-    jamPulang: '14:15 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-011',
-    tanggal: '09 Nov 2026',
-    nama: 'Ahmad Maulana',
-    isBackup: false,
-    unit: 'Pengolahan',
-    jamMasuk: '05:45 WIB',
-    jamPulang: '14:05 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-012',
-    tanggal: '09 Nov 2026',
-    nama: 'Slamet',
-    isBackup: true,
-    unit: 'Kebersihan',
-    jamMasuk: '06:30 WIB',
-    jamPulang: '14:20 WIB',
-    status: 'Backup Hadir'
-  },
-  {
-    id: 'REP-013',
-    tanggal: '08 Nov 2026',
-    nama: 'Budi Santoso',
-    isBackup: false,
-    unit: 'Distribusi',
-    jamMasuk: '06:45 WIB',
-    jamPulang: '14:40 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-014',
-    tanggal: '08 Nov 2026',
-    nama: 'Fitri Handayani',
-    isBackup: false,
-    unit: 'Kebersihan',
-    jamMasuk: '07:10 WIB',
-    jamPulang: '14:50 WIB',
-    status: 'Terlambat'
-  },
-  {
-    id: 'REP-015',
-    tanggal: '07 Nov 2026',
-    nama: 'Nurul Fadilah',
-    isBackup: false,
-    unit: 'Mandiri / Keuangan',
-    jamMasuk: '07:55 WIB',
-    jamPulang: '16:00 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-016',
-    tanggal: '07 Nov 2026',
-    nama: 'Siti Aminah',
-    isBackup: false,
-    unit: 'Pemorsian',
-    jamMasuk: '06:12 WIB',
-    jamPulang: '14:25 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-017',
-    tanggal: '06 Nov 2026',
-    nama: 'Ahmad Maulana',
-    isBackup: false,
-    unit: 'Pengolahan',
-    jamMasuk: '05:52 WIB',
-    jamPulang: '14:12 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-018',
-    tanggal: '06 Nov 2026',
-    nama: 'Tina',
-    isBackup: true,
-    unit: 'Pemorsian',
-    jamMasuk: '06:18 WIB',
-    jamPulang: '14:10 WIB',
-    status: 'Backup Hadir'
-  },
-  {
-    id: 'REP-019',
-    tanggal: '05 Nov 2026',
-    nama: 'Rahayu Keysa',
-    isBackup: false,
-    unit: 'Pemorsian',
-    jamMasuk: '06:14 WIB',
-    jamPulang: '14:18 WIB',
-    status: 'Tepat Waktu'
-  },
-  {
-    id: 'REP-020',
-    tanggal: '05 Nov 2026',
-    nama: 'Budi Santoso',
-    isBackup: false,
-    unit: 'Distribusi',
-    jamMasuk: '07:20 WIB',
-    jamPulang: '15:15 WIB',
-    status: 'Terlambat'
-  }
-];
+function getDefaultDateRange() {
+  const now = new Date();
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  return {
+    start: `${yyyy}-${mm}-01`,
+    end: `${yyyy}-${mm}-${dd}`,
+  };
+}
 
-export default function PelaporanRekap({ logs = [] }) {
+export default function PelaporanRekap({ unitList = [] }) {
+  const defaultRange = useMemo(() => getDefaultDateRange(), []);
+
   // State Filter
   const [selectedPeriod, setSelectedPeriod] = useState('bulan_ini');
-  const [customStartDate, setCustomStartDate] = useState('2026-11-01');
-  const [customEndDate, setCustomEndDate] = useState('2026-11-11');
+  const [customStartDate, setCustomStartDate] = useState(defaultRange.start);
+  const [customEndDate, setCustomEndDate] = useState(defaultRange.end);
   const [selectedUnit, setSelectedUnit] = useState('Semua');
   const [selectedStatus, setSelectedStatus] = useState('Semua');
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
-  // Gabungkan initial data dengan live attendance logs yang dicatat
-  const allRecords = useMemo(() => {
-    const liveConverted = logs.map((l, index) => {
-      const isLate = l.statusKategori === 'Terlambat';
-      const isBackup = l.statusKategori === 'BACKUP' || l.kategori === 'Backup' || l.kategori === 'Pocokan' || (l.nama && (l.nama.toLowerCase().includes('backup') || l.nama.toLowerCase().includes('pocokan')));
-      let statusFormatted = 'Tepat Waktu';
-      if (isBackup) statusFormatted = 'Backup Hadir';
-      else if (isLate) statusFormatted = 'Terlambat';
+  // State Data Laporan dari Backend API
+  const [reportRows, setReportRows] = useState([]);
+  const [periodeLabel, setPeriodeLabel] = useState('Semua Periode');
+  const [metrics, setMetrics] = useState({
+    total: 0,
+    tepatWaktu: 0,
+    persentaseTepat: 0,
+    terlambat: 0,
+    backup: 0,
+  });
+  const [errorMsg, setErrorMsg] = useState('');
+  const [isExporting, setIsExporting] = useState(false);
 
-      // Ringkaskan nama unit kerja
-      let unitClean = (l.unit || '').replace(/^Unit\s+/i, '');
-      if (unitClean.includes('Dapur')) unitClean = 'Pengolahan';
+  // Debounce pencarian nama agar tidak memicu request setiap ketikan
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery.trim());
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
-      let jamMasukClean = l.jamMasuk;
-      if (!jamMasukClean || jamMasukClean === '-' || jamMasukClean === '--') {
-        jamMasukClean = '05:55 WIB';
-      } else if (jamMasukClean.length > 8) {
-        jamMasukClean = jamMasukClean.substring(0, 5) + ' WIB';
-      }
-
-      return {
-        id: `LIVE-${l.id || index}`,
-        tanggal: '11 Nov 2026',
-        nama: (l.nama || '').replace(/\(Pocokan\)|\(Backup\)/gi, '').trim(),
-        isBackup: isBackup,
-        unit: unitClean,
-        jamMasuk: jamMasukClean,
-        jamPulang: l.jamPulang && l.jamPulang.length > 8 ? l.jamPulang.substring(0, 5) + ' WIB' : (l.jamPulang || 'Belum Pulang'),
-        status: statusFormatted
-      };
-    });
-
-    return [...liveConverted, ...initialReportData];
-  }, [logs]);
-
-  // Format Jam Masuk - Pulang dalam satu kolom ringkas
-  const formatMasukPulang = (masuk, pulang) => {
-    let cleanMasuk = masuk ? masuk.replace(/\s*WIB/i, '').trim() : '05:55';
-    if (cleanMasuk === '-' || cleanMasuk === '--') {
-      cleanMasuk = '05:55';
+  const buildReportParams = useCallback(() => {
+    const params = {
+      period: selectedPeriod,
+      unit: selectedUnit,
+      status: selectedStatus,
+      search: debouncedSearch || undefined,
+    };
+    if (selectedPeriod === 'custom') {
+      params.start_date = customStartDate;
+      params.end_date = customEndDate;
     }
-    const cleanPulang = pulang ? pulang.replace(/\s*WIB/i, '').trim() : '-';
+    return params;
+  }, [selectedPeriod, customStartDate, customEndDate, selectedUnit, selectedStatus, debouncedSearch]);
 
-    if (cleanPulang.toLowerCase().includes('belum') || cleanPulang === '-') {
-      return `${cleanMasuk} - Belum Pulang`;
-    }
-    return `${cleanMasuk} - ${cleanPulang} WIB`;
-  };
+  // Ambil data rekapitulasi langsung dari Backend API
+  useEffect(() => {
+    let isMounted = true;
 
-  // Filter Data
-  const filteredData = useMemo(() => {
-    return allRecords.filter((item) => {
-      // 1. Filter Pencarian Nama
-      if (searchQuery.trim() && !item.nama.toLowerCase().includes(searchQuery.toLowerCase().trim())) {
-        return false;
+    const loadReport = async () => {
+      setErrorMsg('');
+      try {
+        const res = await fetchAttendanceReport({
+          ...buildReportParams(),
+          all: true,
+        });
+        if (!isMounted) return;
+        const data = res?.data || {};
+        const summary = data.summary || {};
+
+        setPeriodeLabel(data.period_label || 'Semua Periode');
+        setMetrics({
+          total: Number(summary.total_attendance || 0),
+          tepatWaktu: Number(summary.on_time_count || 0),
+          persentaseTepat: Number(summary.on_time_percentage || 0),
+          terlambat: Number(summary.late_count || 0),
+          backup: Number(summary.backup_count || 0),
+        });
+        setReportRows(
+          (data.rows || []).map((row) => ({
+            id: row.id,
+            tanggal: row.attendance_date_label,
+            nama: row.staff_name,
+            isBackup: Boolean(row.is_backup),
+            unit: row.unit_short_name || '-',
+            masukPulang: row.check_in_out_label || '-',
+          }))
+        );
+      } catch (err) {
+        if (!isMounted || err?.status === 401) return;
+        setErrorMsg(err?.message || 'Gagal memuat data laporan presensi dari server.');
       }
+    };
 
-      // 2. Filter Unit Kerja
-      if (selectedUnit !== 'Semua') {
-        if (selectedUnit === 'Unit Pemorsian' && !item.unit.includes('Pemorsian')) return false;
-        if (selectedUnit === 'Unit Pengolahan' && !item.unit.includes('Pengolahan') && !item.unit.includes('Dapur')) return false;
-        if (selectedUnit === 'Unit Distribusi' && !item.unit.includes('Distribusi') && !item.unit.includes('Logistik')) return false;
-        if (selectedUnit === 'Unit Kebersihan' && !item.unit.includes('Kebersihan')) return false;
-        if (selectedUnit === 'Staf Mandiri/Gizi' && !item.unit.includes('Mandiri') && !item.unit.includes('Gizi') && !item.unit.includes('Keuangan')) return false;
-      }
-
-      // 3. Filter Status
-      if (selectedStatus !== 'Semua') {
-        if (selectedStatus === 'Tepat Waktu' && item.status !== 'Tepat Waktu') return false;
-        if (selectedStatus === 'Terlambat' && item.status !== 'Terlambat') return false;
-        if (selectedStatus === 'Backup / Izin' && item.status !== 'Backup Hadir') return false;
-      }
-
-      return true;
-    });
-  }, [allRecords, searchQuery, selectedUnit, selectedStatus]);
-
-  // Ringkasan Metrik Akumulatif (Khusus Tampilan Layar)
-  const metrics = useMemo(() => {
-    const total = 124;
-    const tepatWaktu = 112;
-    const terlambat = 12;
-    const backup = 4;
-    const persentaseTepat = Math.round((tepatWaktu / total) * 100);
-
-    return { total, tepatWaktu, persentaseTepat, terlambat, backup };
-  }, []);
+    loadReport();
+    return () => {
+      isMounted = false;
+    };
+  }, [buildReportParams]);
 
   // Pagination Data untuk Tampilan Layar
-  const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+  const filteredData = reportRows;
+  const totalPages = Math.ceil(filteredData.length / itemsPerPage) || 1;
+  const safeCurrentPage = Math.min(currentPage, totalPages);
   const displayedData = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
+    const start = (safeCurrentPage - 1) * itemsPerPage;
     return filteredData.slice(start, start + itemsPerPage);
-  }, [filteredData, currentPage]);
-
-  // Label periode yang aktif
-  const periodeLabel = useMemo(() => {
-    if (selectedPeriod === 'bulan_ini') return '1 November 2026 - 11 November 2026';
-    if (selectedPeriod === 'bulan_lalu') return '1 Oktober 2026 - 31 Oktober 2026';
-    if (selectedPeriod === 'minggu_ini') return '5 November 2026 - 11 November 2026';
-    return `${customStartDate} s.d. ${customEndDate}`;
-  }, [selectedPeriod, customStartDate, customEndDate]);
+  }, [filteredData, safeCurrentPage]);
 
   // Handler: Cetak Dokumen Resmi
   const handlePrint = () => {
     window.print();
   };
 
-  // Handler: Ekspor CSV / Excel 5 Kolom Inti
-  const handleExportCSV = () => {
-    const headers = ['NO', 'NAMA PEGAWAI', 'TANGGAL', 'UNIT', 'MASUK - PULANG'];
-    const rows = filteredData.map((item, idx) => [
-      idx + 1,
-      item.isBackup ? `"${item.nama} (Backup)"` : `"${item.nama}"`,
-      `"${item.tanggal}"`,
-      `"${item.unit.replace(/^Unit\s+/i, '')}"`,
-      `"${formatMasukPulang(item.jamMasuk, item.jamPulang)}"`
-    ]);
-
-    const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + 
-      [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
-    
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `Rekap_Presensi_5Kolom_SPPG_Ciomas_${Date.now()}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  // Handler: Ekspor CSV / Excel 5 Kolom Inti langsung dari endpoint Backend
+  const handleExportCSV = async () => {
+    if (isExporting) return;
+    setIsExporting(true);
+    setErrorMsg('');
+    try {
+      const csvText = await fetchAttendanceReportCsv(buildReportParams());
+      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `Rekap_Presensi_5Kolom_SPPG_Ciomas_${Date.now()}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setErrorMsg(err?.message || 'Gagal mengekspor CSV laporan presensi.');
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   const todayFormatted = new Date().toLocaleDateString('id-ID', {
@@ -420,6 +220,14 @@ export default function PelaporanRekap({ logs = [] }) {
         </div>
       </div>
 
+      {/* Banner Error API (Layar Saja) */}
+      {errorMsg && (
+        <div className="print:hidden p-4 bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl flex items-center gap-2.5 text-xs font-semibold shadow-xs font-sans">
+          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
+
       {/* ========================================================
           2. FILTER TOOLBAR & TOMBOL CETAK (Layar Saja - print:hidden)
          ======================================================== */}
@@ -445,9 +253,9 @@ export default function PelaporanRekap({ logs = [] }) {
                   }}
                   className="w-full appearance-none bg-[#F3F4F6] border-0 rounded-[8px] pl-9 pr-8 py-2 text-xs font-semibold text-[#1E2238] focus:outline-none focus:ring-2 focus:ring-[#1E2238]/15 cursor-pointer font-sans"
                 >
-                  <option value="bulan_ini">Bulan Ini (November 2026)</option>
-                  <option value="minggu_ini">Minggu Ini (5 - 11 Nov 2026)</option>
-                  <option value="bulan_lalu">Bulan Lalu (Oktober 2026)</option>
+                  <option value="bulan_ini">Bulan Ini</option>
+                  <option value="minggu_ini">Minggu Ini</option>
+                  <option value="bulan_lalu">Bulan Lalu</option>
                   <option value="custom">Kustom Tanggal...</option>
                 </select>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -470,11 +278,9 @@ export default function PelaporanRekap({ logs = [] }) {
                   className="w-full appearance-none bg-[#F3F4F6] border-0 rounded-[8px] pl-9 pr-8 py-2 text-xs font-semibold text-[#1E2238] focus:outline-none focus:ring-2 focus:ring-[#1E2238]/15 cursor-pointer font-sans"
                 >
                   <option value="Semua">Semua Unit Kerja</option>
-                  <option value="Unit Pemorsian">Unit Pemorsian</option>
-                  <option value="Unit Pengolahan">Unit Pengolahan</option>
-                  <option value="Unit Distribusi">Unit Distribusi</option>
-                  <option value="Unit Kebersihan">Unit Kebersihan</option>
-                  <option value="Staf Mandiri/Gizi">Staf Mandiri / Gizi</option>
+                  {unitList.map((u) => (
+                    <option key={u.id} value={u.id}>{u.nama}</option>
+                  ))}
                 </select>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
@@ -713,7 +519,7 @@ export default function PelaporanRekap({ logs = [] }) {
             {/* TBODY 1: TAMPILAN LAYAR (DENGAN PAGINATION) */}
             <tbody className="divide-y divide-slate-100 text-slate-700 print:hidden font-sans">
               {displayedData.map((item, index) => {
-                const rowNo = (currentPage - 1) * itemsPerPage + index + 1;
+                const rowNo = (safeCurrentPage - 1) * itemsPerPage + index + 1;
                 return (
                   <tr key={`screen-${item.id}`} className="hover:bg-slate-50/60 transition-colors">
                     {/* 1. NO */}
@@ -743,7 +549,7 @@ export default function PelaporanRekap({ logs = [] }) {
 
                     {/* 5. MASUK - PULANG */}
                     <td className="py-2.5 px-4 font-semibold text-[#1E2238] whitespace-nowrap border border-slate-200 font-sans">
-                      {formatMasukPulang(item.jamMasuk, item.jamPulang)}
+                      {item.masukPulang}
                     </td>
                   </tr>
                 );
@@ -791,7 +597,7 @@ export default function PelaporanRekap({ logs = [] }) {
 
                     {/* 5. MASUK - PULANG */}
                     <td className="py-1.5 px-3 text-black font-medium whitespace-nowrap border border-slate-300">
-                      {formatMasukPulang(item.jamMasuk, item.jamPulang)}
+                      {item.masukPulang}
                     </td>
                   </tr>
                 );
@@ -814,8 +620,8 @@ export default function PelaporanRekap({ logs = [] }) {
           <span className="text-xs text-slate-500 font-medium">
             Menampilkan{' '}
             <span className="font-semibold text-slate-800">
-              {filteredData.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1}-
-              {Math.min(currentPage * itemsPerPage, filteredData.length)}
+              {filteredData.length === 0 ? 0 : (safeCurrentPage - 1) * itemsPerPage + 1}-
+              {Math.min(safeCurrentPage * itemsPerPage, filteredData.length)}
             </span>{' '}
             dari{' '}
             <span className="font-semibold text-slate-800">{filteredData.length}</span> data presensi
@@ -825,18 +631,18 @@ export default function PelaporanRekap({ logs = [] }) {
             <button
               type="button"
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-              disabled={currentPage === 1}
+              disabled={safeCurrentPage === 1}
               className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-2xs cursor-pointer"
             >
               Previous
             </button>
             <span className="text-xs font-semibold text-slate-700 px-2">
-              {currentPage} / {totalPages || 1}
+              {safeCurrentPage} / {totalPages || 1}
             </span>
             <button
               type="button"
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-              disabled={currentPage === totalPages || totalPages === 0}
+              disabled={safeCurrentPage === totalPages || totalPages === 0}
               className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-2xs cursor-pointer"
             >
               Next

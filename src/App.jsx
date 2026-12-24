@@ -1,67 +1,96 @@
 import React, { useState, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import StaffAttendance from './pages/StaffAttendance';
 import AdminDashboard from './pages/AdminDashboard';
-import { initialStaffList, initialAttendanceLogs } from './data/staffData';
+import AdminLogin from './pages/AdminLogin';
+import {
+  AUTH_EXPIRED_EVENT,
+  hasActiveAdminSession,
+  persistAdminSession,
+  clearAdminSessionStorage,
+  logoutAdmin,
+} from './services/api';
+
+function ProtectedAdminRoute({ isAuthenticated, children }) {
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+  return children;
+}
+
+function PublicOnlyLoginRoute({ isAuthenticated, children }) {
+  if (isAuthenticated) {
+    return <Navigate to="/admin/dashboard" replace />;
+  }
+  return children;
+}
 
 export default function App() {
-  const [staffList, setStaffList] = useState(() => {
-    const saved = localStorage.getItem('sppg_staff_list_v2');
-    return saved ? JSON.parse(saved) : initialStaffList;
-  });
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(hasActiveAdminSession);
 
-  const [logs, setLogs] = useState(() => {
-    const saved = localStorage.getItem('sppg_attendance_logs_v4');
-    return saved ? JSON.parse(saved) : initialAttendanceLogs;
-  });
-
+  // Jika token JWT kedaluwarsa / tidak valid (401), sinkronkan state login ke false
   useEffect(() => {
-    localStorage.setItem('sppg_staff_list_v2', JSON.stringify(staffList));
-  }, [staffList]);
+    const handleAuthExpired = () => {
+      clearAdminSessionStorage();
+      setIsAdminAuthenticated(false);
+    };
 
-  useEffect(() => {
-    localStorage.setItem('sppg_attendance_logs_v4', JSON.stringify(logs));
-  }, [logs]);
+    window.addEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired);
+  }, []);
 
-  const handleAddAttendance = (newLog) => {
-    setLogs((prev) => [newLog, ...prev]);
+  const handleAdminLogin = ({ token, admin, rememberMe = false }) => {
+    persistAdminSession({ token, admin, rememberMe });
+    setIsAdminAuthenticated(true);
   };
 
-  const handleDeleteAttendance = (id) => {
-    setLogs((prev) => prev.filter((item) => item.id !== id));
-  };
-
-  const handleAddStaff = (newStaff) => {
-    setStaffList((prev) => [...prev, newStaff]);
-  };
-
-  const handleEditStaff = (updatedStaff) => {
-    setStaffList((prev) => prev.map((s) => (s.id === updatedStaff.id ? updatedStaff : s)));
-  };
-
-  const handleDeleteStaff = (id) => {
-    setStaffList((prev) => prev.filter((s) => s.id !== id));
+  const handleAdminLogout = async () => {
+    try {
+      await logoutAdmin();
+    } catch {
+      // Tetap lanjutkan pembersihan sesi lokal meski request logout gagal
+    } finally {
+      clearAdminSessionStorage();
+      setIsAdminAuthenticated(false);
+    }
   };
 
   return (
     <Routes>
-      <Route 
-        path="/" 
-        element={<StaffAttendance staffList={staffList} onRecordAttendance={handleAddAttendance} />} 
-      />
-      <Route 
-        path="/admin" 
+      <Route path="/" element={<StaffAttendance />} />
+      <Route
+        path="/login"
         element={
-          <AdminDashboard 
-            staffList={staffList} 
-            logs={logs} 
-            onRecordAttendance={handleAddAttendance}
-            onDeleteAttendance={handleDeleteAttendance}
-            onAddStaff={handleAddStaff}
-            onEditStaff={handleEditStaff}
-            onDeleteStaff={handleDeleteStaff}
+          <PublicOnlyLoginRoute isAuthenticated={isAdminAuthenticated}>
+            <AdminLogin onLoginSuccess={handleAdminLogin} />
+          </PublicOnlyLoginRoute>
+        }
+      />
+      <Route
+        path="/admin/dashboard/:menu?"
+        element={
+          <ProtectedAdminRoute isAuthenticated={isAdminAuthenticated}>
+            <AdminDashboard onLogout={handleAdminLogout} />
+          </ProtectedAdminRoute>
+        }
+      />
+      <Route
+        path="/admin"
+        element={
+          <Navigate
+            to={isAdminAuthenticated ? '/admin/dashboard' : '/login'}
+            replace
           />
-        } 
+        }
+      />
+      <Route
+        path="/admin/*"
+        element={
+          <Navigate
+            to={isAdminAuthenticated ? '/admin/dashboard' : '/login'}
+            replace
+          />
+        }
       />
     </Routes>
   );

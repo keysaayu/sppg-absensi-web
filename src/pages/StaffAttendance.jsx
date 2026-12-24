@@ -16,8 +16,36 @@ import {
   ChevronRight
 } from 'lucide-react';
 
-export default function StaffAttendance({ staffList, onRecordAttendance }) {
-  // Fitur Ingat Saya di Perangkat Ini (LocalStorage)
+import {
+  fetchPublicAttendanceBootstrap,
+  submitStaffAttendance,
+} from '../services/api';
+
+const EARTH_RADIUS_METERS = 6371000;
+
+function calculateHaversineMeters(lat1, lon1, lat2, lon2) {
+  const toRad = (deg) => (Number(deg) * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const radLat1 = toRad(lat1);
+  const radLat2 = toRad(lat2);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(radLat1) * Math.cos(radLat2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return Math.round(EARTH_RADIUS_METERS * c * 10) / 10;
+}
+
+export default function StaffAttendance() {
+  const [staffList, setStaffList] = useState([]);
+  const [geofence, setGeofence] = useState(null);
+  const [userCoords, setUserCoords] = useState(null);
+  const [geoError, setGeoError] = useState('');
+  const [isLoadingBootstrap, setIsLoadingBootstrap] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+
+  // Fitur Ingat Saya di Perangkat Ini (LocalStorage preferensi perangkat staf)
   const [rememberMe, setRememberMe] = useState(() => {
     return localStorage.getItem('sppg_remember_staff') === 'true';
   });
@@ -40,7 +68,84 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedUnitFilter, setSelectedUnitFilter] = useState('Semua');
 
-  const isInGeofence = true;
+  // Muat daftar pegawai aktif & konfigurasi geofence dari backend
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadBootstrap = async () => {
+      setIsLoadingBootstrap(true);
+      try {
+        const res = await fetchPublicAttendanceBootstrap();
+        if (!isMounted) return;
+        const data = res?.data || {};
+        const mappedStaff = (data.staff_list || []).map((s) => ({
+          id: Number(s.id),
+          nama: s.full_name,
+          unit_id: s.unit_id,
+          unit: s.unit_label,
+        }));
+        setStaffList(mappedStaff);
+        setGeofence(data.geofence || null);
+      } catch (err) {
+        if (!isMounted) return;
+        setSubmitError(err?.message || 'Gagal memuat data presensi dari server.');
+      } finally {
+        if (isMounted) setIsLoadingBootstrap(false);
+      }
+    };
+
+    loadBootstrap();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Pantau posisi GPS perangkat secara real-time untuk validasi geofence
+  useEffect(() => {
+    if (!navigator.geolocation) {
+      setGeoError('Perangkat tidak mendukung Geolocation.');
+      return;
+    }
+
+    const onSuccess = (pos) => {
+      setUserCoords({
+        lat: Number(pos.coords.latitude.toFixed(6)),
+        lng: Number(pos.coords.longitude.toFixed(6)),
+      });
+      setGeoError('');
+    };
+
+    const onError = (err) => {
+      let msg = 'Gagal mendeteksi lokasi GPS perangkat.';
+      if (err.code === 1) msg = 'Izin akses lokasi ditolak oleh browser.';
+      if (err.code === 2) msg = 'Sinyal GPS tidak tersedia.';
+      if (err.code === 3) msg = 'Permintaan lokasi GPS melebihi batas waktu.';
+      setGeoError(msg);
+    };
+
+    const watchId = navigator.geolocation.watchPosition(onSuccess, onError, {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 10000,
+    });
+
+    return () => {
+      navigator.geolocation.clearWatch(watchId);
+    };
+  }, []);
+
+  const isInGeofence = useMemo(() => {
+    if (!geofence) return true;
+    if (!geofence.is_geofence_active) return true;
+    if (!userCoords) return false;
+    const distance = calculateHaversineMeters(
+      userCoords.lat,
+      userCoords.lng,
+      geofence.latitude,
+      geofence.longitude
+    );
+    return distance <= geofence.radius_meters;
+  }, [geofence, userCoords]);
 
   // Real-time clock timer
   useEffect(() => {
@@ -164,37 +269,50 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!selectedStaff || !isInGeofence) return;
+    if (!selectedStaff || !isInGeofence || isSubmitting) return;
 
-    const timeStr = `${formatTime(currentTime)} WIB`;
-    const isLate = attendanceType === 'Masuk' && currentTime.getHours() >= 7;
+    setSubmitError('');
+    setSubmittedStatus(null);
+    setIsSubmitting(true);
 
-    const newRecord = {
-      id: Date.now(),
-      nama: selectedStaff.nama,
-      nip: '', // NIP / ID PEGAWAI DIHAPUS MURNI MENGGUNAKAN NAMA & UNIT
-      unit: selectedStaff.unit,
-      jamMasuk: attendanceType === 'Masuk' ? timeStr : '-',
-      jamPulang: attendanceType === 'Pulang' ? timeStr : 'Belum Pulang',
-      deviasiGps: '11.8 m',
-      kategori: 'Tetap',
-      statusKategori: isLate ? 'Terlambat' : 'Tepat Waktu',
-      statusBadgeColor: isLate ? 'amber' : 'emerald',
-      keterangan: ''
-    };
+    const latitude = userCoords ? userCoords.lat : geofence?.latitude;
+    const longitude = userCoords ? userCoords.lng : geofence?.longitude;
 
-    onRecordAttendance(newRecord);
-    setSubmittedStatus({
-      nama: selectedStaff.nama,
-      tipe: attendanceType,
-      waktu: timeStr,
-    });
+    if (latitude === undefined || longitude === undefined) {
+      setSubmitError('Koordinat GPS belum tersedia. Pastikan izin lokasi browser aktif.');
+      setIsSubmitting(false);
+      return;
+    }
 
-    // Jika pegawai memilih untuk tidak diingat di perangkat, kosongkan field
-    if (!rememberMe) {
-      setSelectedStaffId('');
+    try {
+      const response = await submitStaffAttendance({
+        staff_id: selectedStaff.id,
+        attendance_type: attendanceType,
+        latitude,
+        longitude,
+      });
+
+      const record = response?.data || {};
+      const rawTime =
+        attendanceType === 'Masuk' ? record.check_in_at : record.check_out_at;
+      const timeStr = rawTime ? `${rawTime} WIB` : `${formatTime(currentTime)} WIB`;
+
+      setSubmittedStatus({
+        nama: record.staff_name || selectedStaff.nama,
+        tipe: attendanceType,
+        waktu: timeStr,
+      });
+
+      // Jika pegawai memilih untuk tidak diingat di perangkat, kosongkan field
+      if (!rememberMe) {
+        setSelectedStaffId('');
+      }
+    } catch (err) {
+      setSubmitError(err?.message || 'Gagal mencatat presensi. Silakan coba lagi.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -443,6 +561,14 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
           {/* Thin horizontal divider line below this section */}
           <div className="border-b border-slate-100 my-4" />
 
+          {/* Notifikasi Error API Presensi */}
+          {submitError && (
+            <div className="mb-4 bg-rose-50 border border-rose-200 text-rose-700 p-3.5 rounded-[10px] text-xs font-semibold flex items-start gap-2.5 animate-in fade-in duration-200">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" strokeWidth={2} />
+              <span>{submitError}</span>
+            </div>
+          )}
+
           {/* Notifikasi Pop-up Sukses */}
           {submittedStatus && (
             <div className="mb-4 bg-[#252747] text-white p-3.5 rounded-[10px] border border-[#252747] shadow-sm flex items-start gap-3 animate-in fade-in duration-200">
@@ -608,20 +734,20 @@ export default function StaffAttendance({ staffList, onRecordAttendance }) {
             {/* Tombol: Full-width "✓ Presensi" submit button with medium-rounded corners */}
             <button
               type="submit"
-              disabled={!selectedStaff || !isInGeofence}
-              className={`w-full py-3.5 px-4 rounded-[10px] text-sm font-medium flex items-center justify-center gap-2 transition-all min-h-[48px] ${selectedStaff && isInGeofence
+              disabled={!selectedStaff || !isInGeofence || isSubmitting || isLoadingBootstrap}
+              className={`w-full py-3.5 px-4 rounded-[10px] text-sm font-medium flex items-center justify-center gap-2 transition-all min-h-[48px] ${selectedStaff && isInGeofence && !isSubmitting && !isLoadingBootstrap
                 ? 'bg-[#252747] hover:bg-[#1e203a] active:bg-[#17182c] text-white shadow-md shadow-[#252747]/15 active:scale-[0.99] cursor-pointer'
                 : 'bg-[#E2E5E9] text-slate-400 cursor-not-allowed shadow-none'
                 }`}
             >
-              <CheckCircle2 className={`w-4 h-4 sm:w-5 sm:h-5 ${selectedStaff && isInGeofence ? 'text-[#D5B45B]' : 'text-slate-400'}`} strokeWidth={2} />
-              <span>Presensi</span>
+              <CheckCircle2 className={`w-4 h-4 sm:w-5 sm:h-5 ${selectedStaff && isInGeofence && !isSubmitting ? 'text-[#D5B45B]' : 'text-slate-400'}`} strokeWidth={2} />
+              <span>{isSubmitting ? 'Menyimpan...' : 'Presensi'}</span>
             </button>
           </form>
 
           {!isInGeofence && (
             <p className="mt-3 text-center text-xs text-rose-500 font-medium flex items-center justify-center gap-1.5">
-              <AlertCircle className="w-4 h-4" strokeWidth={2} /> Di luar radius kantor SPPG. Presensi dikunci.
+              <AlertCircle className="w-4 h-4" strokeWidth={2} /> {geoError || 'Di luar radius kantor SPPG. Presensi dikunci.'}
             </p>
           )}
         </div>

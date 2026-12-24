@@ -17,73 +17,53 @@ import {
 } from 'lucide-react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import {
+  fetchGeofenceConfig,
+  updateGeofenceConfig,
+  resetGeofenceConfig,
+} from '../services/api';
 
 export default function TitikLokasi() {
-  // Koordinat default: SPPG Ciomas Pagelaran 2
-  const DEFAULT_CONFIG = {
-    namaLokasi: 'SPPG Ciomas Pagelaran 2 (Gedung Utama)',
-    alamat: 'Jl. Raya Pagelaran No. 42, RT 02 / RW 07, Kel. Pagelaran, Kec. Ciomas, Kabupaten Bogor, Jawa Barat 16610',
-    lat: -6.598123,
-    lng: 106.75689,
-    radius: 50,
-    isGeofenceActive: true
-  };
-
-  // State konfigurasi dengan LocalStorage fallback
-  const [namaLokasi, setNamaLokasi] = useState(() => {
-    const saved = localStorage.getItem('sppg_titik_lokasi_config');
-    if (saved) {
-      try { return JSON.parse(saved).namaLokasi || DEFAULT_CONFIG.namaLokasi; } catch (e) {}
-    }
-    return DEFAULT_CONFIG.namaLokasi;
-  });
-
-  const [alamat, setAlamat] = useState(() => {
-    const saved = localStorage.getItem('sppg_titik_lokasi_config');
-    if (saved) {
-      try { return JSON.parse(saved).alamat || DEFAULT_CONFIG.alamat; } catch (e) {}
-    }
-    return DEFAULT_CONFIG.alamat;
-  });
-
-  const [lat, setLat] = useState(() => {
-    const saved = localStorage.getItem('sppg_titik_lokasi_config');
-    if (saved) {
-      try { return Number(JSON.parse(saved).lat) || DEFAULT_CONFIG.lat; } catch (e) {}
-    }
-    return DEFAULT_CONFIG.lat;
-  });
-
-  const [lng, setLng] = useState(() => {
-    const saved = localStorage.getItem('sppg_titik_lokasi_config');
-    if (saved) {
-      try { return Number(JSON.parse(saved).lng) || DEFAULT_CONFIG.lng; } catch (e) {}
-    }
-    return DEFAULT_CONFIG.lng;
-  });
-
-  const [radius, setRadius] = useState(() => {
-    const saved = localStorage.getItem('sppg_titik_lokasi_config');
-    if (saved) {
-      try { return Number(JSON.parse(saved).radius) || DEFAULT_CONFIG.radius; } catch (e) {}
-    }
-    return DEFAULT_CONFIG.radius;
-  });
-
-  const [isGeofenceActive, setIsGeofenceActive] = useState(() => {
-    const saved = localStorage.getItem('sppg_titik_lokasi_config');
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        return parsed.isGeofenceActive !== undefined ? parsed.isGeofenceActive : DEFAULT_CONFIG.isGeofenceActive;
-      } catch (e) {}
-    }
-    return DEFAULT_CONFIG.isGeofenceActive;
-  });
+  const [namaLokasi, setNamaLokasi] = useState('SPPG Ciomas Pagelaran 2 (Gedung Utama)');
+  const [alamat, setAlamat] = useState(
+    'Jl. Raya Pagelaran No. 42, RT 02 / RW 07, Kel. Pagelaran, Kec. Ciomas, Kabupaten Bogor, Jawa Barat 16610'
+  );
+  const [lat, setLat] = useState(-6.598123);
+  const [lng, setLng] = useState(106.75689);
+  const [radius, setRadius] = useState(50);
+  const [isGeofenceActive, setIsGeofenceActive] = useState(true);
 
   const [isDetecting, setIsDetecting] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
   const [geoError, setGeoError] = useState('');
+
+  // Muat konfigurasi geofence aktif dari backend API
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadGeofence = async () => {
+      try {
+        const res = await fetchGeofenceConfig();
+        if (!isMounted || !res?.data) return;
+        const cfg = res.data;
+        setNamaLokasi(cfg.location_name || '');
+        setAlamat(cfg.office_address || '');
+        setLat(Number(cfg.latitude));
+        setLng(Number(cfg.longitude));
+        setRadius(Number(cfg.radius_meters));
+        setIsGeofenceActive(Boolean(cfg.is_geofence_active));
+      } catch (err) {
+        if (!isMounted || err?.status === 401) return;
+        setGeoError(err?.message || 'Gagal memuat konfigurasi titik lokasi dari server.');
+      }
+    };
+
+    loadGeofence();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // Refs untuk objek Leaflet Map
   const mapContainerRef = useRef(null);
@@ -194,8 +174,9 @@ export default function TitikLokasi() {
   // Update dinamis saat koordinat, radius, atau status toggle berubah
   useEffect(() => {
     if (!mapInstanceRef.current || !markerRef.current || !circleRef.current) return;
+    if (lat === '' || lng === '' || Number.isNaN(Number(lat)) || Number.isNaN(Number(lng))) return;
 
-    const newLatLng = [lat, lng];
+    const newLatLng = [Number(lat), Number(lng)];
 
     markerRef.current.setLatLng(newLatLng);
     circleRef.current.setLatLng(newLatLng);
@@ -263,38 +244,82 @@ export default function TitikLokasi() {
     );
   };
 
-  // Handler: Simpan konfigurasi ke localStorage
-  const handleSaveConfig = (e) => {
+  // Handler: Simpan konfigurasi ke backend API
+  const handleSaveConfig = async (e) => {
     e.preventDefault();
-    const config = {
-      namaLokasi,
-      alamat,
-      lat,
-      lng,
-      radius,
-      isGeofenceActive,
-      updatedAt: new Date().toISOString()
-    };
-    localStorage.setItem('sppg_titik_lokasi_config', JSON.stringify(config));
-    setSuccessMsg('Pengaturan titik lokasi kantor & batas geofence berhasil disimpan!');
-    setTimeout(() => setSuccessMsg(''), 4000);
+    if (isSaving) return;
+
+    setIsSaving(true);
+    setGeoError('');
+    setSuccessMsg('');
+
+    try {
+      const res = await updateGeofenceConfig({
+        location_name: namaLokasi.trim(),
+        office_address: alamat.trim(),
+        latitude: Number(lat),
+        longitude: Number(lng),
+        radius_meters: Math.round(Number(radius)),
+        is_geofence_active: Boolean(isGeofenceActive),
+      });
+
+      if (res?.data) {
+        const cfg = res.data;
+        setNamaLokasi(cfg.location_name);
+        setAlamat(cfg.office_address);
+        setLat(Number(cfg.latitude));
+        setLng(Number(cfg.longitude));
+        setRadius(Number(cfg.radius_meters));
+        setIsGeofenceActive(Boolean(cfg.is_geofence_active));
+      }
+
+      setSuccessMsg(
+        res?.message || 'Pengaturan titik lokasi kantor & batas geofence berhasil disimpan!'
+      );
+      setTimeout(() => setSuccessMsg(''), 4000);
+    } catch (err) {
+      setGeoError(err?.message || 'Gagal menyimpan pengaturan titik lokasi.');
+      setTimeout(() => setGeoError(''), 5000);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
-  // Handler: Kembalikan ke titik bawaan SPPG Ciomas
-  const handleResetDefault = () => {
-    if (confirm('Kembalikan titik koordinat dan radius ke default SPPG Ciomas Pagelaran 2?')) {
-      setNamaLokasi(DEFAULT_CONFIG.namaLokasi);
-      setAlamat(DEFAULT_CONFIG.alamat);
-      setLat(DEFAULT_CONFIG.lat);
-      setLng(DEFAULT_CONFIG.lng);
-      setRadius(DEFAULT_CONFIG.radius);
-      setIsGeofenceActive(DEFAULT_CONFIG.isGeofenceActive);
+  // Handler: Kembalikan ke titik bawaan SPPG Ciomas lewat backend API
+  const handleResetDefault = async () => {
+    if (!confirm('Kembalikan titik koordinat dan radius ke default SPPG Ciomas Pagelaran 2?')) {
+      return;
+    }
 
-      if (mapInstanceRef.current) {
-        mapInstanceRef.current.flyTo([DEFAULT_CONFIG.lat, DEFAULT_CONFIG.lng], 17);
+    setIsSaving(true);
+    setGeoError('');
+    setSuccessMsg('');
+
+    try {
+      const res = await resetGeofenceConfig();
+      if (res?.data) {
+        const cfg = res.data;
+        setNamaLokasi(cfg.location_name);
+        setAlamat(cfg.office_address);
+        setLat(Number(cfg.latitude));
+        setLng(Number(cfg.longitude));
+        setRadius(Number(cfg.radius_meters));
+        setIsGeofenceActive(Boolean(cfg.is_geofence_active));
+
+        if (mapInstanceRef.current) {
+          mapInstanceRef.current.flyTo([Number(cfg.latitude), Number(cfg.longitude)], 17);
+        }
       }
-      setSuccessMsg('Pengaturan lokasi berhasil dikembalikan ke default.');
-      setTimeout(() => setSuccessMsg(''), 3000);
+
+      setSuccessMsg(
+        res?.message || 'Pengaturan lokasi berhasil dikembalikan ke default.'
+      );
+      setTimeout(() => setSuccessMsg(''), 4000);
+    } catch (err) {
+      setGeoError(err?.message || 'Gagal mereset konfigurasi lokasi.');
+      setTimeout(() => setGeoError(''), 5000);
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -560,10 +585,11 @@ export default function TitikLokasi() {
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-3 px-4 bg-[#1E2238] hover:bg-[#181C32] active:bg-[#15172b] text-white font-semibold rounded-[8px] text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] font-sans"
+                disabled={isSaving}
+                className="w-full py-3 px-4 bg-[#1E2238] hover:bg-[#181C32] active:bg-[#15172b] disabled:opacity-60 text-white font-semibold rounded-[8px] text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] font-sans"
               >
                 <Save className="w-4 h-4 text-[#D5B45B]" />
-                <span>Simpan</span>
+                <span>{isSaving ? 'Menyimpan...' : 'Simpan'}</span>
               </button>
             </div>
 
