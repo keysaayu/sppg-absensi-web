@@ -157,16 +157,24 @@ export default function AdminDashboard({ onLogout }) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Menutup sidebar saat tombol Escape ditekan
+  // State untuk Modal Konfirmasi Logout
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  // Menutup sidebar / modal logout saat tombol Escape ditekan
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isSidebarOpen) {
-        setIsSidebarOpen(false);
+      if (e.key === 'Escape') {
+        if (isLogoutModalOpen && !isLoggingOut) {
+          setIsLogoutModalOpen(false);
+        } else if (isSidebarOpen) {
+          setIsSidebarOpen(false);
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isSidebarOpen]);
+  }, [isSidebarOpen, isLogoutModalOpen, isLoggingOut]);
 
   // State untuk Master Pegawai
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -624,12 +632,21 @@ export default function AdminDashboard({ onLogout }) {
     navigate(targetPath);
   };
 
-  const handleLogout = async () => {
-    if (confirm("Apakah Anda yakin ingin keluar dari sesi admin?")) {
-      setIsSidebarOpen(false);
+  const handleLogoutClick = () => {
+    setIsLogoutModalOpen(true);
+  };
+
+  const handleConfirmLogout = async () => {
+    if (isLoggingOut) return;
+    setIsLoggingOut(true);
+    setIsSidebarOpen(false);
+    try {
       if (onLogout) {
         await onLogout();
       }
+    } finally {
+      setIsLoggingOut(false);
+      setIsLogoutModalOpen(false);
       navigate('/login', { replace: true });
     }
   };
@@ -730,11 +747,12 @@ export default function AdminDashboard({ onLogout }) {
             <ExternalLink className="w-3.5 h-3.5 text-white/80" strokeWidth={2} />
           </Link>
           <button
-            onClick={handleLogout}
+            type="button"
+            onClick={handleLogoutClick}
             className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs font-semibold text-rose-200 hover:bg-rose-500/15 hover:text-white transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4" strokeWidth={2} />
-            <span>Keluar Sesi</span>
+            <span>Logout</span>
           </button>
         </div>
 
@@ -2077,6 +2095,62 @@ export default function AdminDashboard({ onLogout }) {
               </div>
             </form>
 
+          </div>
+        </div>
+      )}
+
+      {/* =========================================
+          CUSTOM MODAL KONFIRMASI LOGOUT
+         ========================================= */}
+      {isLogoutModalOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-[70] print:hidden animate-[modalBackdropIn_180ms_ease-out]"
+          onClick={() => {
+            if (!isLoggingOut) setIsLogoutModalOpen(false);
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="logout-modal-title"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl shadow-xl border border-[#D5DDD8]/80 w-full max-w-sm p-6 sm:p-7 text-center relative animate-[modalPopIn_200ms_cubic-bezier(0.16,1,0.3,1)]"
+          >
+            {/* Aksen tipis Gold di bagian atas modal */}
+            <div className="mx-auto w-12 h-12 rounded-full bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center mb-4">
+              <LogOut className="w-5 h-5" strokeWidth={2} />
+            </div>
+
+            <h3
+              id="logout-modal-title"
+              className="text-base sm:text-lg font-bold text-[#071E49] tracking-tight"
+            >
+              Konfirmasi Logout
+            </h3>
+
+            <p className="text-xs sm:text-sm text-[#5C6963] mt-2 leading-relaxed">
+              Apakah Anda yakin ingin keluar dari sesi admin?
+            </p>
+
+            {/* Dua Tombol Sejajar */}
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                disabled={isLoggingOut}
+                onClick={() => setIsLogoutModalOpen(false)}
+                className="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-[#1C2420] bg-white hover:bg-[#F8FAFC] border border-[#D5DDD8] disabled:opacity-50 transition-colors cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={isLoggingOut}
+                onClick={handleConfirmLogout}
+                className="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#071E49] hover:bg-[#051636] focus:outline-none focus:ring-2 focus:ring-[#D1B06C] focus:ring-offset-1 disabled:opacity-60 transition-colors cursor-pointer"
+              >
+                {isLoggingOut ? 'Keluar...' : 'Ya, Logout'}
+              </button>
+            </div>
           </div>
         </div>
       )}
