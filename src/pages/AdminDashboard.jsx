@@ -1785,9 +1785,7 @@ export default function AdminDashboard({ onLogout }) {
                               {/* 6. TOTAL STAF */}
                               <td className="py-3.5 px-4 text-center tabular-nums">
                                 <span className="text-[#1C2420] font-medium">
-                                  {unit.registeredStaffCount > 0
-                                    ? `${unit.registeredStaffCount} Staf`
-                                    : `${unit.jumlahStaf || 1} Staf`}
+                                  {`${unit.jumlahStaf || unit.registeredStaffCount || 0} Staf`}
                                 </span>
                               </td>
 
