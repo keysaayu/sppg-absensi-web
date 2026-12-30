@@ -347,11 +347,11 @@ export default function StaffAttendance() {
 
         {/* 1. Bagian ATAS: Logo Resmi SPPG + Judul Instansi + Garis Pemisah Tipis */}
         <div className="relative z-10 border-b border-white/15 pb-4 lg:pb-6 flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full bg-white p-1 shadow-sm flex items-center justify-center shrink-0">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 shadow-sm">
             <img
               src="/logo-sppg.png"
-              alt="Logo SPPG Badan Gizi Nasional"
-              className="h-full w-full object-contain"
+              alt="Logo SPPG"
+              className="h-full w-full rounded-full object-cover"
             />
           </div>
           <h1 className="text-base sm:text-lg lg:text-xl font-bold tracking-tight text-white leading-snug">
@@ -536,9 +536,8 @@ export default function StaffAttendance() {
               </label>
               <div className="relative">
                 <Building2
-                  className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors ${
-                    selectedStaff && selectedStaff.unit ? 'text-[#071E49]' : 'text-[#8B9791]'
-                  }`}
+                  className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors ${selectedStaff && selectedStaff.unit ? 'text-[#071E49]' : 'text-[#8B9791]'
+                    }`}
                   strokeWidth={2}
                 />
                 <input
@@ -546,11 +545,10 @@ export default function StaffAttendance() {
                   readOnly
                   value={selectedStaff ? (selectedStaff.unit || '') : ''}
                   placeholder="Otomatis terisi setelah nama dipilih"
-                  className={`w-full rounded-xl border border-[#D5DDD8] pl-10 pr-4 py-3 text-sm transition-colors focus:outline-none ${
-                    selectedStaff && selectedStaff.unit
+                  className={`w-full rounded-xl border border-[#D5DDD8] pl-10 pr-4 py-3 text-sm transition-colors focus:outline-none ${selectedStaff && selectedStaff.unit
                       ? 'bg-[#F8FAFC] text-[#1C2420] font-medium'
                       : 'bg-[#F8FAFC] text-[#1C2420] placeholder:text-[#8B9791]'
-                  }`}
+                    }`}
                 />
               </div>
             </div>
@@ -561,22 +559,20 @@ export default function StaffAttendance() {
                 <button
                   type="button"
                   onClick={() => setAttendanceType('Masuk')}
-                  className={`py-2.5 px-4 text-sm rounded-[9px] transition-all cursor-pointer border-0 focus:outline-none ${
-                    attendanceType === 'Masuk'
+                  className={`py-2.5 px-4 text-sm rounded-[9px] transition-all cursor-pointer border-0 focus:outline-none ${attendanceType === 'Masuk'
                       ? 'bg-[#071E49] text-white font-semibold'
                       : 'bg-transparent text-[#5A6560] hover:text-[#1C2420] font-medium'
-                  }`}
+                    }`}
                 >
                   Masuk
                 </button>
                 <button
                   type="button"
                   onClick={() => setAttendanceType('Pulang')}
-                  className={`py-2.5 px-4 text-sm rounded-[9px] transition-all cursor-pointer border-0 focus:outline-none ${
-                    attendanceType === 'Pulang'
+                  className={`py-2.5 px-4 text-sm rounded-[9px] transition-all cursor-pointer border-0 focus:outline-none ${attendanceType === 'Pulang'
                       ? 'bg-[#071E49] text-white font-semibold'
                       : 'bg-transparent text-[#5A6560] hover:text-[#1C2420] font-medium'
-                  }`}
+                    }`}
                 >
                   Pulang
                 </button>
@@ -587,9 +583,8 @@ export default function StaffAttendance() {
             <div className="pt-1 space-y-3">
               <div className="flex items-center gap-2 text-xs sm:text-sm text-[#4A5650]">
                 <span
-                  className={`w-2 h-2 rounded-full shrink-0 ${
-                    isInGeofence ? 'bg-[#2E7D32]' : 'bg-rose-500'
-                  }`}
+                  className={`w-2 h-2 rounded-full shrink-0 ${isInGeofence ? 'bg-[#2E7D32]' : 'bg-rose-500'
+                    }`}
                 />
                 <span className={isInGeofence ? 'text-[#2E7D32] font-medium' : 'text-rose-600 font-medium'}>
                   {locationStatusText}
@@ -599,11 +594,10 @@ export default function StaffAttendance() {
               <button
                 type="submit"
                 disabled={!selectedStaff || !isInGeofence || isSubmitting || isLoadingBootstrap}
-                className={`w-full py-3.5 px-5 rounded-xl text-sm sm:text-[15px] font-bold transition-all min-h-[50px] flex items-center justify-center ${
-                  selectedStaff && isInGeofence && !isSubmitting && !isLoadingBootstrap
+                className={`w-full py-3.5 px-5 rounded-xl text-sm sm:text-[15px] font-bold transition-all min-h-[50px] flex items-center justify-center ${selectedStaff && isInGeofence && !isSubmitting && !isLoadingBootstrap
                     ? 'bg-[#D1B06C] hover:bg-[#C29E56] active:bg-[#B38E46] text-[#071E49] active:scale-[0.99] cursor-pointer'
                     : 'bg-[#E9ECEA] text-[#8B9590] cursor-not-allowed'
-                }`}
+                  }`}
               >
                 <span>
                   {isSubmitting
@@ -693,11 +687,10 @@ export default function StaffAttendance() {
                     key={category}
                     type="button"
                     onClick={() => setSelectedUnitFilter(category)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      isActive
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${isActive
                         ? 'bg-[#071E49] text-white'
                         : 'bg-[#F8FAFC] text-[#5A6560] hover:text-[#1C2420] border border-[#D5DDD8]'
-                    }`}
+                      }`}
                   >
                     {category}
                   </button>
@@ -716,19 +709,17 @@ export default function StaffAttendance() {
                         key={staff.id}
                         type="button"
                         onClick={() => handleSelectStaff(staff)}
-                        className={`w-full p-3 rounded-xl flex items-center justify-between gap-3 transition-colors text-left cursor-pointer ${
-                          isSelected
+                        className={`w-full p-3 rounded-xl flex items-center justify-between gap-3 transition-colors text-left cursor-pointer ${isSelected
                             ? 'bg-[#071E49]/10 border border-[#071E49]/25'
                             : 'hover:bg-[#F8FAFC] border border-transparent'
-                        }`}
+                          }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div
-                            className={`w-9 h-9 rounded-full font-semibold text-xs flex items-center justify-center shrink-0 ${
-                              isSelected
+                            className={`w-9 h-9 rounded-full font-semibold text-xs flex items-center justify-center shrink-0 ${isSelected
                                 ? 'bg-[#071E49] text-[#D1B06C]'
                                 : 'bg-[#071E49]/10 text-[#071E49]'
-                            }`}
+                              }`}
                           >
                             {getInitials(staff.nama)}
                           </div>

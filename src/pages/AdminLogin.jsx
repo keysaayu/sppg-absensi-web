@@ -94,11 +94,11 @@ export default function AdminLogin({ onLoginSuccess }) {
       <aside className="w-full min-[900px]:w-[36%] min-[900px]:h-screen bg-[#071E49] text-white px-6 py-6 sm:px-8 sm:py-7 min-[900px]:px-10 min-[900px]:py-11 xl:px-12 xl:py-12 flex flex-col justify-between text-left shrink-0">
         {/* 1. Bagian ATAS: Logo Resmi SPPG + Judul */}
         <div className="border-b border-white/15 pb-4 min-[900px]:pb-6 flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full bg-white p-1 shadow-sm flex items-center justify-center shrink-0">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 shadow-sm">
             <img
               src="/logo-sppg.png"
-              alt="Logo SPPG Badan Gizi Nasional"
-              className="h-full w-full object-contain"
+              alt="Logo SPPG"
+              className="h-full w-full rounded-full object-cover"
             />
           </div>
           <div className="min-w-0">

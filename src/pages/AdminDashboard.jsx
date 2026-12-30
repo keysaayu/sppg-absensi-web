@@ -469,9 +469,9 @@ export default function AdminDashboard({ onLogout }) {
       setIsModalOpen(false);
       showFeedback(
         res?.message ||
-          (editingStaff
-            ? `Data pegawai "${staffFormNama.trim()}" berhasil diperbarui.`
-            : `Pegawai baru "${staffFormNama.trim()}" berhasil ditambahkan.`)
+        (editingStaff
+          ? `Data pegawai "${staffFormNama.trim()}" berhasil diperbarui.`
+          : `Pegawai baru "${staffFormNama.trim()}" berhasil ditambahkan.`)
       );
     } catch (err) {
       showError(err?.message || 'Gagal menyimpan data pegawai.');
@@ -561,9 +561,9 @@ export default function AdminDashboard({ onLogout }) {
       setIsUnitModalOpen(false);
       showFeedback(
         res?.message ||
-          (editingUnit
-            ? `Aturan unit "${unitFormNama.trim()}" berhasil diperbarui.`
-            : `Unit kerja baru "${unitFormNama.trim()}" berhasil ditambahkan.`)
+        (editingUnit
+          ? `Aturan unit "${unitFormNama.trim()}" berhasil diperbarui.`
+          : `Unit kerja baru "${unitFormNama.trim()}" berhasil ditambahkan.`)
       );
     } catch (err) {
       showError(err?.message || 'Gagal menyimpan data unit kerja.');
@@ -664,11 +664,11 @@ export default function AdminDashboard({ onLogout }) {
           {/* Header Identitas Admin dengan Logo Resmi SPPG */}
           <div className="px-5 py-5 border-b border-white/15 flex items-start justify-between gap-2.5">
             <div className="flex items-start gap-2.5 min-w-0">
-              <div className="h-8 w-8 rounded-full bg-white p-1 shadow-sm flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 shadow-sm">
                 <img
                   src="/logo-sppg.png"
-                  alt="Logo SPPG Badan Gizi Nasional"
-                  className="h-full w-full object-contain"
+                  alt="Logo SPPG"
+                  className="h-full w-full rounded-full object-cover"
                 />
               </div>
               <div className="min-w-0">
