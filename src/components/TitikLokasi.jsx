@@ -97,14 +97,14 @@ export default function TitikLokasi() {
       className: 'sppg-custom-pin',
       html: `
         <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; cursor: grab;">
-          <div style="position: absolute; width: 36px; height: 36px; border-radius: 9999px; background: rgba(31, 77, 54, 0.25); animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
-          <div style="position: relative; z-index: 10; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: #1F4D36; border: 2.5px solid #F2B632; border-radius: 9999px;">
-            <svg style="width: 18px; height: 18px; color: #F2B632;" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <div style="position: absolute; width: 36px; height: 36px; border-radius: 9999px; background: rgba(146, 208, 93, 0.35); animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
+          <div style="position: relative; z-index: 10; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: #071E49; border: 2.5px solid #D1B06C; border-radius: 9999px;">
+            <svg style="width: 18px; height: 18px; color: #D1B06C;" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 7.2c0 7.3-8 11.8-8 11.8z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
           </div>
-          <div style="position: absolute; bottom: 1px; width: 6px; height: 6px; background: #1F4D36; transform: rotate(45deg); z-index: 9;"></div>
+          <div style="position: absolute; bottom: 1px; width: 6px; height: 6px; background: #071E49; transform: rotate(45deg); z-index: 9;"></div>
         </div>
       `,
       iconSize: [44, 44],
@@ -121,7 +121,7 @@ export default function TitikLokasi() {
 
     marker.bindPopup(`
       <div style="font-family: inherit; font-size: 12px; padding: 2px;">
-        <strong style="color: #1C2420; font-size: 13px;">SPPG Ciomas Pagelaran 2</strong><br/>
+        <strong style="color: #071E49; font-size: 13px;">SPPG Ciomas Pagelaran 2</strong><br/>
         <span style="color: #5C6963; font-size: 11px;">Pusat Validasi Geofence Presensi</span>
       </div>
     `);
@@ -129,9 +129,9 @@ export default function TitikLokasi() {
     // Pasang Geofence Circle
     const circle = L.circle([lat, lng], {
       radius: radius,
-      color: isGeofenceActive ? '#1F4D36' : '#94a3b8',
-      fillColor: isGeofenceActive ? '#1F4D36' : '#94a3b8',
-      fillOpacity: isGeofenceActive ? 0.16 : 0.08,
+      color: isGeofenceActive ? '#2E7D32' : '#94a3b8',
+      fillColor: isGeofenceActive ? '#92D05D' : '#94a3b8',
+      fillOpacity: isGeofenceActive ? 0.2 : 0.08,
       weight: 2,
       dashArray: isGeofenceActive ? '4, 6' : '3, 3'
     }).addTo(map);
@@ -181,9 +181,9 @@ export default function TitikLokasi() {
 
     if (isGeofenceActive) {
       circleRef.current.setStyle({
-        color: '#1F4D36',
-        fillColor: '#1F4D36',
-        fillOpacity: 0.16,
+        color: '#2E7D32',
+        fillColor: '#92D05D',
+        fillOpacity: 0.2,
         dashArray: '4, 6',
         weight: 2
       });
@@ -333,20 +333,20 @@ export default function TitikLokasi() {
       return {
         badge: 'Rekomendasi Utama',
         desc: 'Rekomendasi area indoor/dapur & lobi utama',
-        badgeColor: 'bg-emerald-50 text-emerald-800'
+        badgeColor: 'bg-emerald-50 text-[#2E7D32]'
       };
     }
     if (r <= 160) {
       return {
         badge: 'Area Sedang',
         desc: 'Mencakup area parkir & gerbang operasional',
-        badgeColor: 'bg-[#F6F7F5] text-[#1C2420]'
+        badgeColor: 'bg-[#F8FAFC] text-[#1C2420]'
       };
     }
     return {
       badge: 'Area Luas',
       desc: 'Mencakup jalan dan perumahan sekitar SPPG',
-      badgeColor: 'bg-[#F2B632]/20 text-[#1C2420]'
+      badgeColor: 'bg-[#D1B06C]/20 text-[#071E49]'
     };
   };
 
@@ -370,7 +370,7 @@ export default function TitikLokasi() {
         <button
           type="button"
           onClick={handleResetDefault}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1C2420] bg-white hover:bg-[#F6F7F5] border border-[#D5DDD8] rounded-lg transition-colors self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1C2420] bg-white hover:bg-[#F8FAFC] border border-[#D5DDD8] rounded-lg transition-colors self-start sm:self-auto cursor-pointer"
           title="Kembalikan koordinat bawaan"
         >
           <RotateCcw className="w-3.5 h-3.5 text-[#5C6963]" />
@@ -380,8 +380,8 @@ export default function TitikLokasi() {
 
       {/* Banner Pesan Sukses / Error */}
       {successMsg && (
-        <div className="px-4 py-3 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg flex items-center gap-2.5 text-xs font-medium">
-          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+        <div className="px-4 py-3 bg-emerald-50 border border-emerald-200 text-[#2E7D32] rounded-lg flex items-center gap-2.5 text-xs font-medium">
+          <CheckCircle2 className="w-4 h-4 text-[#2E7D32] shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
@@ -403,12 +403,12 @@ export default function TitikLokasi() {
 
           <div className="border-b border-[#D5DDD8] pb-3.5 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-[#071E49] flex items-center justify-center">
                 <MapPin className="w-4 h-4" />
               </div>
               <h2 className="text-sm font-bold text-[#1C2420]">Form Koordinat & Radius</h2>
             </div>
-            <span className="text-[11px] font-medium text-[#1C2420] bg-[#F6F7F5] border border-[#D5DDD8] px-2.5 py-0.5 rounded-md">
+            <span className="text-[11px] font-medium text-[#1C2420] bg-[#F8FAFC] border border-[#D5DDD8] px-2.5 py-0.5 rounded-md">
               Presisi GPS
             </span>
           </div>
@@ -429,7 +429,7 @@ export default function TitikLokasi() {
                   value={namaLokasi}
                   onChange={(e) => setNamaLokasi(e.target.value)}
                   placeholder="Contoh: SPPG Ciomas Pagelaran 2 (Gedung Utama)"
-                  className="w-full bg-white border border-[#D5DDD8] rounded-lg pl-10 pr-3.5 py-2.5 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors"
+                  className="w-full bg-white border border-[#D5DDD8] rounded-lg pl-10 pr-3.5 py-2.5 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors"
                   required
                 />
               </div>
@@ -445,7 +445,7 @@ export default function TitikLokasi() {
                 value={alamat}
                 onChange={(e) => setAlamat(e.target.value)}
                 placeholder="Alamat lengkap operasional SPPG Ciomas Pagelaran..."
-                className="w-full bg-white border border-[#D5DDD8] rounded-lg p-3 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors resize-none leading-relaxed"
+                className="w-full bg-white border border-[#D5DDD8] rounded-lg p-3 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors resize-none leading-relaxed"
                 required
               />
             </div>
@@ -465,7 +465,7 @@ export default function TitikLokasi() {
                     step="any"
                     value={lat}
                     onChange={(e) => setLat(e.target.value === '' ? '' : Number(e.target.value))}
-                    className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3 py-2 text-xs text-[#1C2420] font-semibold tabular-nums focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors"
+                    className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3 py-2 text-xs text-[#1C2420] font-semibold tabular-nums focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors"
                     required
                   />
                 </div>
@@ -478,7 +478,7 @@ export default function TitikLokasi() {
                     step="any"
                     value={lng}
                     onChange={(e) => setLng(e.target.value === '' ? '' : Number(e.target.value))}
-                    className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3 py-2 text-xs text-[#1C2420] font-semibold tabular-nums focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors"
+                    className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3 py-2 text-xs text-[#1C2420] font-semibold tabular-nums focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors"
                     required
                   />
                 </div>
@@ -491,11 +491,11 @@ export default function TitikLokasi() {
                 disabled={isDetecting}
                 className={`mt-2.5 w-full py-2.5 px-3 text-xs font-semibold rounded-lg border border-[#D5DDD8] transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                   isDetecting
-                    ? 'bg-[#F6F7F5] text-[#8A9690] cursor-wait'
-                    : 'bg-white hover:bg-[#F6F7F5] text-[#1C2420]'
+                    ? 'bg-[#F8FAFC] text-[#8A9690] cursor-wait'
+                    : 'bg-white hover:bg-[#F8FAFC] text-[#1C2420]'
                 }`}
               >
-                <Crosshair className={`w-3.5 h-3.5 text-[#1F4D36] ${isDetecting ? 'animate-spin' : ''}`} />
+                <Crosshair className={`w-3.5 h-3.5 text-[#071E49] ${isDetecting ? 'animate-spin' : ''}`} />
                 <span>{isDetecting ? 'Mendeteksi sinyal GPS...' : 'Gunakan Lokasi Perangkat Saya Saat Ini'}</span>
               </button>
             </div>
@@ -526,7 +526,7 @@ export default function TitikLokasi() {
                 step="5"
                 value={radius}
                 onChange={(e) => setRadius(Number(e.target.value))}
-                className="w-full h-2 bg-[#E3E8E5] rounded-lg appearance-none cursor-pointer accent-[#1F4D36]"
+                className="w-full h-2 bg-[#E3E8E5] rounded-lg appearance-none cursor-pointer accent-[#071E49]"
               />
 
               <div className="flex items-center justify-between text-[11px] text-[#5C6963] font-medium mt-1 tabular-nums">
@@ -536,7 +536,7 @@ export default function TitikLokasi() {
               </div>
 
               {/* Badge Keterangan Radius */}
-              <div className="mt-2.5 p-2.5 bg-[#F6F7F5] rounded-lg border border-[#E3E8E5] flex items-center justify-between gap-2">
+              <div className="mt-2.5 p-2.5 bg-[#F8FAFC] rounded-lg border border-[#E3E8E5] flex items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={`inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold ${radiusInfo.badgeColor}`}>
                     {radiusInfo.badge}
@@ -566,7 +566,7 @@ export default function TitikLokasi() {
                 type="button"
                 onClick={() => setIsGeofenceActive(!isGeofenceActive)}
                 className={`w-11 h-6 flex items-center rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
-                  isGeofenceActive ? 'bg-[#1F4D36]' : 'bg-[#D5DDD8]'
+                  isGeofenceActive ? 'bg-[#071E49]' : 'bg-[#D5DDD8]'
                 }`}
                 aria-label="Toggle validasi geofence"
               >
@@ -583,9 +583,9 @@ export default function TitikLokasi() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="w-full py-2.5 px-4 bg-[#F2B632] hover:bg-[#E5A924] disabled:opacity-60 text-[#1C2420] font-bold rounded-lg text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2.5 px-4 bg-[#D1B06C] hover:bg-[#C29E56] disabled:opacity-60 text-[#071E49] font-bold rounded-lg text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Save className="w-4 h-4 text-[#1C2420]" />
+                <Save className="w-4 h-4 text-[#071E49]" />
                 <span>{isSaving ? 'Menyimpan...' : 'Simpan'}</span>
               </button>
             </div>
@@ -606,7 +606,7 @@ export default function TitikLokasi() {
                 <span className="text-sm font-bold text-[#1C2420]">
                   Peta Lokasi & Area Geofence
                 </span>
-                <span className="text-[11px] font-medium text-[#5C6963] bg-[#F6F7F5] border border-[#D5DDD8] px-2 py-0.5 rounded-md">
+                <span className="text-[11px] font-medium text-[#5C6963] bg-[#F8FAFC] border border-[#D5DDD8] px-2 py-0.5 rounded-md">
                   OpenStreetMap
                 </span>
               </div>
@@ -618,12 +618,12 @@ export default function TitikLokasi() {
             {/* Status Badge */}
             <div className="shrink-0">
               {isGeofenceActive ? (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 text-emerald-800">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 text-[#2E7D32]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D32]" />
                   <span>Sistem Geofence Aktif</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F6F7F5] text-[#5C6963]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F8FAFC] text-[#5C6963]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#8A9690]" />
                   <span>Geofence Nonaktif</span>
                 </span>
@@ -650,18 +650,18 @@ export default function TitikLokasi() {
                     mapInstanceRef.current.flyTo([lat, lng], 17);
                   }
                 }}
-                className="bg-white hover:bg-[#F6F7F5] text-[#1C2420] px-3 py-2 rounded-lg border border-[#D5DDD8] flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer"
+                className="bg-white hover:bg-[#F8FAFC] text-[#1C2420] px-3 py-2 rounded-lg border border-[#D5DDD8] flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer"
                 title="Pusatkan kembali ke Pin SPPG"
               >
-                <Compass className="w-3.5 h-3.5 text-[#1F4D36]" />
+                <Compass className="w-3.5 h-3.5 text-[#071E49]" />
                 <span className="hidden sm:inline">Pusatkan Peta</span>
               </button>
             </div>
 
             {/* Floating Info Pill di Bagian Bawah Peta */}
             <div className="absolute bottom-3 left-3 right-3 z-[400] pointer-events-none flex justify-center">
-              <div className="bg-[#1F4D36] text-white text-xs font-medium px-3.5 py-1.5 rounded-lg border border-white/15 flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#F2B632]" />
+              <div className="bg-[#071E49] text-white text-xs font-medium px-3.5 py-1.5 rounded-lg border border-white/15 flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-[#D1B06C]" />
                 <span>Klik di peta atau geser pin untuk memperbarui koordinat secara interaktif</span>
               </div>
             </div>
@@ -669,9 +669,9 @@ export default function TitikLokasi() {
           </div>
 
           {/* Footer Info Peta */}
-          <div className="bg-[#F6F7F5] border border-[#D5DDD8] rounded-lg p-3.5 flex items-start gap-3">
-            <div className="w-8 h-8 rounded-lg bg-white border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center shrink-0 mt-0.5">
-              <ShieldCheck className="w-4 h-4 text-[#1F4D36]" />
+          <div className="bg-[#F8FAFC] border border-[#D5DDD8] rounded-lg p-3.5 flex items-start gap-3">
+            <div className="w-8 h-8 rounded-lg bg-white border border-[#D5DDD8] text-[#2E7D32] flex items-center justify-center shrink-0 mt-0.5">
+              <ShieldCheck className="w-4 h-4 text-[#2E7D32]" />
             </div>
             <div className="text-xs">
               <p className="font-semibold text-[#1C2420] mb-0.5">

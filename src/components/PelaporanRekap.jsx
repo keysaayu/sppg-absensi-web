@@ -251,7 +251,7 @@ export default function PelaporanRekap({ unitList = [] }) {
                     setSelectedPeriod(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg pl-9 pr-8 py-2 text-xs font-medium text-[#1C2420] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] cursor-pointer font-sans transition-colors"
+                  className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg pl-9 pr-8 py-2 text-xs font-medium text-[#1C2420] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] cursor-pointer font-sans transition-colors"
                 >
                   <option value="bulan_ini">Bulan Ini</option>
                   <option value="minggu_ini">Minggu Ini</option>
@@ -275,7 +275,7 @@ export default function PelaporanRekap({ unitList = [] }) {
                     setSelectedUnit(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg pl-9 pr-8 py-2 text-xs font-medium text-[#1C2420] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] cursor-pointer font-sans transition-colors"
+                  className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg pl-9 pr-8 py-2 text-xs font-medium text-[#1C2420] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] cursor-pointer font-sans transition-colors"
                 >
                   <option value="Semua">Semua Unit Kerja</option>
                   {unitList.map((u) => (
@@ -299,7 +299,7 @@ export default function PelaporanRekap({ unitList = [] }) {
                     setSelectedStatus(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg pl-9 pr-8 py-2 text-xs font-medium text-[#1C2420] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] cursor-pointer font-sans transition-colors"
+                  className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg pl-9 pr-8 py-2 text-xs font-medium text-[#1C2420] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] cursor-pointer font-sans transition-colors"
                 >
                   <option value="Semua">Semua Status</option>
                   <option value="Tepat Waktu">Tepat Waktu</option>
@@ -325,7 +325,7 @@ export default function PelaporanRekap({ unitList = [] }) {
                     setSearchQuery(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full bg-white border border-[#D5DDD8] rounded-lg pl-9 pr-3 py-2 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] font-sans transition-colors"
+                  className="w-full bg-white border border-[#D5DDD8] rounded-lg pl-9 pr-3 py-2 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] font-sans transition-colors"
                 />
               </div>
             </div>
@@ -338,10 +338,10 @@ export default function PelaporanRekap({ unitList = [] }) {
             <button
               type="button"
               onClick={handleExportCSV}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-[#1C2420] bg-white hover:bg-[#F6F7F5] border border-[#D5DDD8] rounded-lg transition-colors cursor-pointer font-sans"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-[#1C2420] bg-white hover:bg-[#F8FAFC] border border-[#D5DDD8] rounded-lg transition-colors cursor-pointer font-sans"
               title="Unduh format spreadsheet CSV 5 kolom"
             >
-              <FileSpreadsheet className="w-4 h-4 text-[#1F4D36]" />
+              <FileSpreadsheet className="w-4 h-4 text-[#071E49]" />
               <span>Ekspor CSV</span>
             </button>
 
@@ -349,9 +349,9 @@ export default function PelaporanRekap({ unitList = [] }) {
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 bg-[#F2B632] hover:bg-[#E5A924] text-[#1C2420] font-bold text-xs px-4 py-2 rounded-lg transition-colors cursor-pointer font-sans"
+              className="inline-flex items-center gap-2 bg-[#D1B06C] hover:bg-[#C29E56] text-[#071E49] font-bold text-xs px-4 py-2 rounded-lg transition-colors cursor-pointer font-sans"
             >
-              <Printer className="w-4 h-4 text-[#1C2420]" />
+              <Printer className="w-4 h-4 text-[#071E49]" />
               <span>Cetak Laporan / PDF</span>
             </button>
           </div>
@@ -366,14 +366,14 @@ export default function PelaporanRekap({ unitList = [] }) {
               type="date"
               value={customStartDate}
               onChange={(e) => setCustomStartDate(e.target.value)}
-              className="bg-white border border-[#D5DDD8] rounded-lg px-3 py-1.5 text-xs text-[#1C2420] font-medium tabular-nums focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] font-sans"
+              className="bg-white border border-[#D5DDD8] rounded-lg px-3 py-1.5 text-xs text-[#1C2420] font-medium tabular-nums focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] font-sans"
             />
             <span className="text-[#5C6963]">s/d</span>
             <input
               type="date"
               value={customEndDate}
               onChange={(e) => setCustomEndDate(e.target.value)}
-              className="bg-white border border-[#D5DDD8] rounded-lg px-3 py-1.5 text-xs text-[#1C2420] font-medium tabular-nums focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] font-sans"
+              className="bg-white border border-[#D5DDD8] rounded-lg px-3 py-1.5 text-xs text-[#1C2420] font-medium tabular-nums focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] font-sans"
             />
           </div>
         )}
@@ -401,7 +401,7 @@ export default function PelaporanRekap({ unitList = [] }) {
               Akumulatif periode terpilih
             </p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-[#071E49] flex items-center justify-center shrink-0">
             <Users className="w-5 h-5" strokeWidth={1.8} />
           </div>
         </div>
@@ -413,10 +413,10 @@ export default function PelaporanRekap({ unitList = [] }) {
               Tepat Waktu
             </p>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-bold text-[#1F4D36] tracking-tight tabular-nums font-sans">
+              <span className="text-2xl sm:text-3xl font-bold text-[#2E7D32] tracking-tight tabular-nums font-sans">
                 {metrics.tepatWaktu}
               </span>
-              <span className="text-xs font-semibold text-[#1F4D36] tabular-nums font-sans">
+              <span className="text-xs font-semibold text-[#2E7D32] tabular-nums font-sans">
                 ({metrics.persentaseTepat}%)
               </span>
             </div>
@@ -424,7 +424,7 @@ export default function PelaporanRekap({ unitList = [] }) {
               Sesuai jam operasional
             </p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-[#2E7D32] flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-5 h-5" strokeWidth={1.8} />
           </div>
         </div>
@@ -445,7 +445,7 @@ export default function PelaporanRekap({ unitList = [] }) {
               Di atas toleransi masuk
             </p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-amber-700 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-amber-700 flex items-center justify-center shrink-0">
             <AlertTriangle className="w-5 h-5" strokeWidth={1.8} />
           </div>
         </div>
@@ -466,7 +466,7 @@ export default function PelaporanRekap({ unitList = [] }) {
               Pengganti luar harian
             </p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-[#071E49] flex items-center justify-center shrink-0">
             <UserCheck className="w-5 h-5" strokeWidth={1.8} />
           </div>
         </div>
@@ -488,7 +488,7 @@ export default function PelaporanRekap({ unitList = [] }) {
               Menampilkan {filteredData.length} data presensi pada {periodeLabel}
             </p>
           </div>
-          <span className="text-xs font-medium text-[#5C6963] bg-[#F6F7F5] border border-[#D5DDD8] px-2.5 py-1 rounded-md self-start sm:self-auto font-sans">
+          <span className="text-xs font-medium text-[#5C6963] bg-[#F8FAFC] border border-[#D5DDD8] px-2.5 py-1 rounded-md self-start sm:self-auto font-sans">
             Format Ringkas A4
           </span>
         </div>
@@ -497,7 +497,7 @@ export default function PelaporanRekap({ unitList = [] }) {
         <div className="w-full overflow-x-auto print:overflow-visible">
           <table className="w-full text-left border-collapse text-xs print:w-full print:border-collapse">
             <thead>
-              <tr className="bg-[#F6F7F5] border-b border-[#D5DDD8] text-[11px] font-semibold uppercase tracking-wider text-[#5C6963] print:bg-slate-100 print:text-black print:border-b print:border-slate-400">
+              <tr className="bg-[#F8FAFC] border-b border-[#D5DDD8] text-[11px] font-semibold uppercase tracking-wider text-[#5C6963] print:bg-slate-100 print:text-black print:border-b print:border-slate-400">
                 <th className="py-3 px-4 text-center w-14 print:border print:border-slate-300">
                   No
                 </th>
@@ -521,7 +521,7 @@ export default function PelaporanRekap({ unitList = [] }) {
               {displayedData.map((item, index) => {
                 const rowNo = (safeCurrentPage - 1) * itemsPerPage + index + 1;
                 return (
-                  <tr key={`screen-${item.id}`} className="hover:bg-[#F6F7F5]/70 transition-colors">
+                  <tr key={`screen-${item.id}`} className="hover:bg-[#F8FAFC] transition-colors">
                     {/* 1. NO */}
                     <td className="py-3 px-4 text-center text-[#5C6963] font-medium tabular-nums">
                       {rowNo}
@@ -616,7 +616,7 @@ export default function PelaporanRekap({ unitList = [] }) {
         </div>
 
         {/* Footer Tabel: Pagination (Layar Saja - print:hidden) */}
-        <div className="p-4 border-t border-[#D5DDD8] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F6F7F5]/60 print:hidden">
+        <div className="p-4 border-t border-[#D5DDD8] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F8FAFC] print:hidden">
           <span className="text-xs text-[#5C6963] font-medium tabular-nums">
             Menampilkan{' '}
             <span className="font-semibold text-[#1C2420]">
@@ -632,7 +632,7 @@ export default function PelaporanRekap({ unitList = [] }) {
               type="button"
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               disabled={safeCurrentPage === 1}
-              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D5DDD8] bg-white text-[#1C2420] hover:bg-[#F6F7F5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D5DDD8] bg-white text-[#1C2420] hover:bg-[#F8FAFC] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               Previous
             </button>
@@ -643,7 +643,7 @@ export default function PelaporanRekap({ unitList = [] }) {
               type="button"
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               disabled={safeCurrentPage === totalPages || totalPages === 0}
-              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D5DDD8] bg-white text-[#1C2420] hover:bg-[#F6F7F5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D5DDD8] bg-white text-[#1C2420] hover:bg-[#F8FAFC] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               Next
             </button>

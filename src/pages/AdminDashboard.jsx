@@ -599,7 +599,7 @@ export default function AdminDashboard({ onLogout }) {
     else if (iconName === 'Users') IconComp = Users;
 
     return (
-      <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#F6F7F5] border border-[#D5DDD8] text-[#5C6963]">
+      <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#F8FAFC] border border-[#D5DDD8] text-[#5C6963]">
         <IconComp className="w-4 h-4" strokeWidth={1.8} />
       </div>
     );
@@ -639,7 +639,7 @@ export default function AdminDashboard({ onLogout }) {
   }
 
   return (
-    <div className="min-h-screen h-screen bg-[#F6F7F5] flex text-[#1C2420] font-sans overflow-hidden print:h-auto print:overflow-visible print:bg-white">
+    <div className="min-h-screen h-screen bg-[#F8FAFC] flex text-[#1C2420] font-sans overflow-hidden print:h-auto print:overflow-visible print:bg-white">
 
       {/* =========================================
           BACKDROP OVERLAY (Mobile / Tablet di bawah lg)
@@ -647,30 +647,39 @@ export default function AdminDashboard({ onLogout }) {
       {isSidebarOpen && (
         <div
           onClick={() => setIsSidebarOpen(false)}
-          className="fixed inset-0 bg-[#1C2420]/45 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-200 print:hidden"
+          className="fixed inset-0 bg-[#071E49]/45 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-200 print:hidden"
           aria-label="Tutup sidebar"
         />
       )}
 
       {/* =========================================
-          SIDEBAR KIRI (Hijau Daun Solid #1F4D36)
+          SIDEBAR KIRI (Biru Dongker / Navy Gelap BGN #071E49)
          ========================================= */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 flex-shrink-0 bg-[#1F4D36] text-white border-r border-white/10 flex flex-col justify-between transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 print:hidden ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 z-50 w-64 flex-shrink-0 bg-[#071E49] text-white border-r border-white/10 flex flex-col justify-between transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 print:hidden ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
       >
 
         <div>
-          {/* Header Identitas Admin (Tanpa Ikon Perisai) */}
-          <div className="px-5 py-5 border-b border-white/15 flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h2
-                className="text-sm font-bold text-white leading-snug"
-                title="SPPG Ciomas Pagelaran 2"
-              >
-                SPPG Ciomas Pagelaran 2
-              </h2>
-              <p className="text-xs text-white/65 mt-0.5">Panel Admin</p>
+          {/* Header Identitas Admin dengan Logo Resmi SPPG */}
+          <div className="px-5 py-5 border-b border-white/15 flex items-start justify-between gap-2.5">
+            <div className="flex items-start gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-full bg-white p-1 shadow-sm flex items-center justify-center shrink-0 mt-0.5">
+                <img
+                  src="/logo-sppg.png"
+                  alt="Logo SPPG Badan Gizi Nasional"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div className="min-w-0">
+                <h2
+                  className="text-sm font-bold text-white leading-snug"
+                  title="SPPG Ciomas Pagelaran 2"
+                >
+                  SPPG Ciomas Pagelaran 2
+                </h2>
+                <p className="text-xs text-white/65 mt-0.5">Panel Admin</p>
+              </div>
             </div>
 
             {/* Tombol Tutup Silang (Hanya tampil di bawah breakpoint lg) */}
@@ -698,11 +707,11 @@ export default function AdminDashboard({ onLogout }) {
                   key={item.id}
                   onClick={() => handleSelectMenu(item.id)}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs transition-colors cursor-pointer border-l-[3px] ${isActive
-                    ? 'bg-white/10 border-[#F2B632] text-white font-semibold'
+                    ? 'bg-white/10 border-[#D1B06C] text-white font-semibold'
                     : 'border-transparent text-white/75 hover:bg-white/5 hover:text-white font-medium'
                     }`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#F2B632]' : 'text-white/60'}`} strokeWidth={1.9} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#D1B06C]' : 'text-white/60'}`} strokeWidth={1.9} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -743,7 +752,7 @@ export default function AdminDashboard({ onLogout }) {
             <button
               type="button"
               onClick={() => setIsSidebarOpen(true)}
-              className="lg:hidden p-2 -ml-1 text-[#5C6963] hover:text-[#1C2420] hover:bg-[#F6F7F5] rounded-lg transition-colors cursor-pointer shrink-0"
+              className="lg:hidden p-2 -ml-1 text-[#5C6963] hover:text-[#1C2420] hover:bg-[#F8FAFC] rounded-lg transition-colors cursor-pointer shrink-0"
               title="Buka Menu"
               aria-label="Buka menu navigasi"
             >
@@ -761,7 +770,7 @@ export default function AdminDashboard({ onLogout }) {
                   <button
                     type="button"
                     onClick={() => handleSelectMenu('monitoring')}
-                    className="text-[#5C6963] hover:text-[#1F4D36] font-medium whitespace-nowrap cursor-pointer transition-colors"
+                    className="text-[#5C6963] hover:text-[#071E49] font-medium whitespace-nowrap cursor-pointer transition-colors"
                   >
                     Monitoring
                   </button>
@@ -777,18 +786,18 @@ export default function AdminDashboard({ onLogout }) {
           {/* Sisi Kanan: Tanggal Hari Ini & Profil Admin Ringkas */}
           <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             <div className="hidden sm:flex items-center gap-1.5 text-xs text-[#5C6963] font-medium border-r border-[#D5DDD8] pr-4 tabular-nums">
-              <Calendar className="w-3.5 h-3.5 text-[#1F4D36]" strokeWidth={2} />
+              <Calendar className="w-3.5 h-3.5 text-[#071E49]" strokeWidth={2} />
               <span>{todayDisplayDate}</span>
             </div>
 
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-[#1F4D36] text-[#F2B632] font-bold text-xs flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#071E49] text-[#D1B06C] font-bold text-xs flex items-center justify-center shrink-0">
                 {getInitials(adminDisplayName)}
               </div>
               <div className="hidden sm:block text-left leading-tight">
                 <span className="text-xs font-bold text-[#1C2420] block">{adminDisplayName}</span>
-                <span className="text-[11px] text-[#1F4D36] font-medium flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span className="text-[11px] text-[#2E7D32] font-medium flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D32]" />
                   Aktif
                 </span>
               </div>
@@ -801,8 +810,8 @@ export default function AdminDashboard({ onLogout }) {
 
           {/* Banner Feedback */}
           {feedbackMsg && (
-            <div className="mb-5 px-4 py-3 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg flex items-center gap-2.5 text-xs font-medium">
-              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" strokeWidth={2} />
+            <div className="mb-5 px-4 py-3 bg-emerald-50 border border-emerald-200 text-[#2E7D32] rounded-lg flex items-center gap-2.5 text-xs font-medium">
+              <CheckCircle2 className="w-4 h-4 text-[#2E7D32] shrink-0" strokeWidth={2} />
               <span>{feedbackMsg}</span>
             </div>
           )}
@@ -839,7 +848,7 @@ export default function AdminDashboard({ onLogout }) {
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5C6963]">
                       Pegawai Tetap
                     </p>
-                    <span className="w-2 h-2 rounded-full bg-[#1F4D36]" />
+                    <span className="w-2 h-2 rounded-full bg-[#071E49]" />
                   </div>
                   <div className="flex items-baseline gap-1.5 my-1">
                     <span className="text-3xl font-bold text-[#1C2420] tracking-tight tabular-nums">
@@ -856,10 +865,10 @@ export default function AdminDashboard({ onLogout }) {
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5C6963]">
                       Tepat Waktu
                     </p>
-                    <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                    <span className="w-2 h-2 rounded-full bg-[#2E7D32]" />
                   </div>
                   <div className="my-1">
-                    <span className="text-3xl font-bold text-[#1F4D36] tracking-tight tabular-nums">
+                    <span className="text-3xl font-bold text-[#2E7D32] tracking-tight tabular-nums">
                       {hadirTepatWaktu}
                     </span>
                   </div>
@@ -888,7 +897,7 @@ export default function AdminDashboard({ onLogout }) {
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5C6963]">
                       Backup / Izin
                     </p>
-                    <span className="w-2 h-2 rounded-full bg-[#F2B632]" />
+                    <span className="w-2 h-2 rounded-full bg-[#D1B06C]" />
                   </div>
                   <div className="flex items-baseline gap-1.5 my-1">
                     <span className="text-3xl font-bold text-[#1C2420] tracking-tight tabular-nums">
@@ -926,7 +935,7 @@ export default function AdminDashboard({ onLogout }) {
                         placeholder="Cari nama..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-8 pr-3 py-2 text-xs bg-white border border-[#D5DDD8] rounded-lg focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] w-44 lg:w-56 transition-colors font-sans text-[#1C2420] placeholder:text-[#8A9690]"
+                        className="pl-8 pr-3 py-2 text-xs bg-white border border-[#D5DDD8] rounded-lg focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] w-44 lg:w-56 transition-colors font-sans text-[#1C2420] placeholder:text-[#8A9690]"
                       />
                     </div>
 
@@ -935,7 +944,7 @@ export default function AdminDashboard({ onLogout }) {
                       <select
                         value={selectedUnitFilter}
                         onChange={(e) => setSelectedUnitFilter(e.target.value)}
-                        className="appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3 pr-8 py-2 text-xs font-medium text-[#1C2420] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] cursor-pointer transition-colors"
+                        className="appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3 pr-8 py-2 text-xs font-medium text-[#1C2420] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] cursor-pointer transition-colors"
                       >
                         <option value="Semua">Semua Unit Kerja</option>
                         {unitList.map((u) => (
@@ -948,9 +957,9 @@ export default function AdminDashboard({ onLogout }) {
                     {/* Tombol Export CSV (Sekunder) */}
                     <button
                       onClick={handleExportCSV}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#1C2420] bg-white hover:bg-[#F6F7F5] border border-[#D5DDD8] rounded-lg transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#1C2420] bg-white hover:bg-[#F8FAFC] border border-[#D5DDD8] rounded-lg transition-colors cursor-pointer"
                     >
-                      <Download className="w-3.5 h-3.5 text-[#1F4D36]" strokeWidth={2} /> Export CSV
+                      <Download className="w-3.5 h-3.5 text-[#071E49]" strokeWidth={2} /> Export CSV
                     </button>
                   </div>
                 </div>
@@ -959,7 +968,7 @@ export default function AdminDashboard({ onLogout }) {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="bg-[#F6F7F5] border-b border-[#D5DDD8] text-[11px] font-semibold uppercase tracking-wider text-[#5C6963]">
+                      <tr className="bg-[#F8FAFC] border-b border-[#D5DDD8] text-[11px] font-semibold uppercase tracking-wider text-[#5C6963]">
                         <th className="py-3 px-5">Pegawai</th>
                         <th className="py-3 px-5">Unit Penempatan</th>
                         <th className="py-3 px-5">Jam Masuk</th>
@@ -972,7 +981,7 @@ export default function AdminDashboard({ onLogout }) {
                     <tbody className="divide-y divide-[#E7ECE9]">
                       {filteredLogs.map((item) => {
                         return (
-                          <tr key={item.id} className="hover:bg-[#F6F7F5]/70 transition-colors">
+                          <tr key={item.id} className="hover:bg-[#F8FAFC] transition-colors">
 
                             {/* Kolom Pegawai */}
                             <td className="py-3.5 px-5">
@@ -984,7 +993,7 @@ export default function AdminDashboard({ onLogout }) {
 
                             {/* Kolom Unit Penempatan */}
                             <td className="py-3.5 px-5">
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#F6F7F5] text-[#1C2420] border border-[#E3E8E5]">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#F8FAFC] text-[#1C2420] border border-[#E3E8E5]">
                                 <Building2 className="w-3 h-3 text-[#5C6963]" strokeWidth={1.8} />
                                 {item.unit}
                               </span>
@@ -1016,7 +1025,7 @@ export default function AdminDashboard({ onLogout }) {
                                 {(() => {
                                   const rawStatus = (item.statusKategori || '').toUpperCase();
                                   let label = item.statusKategori || '-';
-                                  let badgeClass = 'bg-[#F6F7F5] text-[#1C2420]';
+                                  let badgeClass = 'bg-[#F8FAFC] text-[#1C2420]';
                                   let dotClass = 'bg-[#5C6963]';
 
                                   if (
@@ -1025,8 +1034,8 @@ export default function AdminDashboard({ onLogout }) {
                                     item.kategori === 'Pocokan'
                                   ) {
                                     label = 'Backup';
-                                    badgeClass = 'bg-[#F6F7F5] text-[#1C2420]';
-                                    dotClass = 'bg-[#1F4D36]';
+                                    badgeClass = 'bg-[#F8FAFC] text-[#1C2420]';
+                                    dotClass = 'bg-[#071E49]';
                                   } else if (rawStatus === 'IZIN') {
                                     label = 'Izin';
                                     badgeClass = 'bg-rose-50 text-rose-700';
@@ -1040,8 +1049,8 @@ export default function AdminDashboard({ onLogout }) {
                                     dotClass = 'bg-rose-500';
                                   } else if (rawStatus === 'TEPAT WAKTU') {
                                     label = 'Tepat Waktu';
-                                    badgeClass = 'bg-emerald-50 text-emerald-800';
-                                    dotClass = 'bg-emerald-600';
+                                    badgeClass = 'bg-emerald-50 text-[#2E7D32]';
+                                    dotClass = 'bg-[#2E7D32]';
                                   } else if (rawStatus === 'TERLAMBAT') {
                                     label = 'Terlambat';
                                     badgeClass = 'bg-amber-50 text-amber-800';
@@ -1110,11 +1119,11 @@ export default function AdminDashboard({ onLogout }) {
 
                 {/* LEFT CARD: + Input Backup (Pengganti) */}
                 <div className="bg-white rounded-lg border border-[#D5DDD8] overflow-hidden flex flex-col justify-between">
-                  <div className="px-6 py-4 bg-[#F6F7F5] border-b border-[#D5DDD8] flex items-center justify-between">
+                  <div className="px-6 py-4 bg-[#F8FAFC] border-b border-[#D5DDD8] flex items-center justify-between">
                     <h2 className="text-sm font-bold text-[#1C2420] tracking-tight">
                       Input Backup
                     </h2>
-                    <span className="text-[11px] font-medium text-[#1C2420] bg-[#F2B632]/25 px-2.5 py-0.5 rounded-md">
+                    <span className="text-[11px] font-medium text-[#071E49] bg-[#D1B06C]/25 px-2.5 py-0.5 rounded-md">
                       Staf Pengganti
                     </span>
                   </div>
@@ -1131,7 +1140,7 @@ export default function AdminDashboard({ onLogout }) {
                           value={backupNama}
                           onChange={(e) => setBackupNama(e.target.value)}
                           placeholder="Masukkan nama staf pengganti"
-                          className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 text-xs focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] focus:outline-none transition-colors font-sans text-[#1C2420] placeholder:text-[#8A9690]"
+                          className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 text-xs focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] focus:outline-none transition-colors font-sans text-[#1C2420] placeholder:text-[#8A9690]"
                           required
                         />
                       </div>
@@ -1145,7 +1154,7 @@ export default function AdminDashboard({ onLogout }) {
                           <select
                             value={replacedStaffId}
                             onChange={(e) => setReplacedStaffId(e.target.value)}
-                            className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 pr-10 text-xs focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] focus:outline-none transition-colors cursor-pointer font-sans text-[#1C2420]"
+                            className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 pr-10 text-xs focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] focus:outline-none transition-colors cursor-pointer font-sans text-[#1C2420]"
                             required
                           >
                             <option value="">-- Pilih Staf yang Digantikan --</option>
@@ -1168,7 +1177,7 @@ export default function AdminDashboard({ onLogout }) {
                           <select
                             value={backupUnitId}
                             onChange={(e) => setBackupUnitId(e.target.value)}
-                            className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 pr-10 text-xs focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] focus:outline-none transition-colors cursor-pointer font-sans text-[#1C2420]"
+                            className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 pr-10 text-xs focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] focus:outline-none transition-colors cursor-pointer font-sans text-[#1C2420]"
                           >
                             {unitList.map((u) => (
                               <option key={u.id} value={u.id}>{u.nama}</option>
@@ -1183,7 +1192,7 @@ export default function AdminDashboard({ onLogout }) {
                     <div className="pt-2">
                       <button
                         type="submit"
-                        className="w-full py-2.5 bg-[#F2B632] hover:bg-[#E5A924] text-[#1C2420] font-bold rounded-lg text-xs transition-colors cursor-pointer"
+                        className="w-full py-2.5 bg-[#D1B06C] hover:bg-[#C29E56] text-[#071E49] font-bold rounded-lg text-xs transition-colors cursor-pointer"
                       >
                         Simpan
                       </button>
@@ -1193,7 +1202,7 @@ export default function AdminDashboard({ onLogout }) {
 
                 {/* RIGHT CARD: Input Sakit / Izin */}
                 <div className="bg-white rounded-lg border border-[#D5DDD8] overflow-hidden flex flex-col justify-between">
-                  <div className="px-6 py-4 bg-[#F6F7F5] border-b border-[#D5DDD8] flex items-center justify-between">
+                  <div className="px-6 py-4 bg-[#F8FAFC] border-b border-[#D5DDD8] flex items-center justify-between">
                     <h2 className="text-sm font-bold text-[#1C2420] tracking-tight">
                       Input Sakit / Izin
                     </h2>
@@ -1213,7 +1222,7 @@ export default function AdminDashboard({ onLogout }) {
                           <select
                             value={sakitStaffId}
                             onChange={(e) => setSakitStaffId(e.target.value)}
-                            className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 pr-10 text-xs focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] focus:outline-none transition-colors cursor-pointer font-sans text-[#1C2420]"
+                            className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 pr-10 text-xs focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] focus:outline-none transition-colors cursor-pointer font-sans text-[#1C2420]"
                             required
                           >
                             <option value="">-- Pilih Staf --</option>
@@ -1236,7 +1245,7 @@ export default function AdminDashboard({ onLogout }) {
                           <select
                             value={sakitKategori}
                             onChange={(e) => setSakitKategori(e.target.value)}
-                            className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 pr-10 text-xs focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] focus:outline-none transition-colors cursor-pointer font-sans text-[#1C2420]"
+                            className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 pr-10 text-xs focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] focus:outline-none transition-colors cursor-pointer font-sans text-[#1C2420]"
                             required
                           >
                             <option value="">-- Pilih Sakit / Izin --</option>
@@ -1258,7 +1267,7 @@ export default function AdminDashboard({ onLogout }) {
                           value={sakitAlasan}
                           onChange={(e) => setSakitAlasan(e.target.value)}
                           placeholder="Sakit dengan surat dokter, dll."
-                          className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 text-xs focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] focus:outline-none transition-colors font-sans text-[#1C2420] placeholder:text-[#8A9690]"
+                          className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 text-xs focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] focus:outline-none transition-colors font-sans text-[#1C2420] placeholder:text-[#8A9690]"
                           required
                         />
                       </div>
@@ -1268,7 +1277,7 @@ export default function AdminDashboard({ onLogout }) {
                     <div className="pt-2">
                       <button
                         type="submit"
-                        className="w-full py-2.5 bg-[#1F4D36] hover:bg-[#183E2B] text-white font-semibold rounded-lg text-xs transition-colors cursor-pointer"
+                        className="w-full py-2.5 bg-[#071E49] hover:bg-[#051636] text-white font-semibold rounded-lg text-xs transition-colors cursor-pointer"
                       >
                         Simpan
                       </button>
@@ -1300,7 +1309,7 @@ export default function AdminDashboard({ onLogout }) {
                       <span className="text-xs font-medium text-[#5C6963]">Pegawai</span>
                     </div>
                   </div>
-                  <div className="w-10 h-10 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-[#071E49] flex items-center justify-center shrink-0">
                     <Users className="w-5 h-5" strokeWidth={1.8} />
                   </div>
                 </div>
@@ -1312,13 +1321,13 @@ export default function AdminDashboard({ onLogout }) {
                       Pegawai Hadir / Shift Aktif
                     </p>
                     <div className="flex items-baseline gap-1.5 my-0.5">
-                      <span className="text-2xl sm:text-3xl font-bold text-[#1F4D36] tracking-tight tabular-nums">
+                      <span className="text-2xl sm:text-3xl font-bold text-[#2E7D32] tracking-tight tabular-nums">
                         {staffSummary.active_shift_today ?? staffList.length}
                       </span>
                       <span className="text-xs font-medium text-[#5C6963]">Pegawai</span>
                     </div>
                   </div>
-                  <div className="w-10 h-10 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-[#2E7D32] flex items-center justify-center shrink-0">
                     <UserCheck className="w-5 h-5" strokeWidth={1.8} />
                   </div>
                 </div>
@@ -1336,7 +1345,7 @@ export default function AdminDashboard({ onLogout }) {
                       <span className="text-xs font-medium text-[#5C6963]">Unit</span>
                     </div>
                   </div>
-                  <div className="w-10 h-10 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-[#071E49] flex items-center justify-center shrink-0">
                     <Building2 className="w-5 h-5" strokeWidth={1.8} />
                   </div>
                 </div>
@@ -1369,7 +1378,7 @@ export default function AdminDashboard({ onLogout }) {
                           setMasterSearchQuery(e.target.value);
                           setCurrentPage(1);
                         }}
-                        className="pl-9 pr-3 py-2 text-xs bg-white border border-[#D5DDD8] rounded-lg text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors w-48 sm:w-56 font-sans"
+                        className="pl-9 pr-3 py-2 text-xs bg-white border border-[#D5DDD8] rounded-lg text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors w-48 sm:w-56 font-sans"
                       />
                     </div>
 
@@ -1381,7 +1390,7 @@ export default function AdminDashboard({ onLogout }) {
                           setMasterUnitFilter(e.target.value);
                           setCurrentPage(1);
                         }}
-                        className="appearance-none bg-white border border-[#D5DDD8] rounded-lg pl-3 pr-8 py-2 text-xs font-medium text-[#1C2420] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors cursor-pointer font-sans"
+                        className="appearance-none bg-white border border-[#D5DDD8] rounded-lg pl-3 pr-8 py-2 text-xs font-medium text-[#1C2420] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors cursor-pointer font-sans"
                       >
                         <option value="Semua">Semua Unit</option>
                         {unitList.map((u) => (
@@ -1395,9 +1404,9 @@ export default function AdminDashboard({ onLogout }) {
                     <button
                       type="button"
                       onClick={handleOpenAddModal}
-                      className="bg-[#F2B632] hover:bg-[#E5A924] text-[#1C2420] font-bold text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer font-sans"
+                      className="bg-[#D1B06C] hover:bg-[#C29E56] text-[#071E49] font-bold text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer font-sans"
                     >
-                      <Plus className="w-4 h-4 text-[#1C2420]" strokeWidth={2.2} />
+                      <Plus className="w-4 h-4 text-[#071E49]" strokeWidth={2.2} />
                       <span>Tambah Pegawai</span>
                     </button>
                   </div>
@@ -1407,7 +1416,7 @@ export default function AdminDashboard({ onLogout }) {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="bg-[#F6F7F5] border-b border-[#D5DDD8] text-[11px] font-semibold uppercase tracking-wider text-[#5C6963]">
+                      <tr className="bg-[#F8FAFC] border-b border-[#D5DDD8] text-[11px] font-semibold uppercase tracking-wider text-[#5C6963]">
                         <th className="py-3 px-5 w-16 text-center">No</th>
                         <th className="py-3 px-5">Pegawai</th>
                         <th className="py-3 px-5">Unit Penempatan</th>
@@ -1417,7 +1426,7 @@ export default function AdminDashboard({ onLogout }) {
                     </thead>
                     <tbody className="divide-y divide-[#E7ECE9]">
                       {displayedStaff.map((staff, index) => (
-                        <tr key={staff.id} className="hover:bg-[#F6F7F5]/70 transition-colors">
+                        <tr key={staff.id} className="hover:bg-[#F8FAFC] transition-colors">
                           {/* 1. NO */}
                           <td className="py-3.5 px-5 text-center text-[#5C6963] font-medium tabular-nums">
                             {startIndex + index + 1}
@@ -1426,7 +1435,7 @@ export default function AdminDashboard({ onLogout }) {
                           {/* 2. PEGAWAI */}
                           <td className="py-3.5 px-5">
                             <div className="flex items-center gap-3">
-                              <div className="w-8 h-8 rounded-full bg-[#1F4D36]/10 text-[#1F4D36] font-bold text-xs flex items-center justify-center shrink-0">
+                              <div className="w-8 h-8 rounded-full bg-[#071E49]/10 text-[#071E49] font-bold text-xs flex items-center justify-center shrink-0">
                                 {getInitials(staff.nama)}
                               </div>
                               <span className="font-semibold text-[#1C2420] text-xs">
@@ -1445,8 +1454,8 @@ export default function AdminDashboard({ onLogout }) {
 
                           {/* 4. STATUS */}
                           <td className="py-3.5 px-5">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-xs font-medium">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-[#2E7D32] text-xs font-medium">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D32] shrink-0" />
                               <span>Aktif</span>
                             </span>
                           </td>
@@ -1457,7 +1466,7 @@ export default function AdminDashboard({ onLogout }) {
                               <button
                                 type="button"
                                 onClick={() => handleOpenEditModal(staff)}
-                                className="p-1.5 rounded-lg text-[#5C6963] hover:text-[#1F4D36] hover:bg-[#F6F7F5] transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg text-[#5C6963] hover:text-[#071E49] hover:bg-[#F8FAFC] transition-colors cursor-pointer"
                                 title="Edit data pegawai"
                               >
                                 <Pencil className="w-4 h-4" strokeWidth={1.9} />
@@ -1487,7 +1496,7 @@ export default function AdminDashboard({ onLogout }) {
                 </div>
 
                 {/* Footer Tabel: Pagination */}
-                <div className="px-5 py-3.5 border-t border-[#D5DDD8] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F6F7F5]/60">
+                <div className="px-5 py-3.5 border-t border-[#D5DDD8] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F8FAFC]">
                   <span className="text-xs text-[#5C6963] font-medium tabular-nums">
                     Menampilkan {filteredMasterStaff.length === 0 ? 0 : startIndex + 1}–{endIndex} dari {filteredMasterStaff.length} data pegawai
                   </span>
@@ -1497,7 +1506,7 @@ export default function AdminDashboard({ onLogout }) {
                       type="button"
                       onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                       disabled={safeCurrentPage === 1}
-                      className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D5DDD8] bg-white text-[#1C2420] hover:bg-[#F6F7F5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D5DDD8] bg-white text-[#1C2420] hover:bg-[#F8FAFC] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                     >
                       Previous
                     </button>
@@ -1505,7 +1514,7 @@ export default function AdminDashboard({ onLogout }) {
                       type="button"
                       onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                       disabled={safeCurrentPage === totalPages || totalPages === 0}
-                      className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D5DDD8] bg-white text-[#1C2420] hover:bg-[#F6F7F5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D5DDD8] bg-white text-[#1C2420] hover:bg-[#F8FAFC] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                     >
                       Next
                     </button>
@@ -1535,9 +1544,9 @@ export default function AdminDashboard({ onLogout }) {
                 <button
                   type="button"
                   onClick={handleOpenAddUnitModal}
-                  className="bg-[#F2B632] hover:bg-[#E5A924] text-[#1C2420] font-bold text-xs px-4 py-2.5 rounded-lg flex items-center gap-2 transition-colors cursor-pointer shrink-0 font-sans self-start sm:self-auto"
+                  className="bg-[#D1B06C] hover:bg-[#C29E56] text-[#071E49] font-bold text-xs px-4 py-2.5 rounded-lg flex items-center gap-2 transition-colors cursor-pointer shrink-0 font-sans self-start sm:self-auto"
                 >
-                  <Plus className="w-4 h-4 text-[#1C2420]" strokeWidth={2.2} />
+                  <Plus className="w-4 h-4 text-[#071E49]" strokeWidth={2.2} />
                   <span>Tambah Unit Kerja</span>
                 </button>
               </div>
@@ -1558,7 +1567,7 @@ export default function AdminDashboard({ onLogout }) {
                       <span className="text-xs font-medium text-[#5C6963]">Unit Terdaftar</span>
                     </div>
                   </div>
-                  <div className="w-10 h-10 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-[#071E49] flex items-center justify-center shrink-0">
                     <Building2 className="w-5 h-5" strokeWidth={1.8} />
                   </div>
                 </div>
@@ -1576,7 +1585,7 @@ export default function AdminDashboard({ onLogout }) {
                       <span className="text-xs font-medium text-[#5C6963]">Pegawai</span>
                     </div>
                   </div>
-                  <div className="w-10 h-10 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-[#071E49] flex items-center justify-center shrink-0">
                     <Users className="w-5 h-5" strokeWidth={1.8} />
                   </div>
                 </div>
@@ -1588,13 +1597,13 @@ export default function AdminDashboard({ onLogout }) {
                       Jam Pulang
                     </p>
                     <div className="flex items-center gap-1.5 mt-1">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 text-emerald-800">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 text-[#2E7D32]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D32]" />
                         Fleksibel / Selesai Tugas
                       </span>
                     </div>
                   </div>
-                  <div className="w-10 h-10 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-[#2E7D32] flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-5 h-5" strokeWidth={1.8} />
                   </div>
                 </div>
@@ -1618,7 +1627,7 @@ export default function AdminDashboard({ onLogout }) {
                         setUnitCurrentPage(1);
                       }}
                       placeholder="Cari Nama Unit Kerja..."
-                      className="w-full bg-white border border-[#D5DDD8] rounded-lg pl-9 pr-8 py-2 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors font-sans"
+                      className="w-full bg-white border border-[#D5DDD8] rounded-lg pl-9 pr-8 py-2 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors font-sans"
                     />
                     {unitSearchQuery && (
                       <button
@@ -1635,7 +1644,7 @@ export default function AdminDashboard({ onLogout }) {
                   </div>
 
                   {/* Filter Kategori (Segmented Tabs) */}
-                  <div className="flex items-center gap-1 p-1 bg-[#F6F7F5] border border-[#D5DDD8] rounded-lg shrink-0 self-start md:self-auto overflow-x-auto max-w-full">
+                  <div className="flex items-center gap-1 p-1 bg-[#F8FAFC] border border-[#D5DDD8] rounded-lg shrink-0 self-start md:self-auto overflow-x-auto max-w-full">
                     <button
                       type="button"
                       onClick={() => {
@@ -1643,7 +1652,7 @@ export default function AdminDashboard({ onLogout }) {
                         setUnitCurrentPage(1);
                       }}
                       className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${unitCategoryFilter === 'Semua'
-                        ? 'bg-[#1F4D36] text-white'
+                        ? 'bg-[#071E49] text-white'
                         : 'text-[#5C6963] hover:text-[#1C2420]'
                         }`}
                     >
@@ -1656,7 +1665,7 @@ export default function AdminDashboard({ onLogout }) {
                         setUnitCurrentPage(1);
                       }}
                       className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${unitCategoryFilter === 'Operasional Tim'
-                        ? 'bg-[#1F4D36] text-white'
+                        ? 'bg-[#071E49] text-white'
                         : 'text-[#5C6963] hover:text-[#1C2420]'
                         }`}
                     >
@@ -1669,7 +1678,7 @@ export default function AdminDashboard({ onLogout }) {
                         setUnitCurrentPage(1);
                       }}
                       className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${unitCategoryFilter === 'Mandiri'
-                        ? 'bg-[#1F4D36] text-white'
+                        ? 'bg-[#071E49] text-white'
                         : 'text-[#5C6963] hover:text-[#1C2420]'
                         }`}
                     >
@@ -1683,7 +1692,7 @@ export default function AdminDashboard({ onLogout }) {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse font-sans">
                     <thead>
-                      <tr className="border-b border-[#D5DDD8] bg-[#F6F7F5] text-[11px] font-semibold text-[#5C6963] uppercase tracking-wider">
+                      <tr className="border-b border-[#D5DDD8] bg-[#F8FAFC] text-[11px] font-semibold text-[#5C6963] uppercase tracking-wider">
                         <th className="py-3 px-4 text-center w-12">No</th>
                         <th className="py-3 px-4">Nama Unit</th>
                         <th className="py-3 px-4">Kategori</th>
@@ -1712,7 +1721,7 @@ export default function AdminDashboard({ onLogout }) {
                           return (
                             <tr
                               key={unit.id}
-                              className="hover:bg-[#F6F7F5]/70 transition-colors"
+                              className="hover:bg-[#F8FAFC] transition-colors"
                             >
                               {/* 1. NO */}
                               <td className="py-3.5 px-4 text-center text-[#5C6963] font-medium tabular-nums">
@@ -1731,9 +1740,9 @@ export default function AdminDashboard({ onLogout }) {
 
                               {/* 3. KATEGORI */}
                               <td className="py-3.5 px-4">
-                                <span className={`inline-flex items-center gap-1.5 rounded-md text-xs font-medium px-2.5 py-1 whitespace-nowrap ${isTim ? 'bg-[#F6F7F5] text-[#1C2420]' : 'bg-[#F2B632]/20 text-[#1C2420]'}`}>
+                                <span className={`inline-flex items-center gap-1.5 rounded-md text-xs font-medium px-2.5 py-1 whitespace-nowrap ${isTim ? 'bg-[#F8FAFC] text-[#1C2420]' : 'bg-[#D1B06C]/20 text-[#071E49]'}`}>
                                   <span
-                                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${isTim ? 'bg-[#1F4D36]' : 'bg-[#D59A17]'}`}
+                                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${isTim ? 'bg-[#071E49]' : 'bg-[#B38E46]'}`}
                                   />
                                   <span>{unit.kategori}</span>
                                 </span>
@@ -1750,7 +1759,7 @@ export default function AdminDashboard({ onLogout }) {
                               {/* 5. JAM PULANG */}
                               <td className="py-3.5 px-4">
                                 <span className="inline-flex items-center gap-1.5 text-[#1C2420] text-xs font-medium whitespace-nowrap">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D32] shrink-0" />
                                   <span>Selesai Tugas</span>
                                 </span>
                               </td>
@@ -1770,7 +1779,7 @@ export default function AdminDashboard({ onLogout }) {
                                   <button
                                     type="button"
                                     onClick={() => handleOpenEditUnitModal(unit)}
-                                    className="p-1.5 text-[#5C6963] hover:text-[#1F4D36] hover:bg-[#F6F7F5] rounded-lg transition-colors cursor-pointer"
+                                    className="p-1.5 text-[#5C6963] hover:text-[#071E49] hover:bg-[#F8FAFC] rounded-lg transition-colors cursor-pointer"
                                     title="Edit unit kerja"
                                   >
                                     <Pencil className="w-3.5 h-3.5" />
@@ -1795,7 +1804,7 @@ export default function AdminDashboard({ onLogout }) {
                 </div>
 
                 {/* Footer Tabel: Pagination */}
-                <div className="p-4 border-t border-[#D5DDD8] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F6F7F5]/60">
+                <div className="p-4 border-t border-[#D5DDD8] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F8FAFC]">
                   <span className="text-xs text-[#5C6963] tabular-nums">
                     Menampilkan{' '}
                     <span className="font-semibold text-[#1C2420]">
@@ -1811,7 +1820,7 @@ export default function AdminDashboard({ onLogout }) {
                       type="button"
                       onClick={() => setUnitCurrentPage(p => Math.max(1, p - 1))}
                       disabled={safeUnitCurrentPage === 1}
-                      className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D5DDD8] bg-white text-[#1C2420] hover:bg-[#F6F7F5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D5DDD8] bg-white text-[#1C2420] hover:bg-[#F8FAFC] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                     >
                       Previous
                     </button>
@@ -1822,7 +1831,7 @@ export default function AdminDashboard({ onLogout }) {
                       type="button"
                       onClick={() => setUnitCurrentPage(p => Math.min(unitTotalPages, p + 1))}
                       disabled={safeUnitCurrentPage === unitTotalPages || unitTotalPages === 0}
-                      className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D5DDD8] bg-white text-[#1C2420] hover:bg-[#F6F7F5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D5DDD8] bg-white text-[#1C2420] hover:bg-[#F8FAFC] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                     >
                       Next
                     </button>
@@ -1833,7 +1842,7 @@ export default function AdminDashboard({ onLogout }) {
 
               {/* 4. Info Banner / Catatan Kebijakan di Bawah Tabel */}
               <div className="bg-white border border-[#D5DDD8] rounded-lg p-4 text-xs text-[#1C2420] flex items-start gap-3">
-                <Info className="w-4 h-4 text-[#1F4D36] shrink-0 mt-0.5" />
+                <Info className="w-4 h-4 text-[#071E49] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-[#1C2420] mb-0.5">
                     Catatan Kebijakan Jam Kerja SPPG
@@ -1865,13 +1874,13 @@ export default function AdminDashboard({ onLogout }) {
           MODAL TAMBAH / EDIT PEGAWAI
          ========================================= */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-[#1C2420]/45 backdrop-blur-sm flex items-center justify-center p-4 z-[60]">
+        <div className="fixed inset-0 bg-[#071E49]/45 backdrop-blur-sm flex items-center justify-center p-4 z-[60]">
           <div className="bg-white rounded-lg border border-[#D5DDD8] w-full max-w-md p-6 relative">
 
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 border-b border-[#D5DDD8] mb-5">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-[#071E49] flex items-center justify-center">
                   {editingStaff ? <Pencil className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
                 </div>
                 <div>
@@ -1886,7 +1895,7 @@ export default function AdminDashboard({ onLogout }) {
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="text-[#5C6963] hover:text-[#1C2420] p-1.5 rounded-lg hover:bg-[#F6F7F5] transition-colors cursor-pointer"
+                className="text-[#5C6963] hover:text-[#1C2420] p-1.5 rounded-lg hover:bg-[#F8FAFC] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1903,7 +1912,7 @@ export default function AdminDashboard({ onLogout }) {
                   value={staffFormNama}
                   onChange={(e) => setStaffFormNama(e.target.value)}
                   placeholder="Contoh: Dedi Kurniawan"
-                  className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors font-sans"
+                  className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors font-sans"
                   required
                   autoFocus
                 />
@@ -1917,7 +1926,7 @@ export default function AdminDashboard({ onLogout }) {
                   <select
                     value={staffFormUnitId}
                     onChange={(e) => setStaffFormUnitId(e.target.value)}
-                    className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3.5 pr-10 py-2.5 text-xs text-[#1C2420] font-medium focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors cursor-pointer font-sans"
+                    className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3.5 pr-10 py-2.5 text-xs text-[#1C2420] font-medium focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors cursor-pointer font-sans"
                     required
                   >
                     {unitList.length === 0 && (
@@ -1936,13 +1945,13 @@ export default function AdminDashboard({ onLogout }) {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-lg text-xs font-semibold text-[#1C2420] bg-white border border-[#D5DDD8] hover:bg-[#F6F7F5] transition-colors cursor-pointer font-sans"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold text-[#1C2420] bg-white border border-[#D5DDD8] hover:bg-[#F8FAFC] transition-colors cursor-pointer font-sans"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg text-xs font-bold text-[#1C2420] bg-[#F2B632] hover:bg-[#E5A924] transition-colors cursor-pointer font-sans"
+                  className="px-4 py-2 rounded-lg text-xs font-bold text-[#071E49] bg-[#D1B06C] hover:bg-[#C29E56] transition-colors cursor-pointer font-sans"
                 >
                   {editingStaff ? 'Simpan Perubahan' : 'Tambah Pegawai'}
                 </button>
@@ -1957,13 +1966,13 @@ export default function AdminDashboard({ onLogout }) {
           MODAL TAMBAH / EDIT UNIT KERJA
          ========================================= */}
       {isUnitModalOpen && (
-        <div className="fixed inset-0 bg-[#1C2420]/45 backdrop-blur-sm flex items-center justify-center p-4 z-[60]">
+        <div className="fixed inset-0 bg-[#071E49]/45 backdrop-blur-sm flex items-center justify-center p-4 z-[60]">
           <div className="bg-white rounded-lg border border-[#D5DDD8] w-full max-w-md p-6 relative">
 
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 border-b border-[#D5DDD8] mb-5">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-[#F6F7F5] border border-[#D5DDD8] text-[#1F4D36] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-lg bg-[#F8FAFC] border border-[#D5DDD8] text-[#071E49] flex items-center justify-center">
                   {editingUnit ? <Pencil className="w-4 h-4" /> : <Building2 className="w-4 h-4" />}
                 </div>
                 <div>
@@ -1978,7 +1987,7 @@ export default function AdminDashboard({ onLogout }) {
               <button
                 type="button"
                 onClick={() => setIsUnitModalOpen(false)}
-                className="text-[#5C6963] hover:text-[#1C2420] p-1.5 rounded-lg hover:bg-[#F6F7F5] transition-colors cursor-pointer"
+                className="text-[#5C6963] hover:text-[#1C2420] p-1.5 rounded-lg hover:bg-[#F8FAFC] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1995,7 +2004,7 @@ export default function AdminDashboard({ onLogout }) {
                   value={unitFormNama}
                   onChange={(e) => setUnitFormNama(e.target.value)}
                   placeholder="Contoh: Unit Pengemasan"
-                  className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors font-sans"
+                  className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors font-sans"
                   required
                   autoFocus
                 />
@@ -2009,7 +2018,7 @@ export default function AdminDashboard({ onLogout }) {
                   <select
                     value={unitFormKategori}
                     onChange={(e) => setUnitFormKategori(e.target.value)}
-                    className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3.5 pr-8 py-2.5 text-xs text-[#1C2420] font-medium focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors cursor-pointer font-sans"
+                    className="w-full appearance-none bg-white border border-[#D5DDD8] rounded-lg px-3.5 pr-8 py-2.5 text-xs text-[#1C2420] font-medium focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors cursor-pointer font-sans"
                   >
                     <option value="Operasional Tim">Operasional Tim</option>
                     <option value="Fungsional / Mandiri">Fungsional / Mandiri</option>
@@ -2028,7 +2037,7 @@ export default function AdminDashboard({ onLogout }) {
                     value={unitFormJamMasuk}
                     onChange={(e) => setUnitFormJamMasuk(e.target.value)}
                     placeholder="Contoh: 07:00 WIB"
-                    className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors font-sans tabular-nums"
+                    className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors font-sans tabular-nums"
                     required
                   />
                 </div>
@@ -2044,7 +2053,7 @@ export default function AdminDashboard({ onLogout }) {
                     value={unitFormStaf}
                     onChange={(e) => setUnitFormStaf(e.target.value)}
                     placeholder="Contoh: 2"
-                    className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#1F4D36] focus:ring-1 focus:ring-[#1F4D36] transition-colors font-sans tabular-nums"
+                    className="w-full bg-white border border-[#D5DDD8] rounded-lg px-3.5 py-2.5 text-xs text-[#1C2420] placeholder:text-[#8A9690] focus:outline-none focus:border-[#071E49] focus:ring-1 focus:ring-[#071E49] transition-colors font-sans tabular-nums"
                     required
                   />
                 </div>
@@ -2055,13 +2064,13 @@ export default function AdminDashboard({ onLogout }) {
                 <button
                   type="button"
                   onClick={() => setIsUnitModalOpen(false)}
-                  className="px-4 py-2 rounded-lg text-xs font-semibold text-[#1C2420] bg-white border border-[#D5DDD8] hover:bg-[#F6F7F5] transition-colors cursor-pointer font-sans"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold text-[#1C2420] bg-white border border-[#D5DDD8] hover:bg-[#F8FAFC] transition-colors cursor-pointer font-sans"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg text-xs font-bold text-[#1C2420] bg-[#F2B632] hover:bg-[#E5A924] transition-colors cursor-pointer font-sans"
+                  className="px-4 py-2 rounded-lg text-xs font-bold text-[#071E49] bg-[#D1B06C] hover:bg-[#C29E56] transition-colors cursor-pointer font-sans"
                 >
                   {editingUnit ? 'Simpan Aturan Unit' : 'Tambah Unit Kerja'}
                 </button>

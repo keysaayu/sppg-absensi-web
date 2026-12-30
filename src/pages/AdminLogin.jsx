@@ -90,16 +90,25 @@ export default function AdminLogin({ onLoginSuccess }) {
   return (
     <div className="min-h-[100dvh] min-[900px]:h-[100dvh] w-full flex flex-col min-[900px]:flex-row bg-white text-[#1C2420] font-sans overflow-x-hidden min-[900px]:overflow-hidden">
 
-      {/* Panel Kiri (Desktop ~36%, full tinggi layar): Latar Polos Hijau Daun #1F4D36 */}
-      <aside className="w-full min-[900px]:w-[36%] min-[900px]:h-screen bg-[#1F4D36] text-white px-6 py-6 sm:px-8 sm:py-7 min-[900px]:px-10 min-[900px]:py-11 xl:px-12 xl:py-12 flex flex-col justify-between text-left shrink-0">
-        {/* 1. Bagian ATAS */}
-        <div className="border-b border-white/15 pb-4 min-[900px]:pb-6">
-          <p className="text-xs font-medium tracking-wider uppercase text-white/60">
-            SISTEM PRESENSI
-          </p>
-          <h1 className="text-lg sm:text-xl font-bold leading-snug tracking-tight text-white mt-1.5">
-            SPPG Ciomas Pagelaran 2
-          </h1>
+      {/* Panel Kiri (Desktop ~36%, full tinggi layar): Latar Navy Gelap BGN #071E49 */}
+      <aside className="w-full min-[900px]:w-[36%] min-[900px]:h-screen bg-[#071E49] text-white px-6 py-6 sm:px-8 sm:py-7 min-[900px]:px-10 min-[900px]:py-11 xl:px-12 xl:py-12 flex flex-col justify-between text-left shrink-0">
+        {/* 1. Bagian ATAS: Logo Resmi SPPG + Judul */}
+        <div className="border-b border-white/15 pb-4 min-[900px]:pb-6 flex items-center gap-3">
+          <div className="h-10 w-10 rounded-full bg-white p-1 shadow-sm flex items-center justify-center shrink-0">
+            <img
+              src="/logo-sppg.png"
+              alt="Logo SPPG Badan Gizi Nasional"
+              className="h-full w-full object-contain"
+            />
+          </div>
+          <div className="min-w-0">
+            <p className="text-xs font-medium tracking-wider uppercase text-white/60">
+              SISTEM PRESENSI
+            </p>
+            <h1 className="text-lg sm:text-xl font-bold leading-snug tracking-tight text-white mt-0.5">
+              SPPG Ciomas Pagelaran 2
+            </h1>
+          </div>
         </div>
 
         {/* 2. Bagian TENGAH (Pas di tengah secara vertikal di desktop) */}
@@ -127,7 +136,7 @@ export default function AdminLogin({ onLoginSuccess }) {
         <div className="shrink-0">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#55625B] hover:text-[#1F4D36] transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#55625B] hover:text-[#071E49] transition-colors"
           >
             <span>← Kembali ke presensi staf</span>
           </Link>
@@ -165,7 +174,7 @@ export default function AdminLogin({ onLoginSuccess }) {
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Nama pengguna"
                   autoComplete="off"
-                  className="w-full h-[50px] bg-white border border-[#D5DDD8] rounded-[12px] px-4 text-sm sm:text-[15px] font-normal text-[#1C2420] placeholder:text-[#7D8A83] focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-[#1F4D36] focus:border-[#1F4D36] transition-colors"
+                  className="w-full h-[50px] bg-white border border-[#D5DDD8] rounded-[12px] px-4 text-sm sm:text-[15px] font-normal text-[#1C2420] placeholder:text-[#7D8A83] focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-[#071E49] focus:border-[#071E49] transition-colors"
                   required
                   autoFocus
                 />
@@ -188,7 +197,7 @@ export default function AdminLogin({ onLoginSuccess }) {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Kata sandi"
                     autoComplete="new-password"
-                    className="w-full h-[50px] bg-white border border-[#D5DDD8] rounded-[12px] pl-4 pr-12 text-sm sm:text-[15px] font-normal text-[#1C2420] placeholder:text-[#7D8A83] focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-[#1F4D36] focus:border-[#1F4D36] transition-colors"
+                    className="w-full h-[50px] bg-white border border-[#D5DDD8] rounded-[12px] pl-4 pr-12 text-sm sm:text-[15px] font-normal text-[#1C2420] placeholder:text-[#7D8A83] focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-[#071E49] focus:border-[#071E49] transition-colors"
                     required
                   />
                   <button
@@ -215,7 +224,7 @@ export default function AdminLogin({ onLoginSuccess }) {
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded border-[#D5DDD8] accent-[#1F4D36] cursor-pointer"
+                    className="w-4 h-4 rounded border-[#D5DDD8] accent-[#071E49] cursor-pointer"
                   />
                   <span className="text-sm font-medium text-[#55625B]">
                     Ingat saya
@@ -228,7 +237,7 @@ export default function AdminLogin({ onLoginSuccess }) {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full h-[52px] rounded-[12px] bg-[#F2B632] hover:bg-[#E5A924] active:bg-[#D99D1A] disabled:opacity-65 disabled:cursor-wait text-[#1C2420] text-[15px] font-bold flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-full h-[52px] rounded-[12px] bg-[#D1B06C] hover:bg-[#C29E56] active:bg-[#B38E46] disabled:opacity-65 disabled:cursor-wait text-[#071E49] text-[15px] font-bold flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <span>{isLoading ? 'Memverifikasi...' : 'Masuk'}</span>
                 </button>
@@ -237,7 +246,7 @@ export default function AdminLogin({ onLoginSuccess }) {
 
             {/* Kotak Ringkas Kredensial Akses Demo */}
             {IS_DEMO_MODE && (
-              <div className="mt-4 px-3.5 py-2.5 rounded-[10px] bg-[#F7F9F8] border border-[#D5DDD8] flex items-center justify-between gap-3">
+              <div className="mt-4 px-3.5 py-2.5 rounded-[10px] bg-[#F8FAFC] border border-[#D5DDD8] flex items-center justify-between gap-3">
                 <div className="min-w-0 text-xs">
                   <span className="text-[#55625B]">Kredensial Akses Demo: </span>
                   <span className="font-semibold text-[#1C2420]">admin / admin123</span>
@@ -245,7 +254,7 @@ export default function AdminLogin({ onLoginSuccess }) {
                 <button
                   type="button"
                   onClick={handleUseDemoCredentials}
-                  className="shrink-0 px-3 py-1.5 rounded-[8px] text-xs font-semibold bg-white hover:bg-[#1F4D36] text-[#1C2420] hover:text-white border border-[#D5DDD8] hover:border-[#1F4D36] transition-colors cursor-pointer"
+                  className="shrink-0 px-3 py-1.5 rounded-[8px] text-xs font-semibold bg-white hover:bg-[#071E49] text-[#1C2420] hover:text-white border border-[#D5DDD8] hover:border-[#071E49] transition-colors cursor-pointer"
                 >
                   Gunakan
                 </button>
